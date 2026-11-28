@@ -3,77 +3,78 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>FinDesk 跨市场金融投研 Agent（可信基座 + 双形态架构） — 星宇</title>
-<meta content="星宇独立全栈打造的跨市场股票投研 Agent 系统：围绕一套先治数据与评测的 FinSearch-X 可信基座，落地 Chat-Bot（高频问答与 6 阶段深度研报）与 Personal-Agent（隔离沙箱与长期记忆）两种协同产品形态。" name="description"/>
+<title>FinDesk — 面向个人投研的多工作台协同 AI 系统 — 星宇</title>
+<meta content="FinDesk 产品案例拆解：围绕个人投研“查证、看盘、深研、验证、盯盘、交付”真实节奏，拆出 3 核心工作区与 5 专项工具，通过共享持仓池与跨页上下文消除重复提问。" name="description"/>
 <link href="../assets/img/favicon.png" rel="icon"/>
 <link href="../assets/styles.css" rel="stylesheet"/>
 <script defer="" src="../assets/site.js"></script>
 </head>
-<body>
+<body class="fd-case-v5">
 <a class="skip" href="#main">跳到正文</a>
 <div aria-live="polite" class="sr-only" id="live-status"></div>
 
 <div class="case-bar">
   <div class="wrap">
     <a class="back" href="../index.html#work">← 返回全部作品</a>
-    <span class="mono muted">01 · 旗舰案例 · 跨市场金融投研 Agent</span>
+    <span class="mono muted">01 · 旗舰案例 · 跨市场 AI 投研协同工作台</span>
   </div>
 </div>
 
 <main id="main">
 <div class="wrap">
   <div class="callout is-notice" hidden="" id="from-fsx" style="margin-top:20px">
-    你从 FinSearch-X 的链接跳转过来。FinSearch-X 是我为 FinDesk 搭建的 120 题财报评测与数据护栏基座，这套基座之上现已分化为 Chat-Bot 与 Personal-Agent 两种线上协同产品形态。
+    你从早期 FinSearch-X 页面跳转过来。早期的可信约束（算术归代码、答案绑出处、缺数显式留白）现已内化为新版 <b>FinDesk 多工作台协同系统</b> 的底层可信准则。
   </div>
 
   <!-- ============ CASE HERO ============ -->
   <section aria-labelledby="t" class="case-hero">
     <div class="case-hero-top">
-      <span class="eyebrow">01 / FLAGSHIP · AI AGENT 产品全栈实战</span>
-      <span class="status st-live">线上公开可试玩 · 1 套可信基座 + 双产品形态</span>
+      <span class="eyebrow">01 / FLAGSHIP CASE STUDY · AI WORKBENCH ARCHITECTURE</span>
+      <span class="status st-live">公网 HTTPS 免登录可试玩 · 3 工作区 × 5 协同工具</span>
     </div>
-    <h1 id="t">FinDesk — 把金融大模型关进「评测、代码算术与溯源」里的双形态投研 Agent</h1>
-    <p class="case-sub">面向个人投资者与研究辅助场景，我构建了一个覆盖 A 股、港股与美股的受控投研系统：先建一套 <b>FinSearch-X 可信基座</b>（「算术归代码、答案绑出处、缺数显式留白」+ 120 题三层隔离评测集），再按用户心智拆出 <b>Chat-Bot</b>（极速并行问答、K 线估值看板与 6 阶段深度研报）与 <b>Personal-Agent</b>（隔离沙箱跑 Python 出图、定时盯盘与论点证伪审计）两种协同形态。在 120 道真实年报测试题上，无出处编造数字的比例从 <b>26.67%</b> 降至 <b>0%</b>。</p>
+    <h1 id="t">FinDesk：把碎片化的个人投研，重构为上下文连续的 AI 协同工作台</h1>
+    <p class="case-sub">做金融 AI 最大的误区，是试图用一个聊天框解决所有问题。从个人投资者“查证—看盘—深研—验证—盯盘—交付”的真实节奏出发，FinDesk 拆分出 <b>3 个职责独立的核心工作区</b>与 <b>5 个专项协同工具</b>，以共享持仓池与跨页上下文将它们连成闭环，同时把可核验的证据链与诚实的异常边界做进每一次交互里。</p>
 
-    <div aria-label="核心指标" class="metric-row four">
+    <div aria-label="系统架构速览" class="metric-row four">
       <div class="metric-box">
-        <span class="m-val">26.67% → 0%</span>
-        <span class="m-lbl">120 题测试集无出处编造数字清零</span>
+        <span class="m-val">3 核心工作区</span>
+        <span class="m-lbl">即时问答 Chat / 自主深研 Research / 沙箱 Agent，按等待节奏分层</span>
       </div>
       <div class="metric-box">
-        <span class="m-val">-50%</span>
-        <span class="m-lbl">前置路由拦截简单查数，省掉一半大模型调用</span>
+        <span class="m-val">5 协同工具</span>
+        <span class="m-lbl">持仓池 · K 线看板 · 定时盯盘 · Studio 工坊 · 研报拆解</span>
       </div>
       <div class="metric-box">
-        <span class="m-val">3.36s → 2.36s</span>
-        <span class="m-lbl">平均回答耗时净降 1 秒，准确率不降反升</span>
+        <span class="m-val">A / 港 / 美股</span>
+        <span class="m-lbl">全站统一定价、估值计算与双语数字习惯</span>
       </div>
-      <div class="metric-box is-warn">
-        <span class="m-val">2,000 条止损</span>
-        <span class="m-lbl">跑通微调后发现真实跨公司题不涨分，果断停训不上生产</span>
+      <div class="metric-box">
+        <span class="m-val">上下文不重问</span>
+        <span class="m-lbl">持仓底座 + URL / 会话参数接力，跨模块无缝衔接</span>
       </div>
     </div>
 
     <dl class="facts">
-      <div><dt>我的角色</dt><dd>产品与系统全栈负责人（场景拆解、120 题盲测设计、交互边界定义到全栈上线与香港服务器运维）</dd></div>
-      <div><dt>产品架构</dt><dd>1 套可信基座（FinSearch-X）× 2 种协同形态（Chat-Bot 高频研究 + Personal-Agent 长程执行）</dd></div>
-      <div><dt>覆盖市场</dt><dd>A 股 / 港股（同花顺 iFinD 实时行情与分位）· 美股（SEC EDGAR 财报与行情）· 全网检索</dd></div>
-      <div><dt>线上体验</dt><dd>公网 HTTPS 免登录试玩，覆盖极速问答、6 阶段深度研报、K 线看板与沙箱执行</dd></div>
+      <div><dt>我的角色</dt><dd>产品与全栈架构负责人（痛点定义、信息架构拆分、交互边界设计到前后端改造与线上部署）</dd></div>
+      <div><dt>设计原则</dt><dd>工作台分工明确 + 同屏出处核验 + 算术归代码 + 数据缺口显式声明</dd></div>
+      <div><dt>闭环路径</dt><dd>Portfolio 自选底盘 → Chat 快查 / Deep Research 深研 / Agent 沙箱 → Studio 导出交付</dd></div>
+      <div><dt>线上体验</dt><dd>公网 HTTPS 免登录试玩（<code>47.243.118.32.nip.io</code>）</dd></div>
     </dl>
 
     <div class="cta-row">
-      <a class="btn" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">打开 Chat-Bot 极速问答 ↗</a>
-      <a class="btn btn-ghost" href="https://47.243.118.32.nip.io/agent" rel="noopener" target="_blank">打开 Personal-Agent 沙箱 ↗</a>
-      <a class="btn btn-ghost" href="#try">查看全部 4 个线上入口 ↓</a>
+      <a class="btn" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">打开 Chat-Bot ↗</a>
+      <a class="btn btn-ghost" href="https://47.243.118.32.nip.io/research" rel="noopener" target="_blank">打开深度研报 ↗</a>
+      <a class="btn btn-ghost" href="https://47.243.118.32.nip.io/agent" rel="noopener" target="_blank">打开 Personal-Agent ↗</a>
+      <a class="btn btn-ghost" href="#architecture">看架构与交互拆解 ↓</a>
     </div>
   </section>
 
   <figure class="case-figure">
-    <div aria-label="点击放大查看 FinDesk 统一基座与双产品形态架构图" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk 产品架构全景图：底层 FinSearch-X 统一可信基座支撑上层 Chat-Bot 与 Personal-Agent 双产品形态并通过答后可执行推送联动" height="1040" src="../assets/img/findesk-architecture-hero.webp" width="1600"/>
+    <div aria-label="点击放大查看 FinDesk 真实三栏工作台界面" class="fig-zoom" role="button" tabindex="0">
+      <img alt="FinDesk 核心工作台实景：顶导按研究节奏划分三个工作区并收口高频工具，正文保留克制绿色角标，右栏同屏对照原始数据与出处" height="1000" src="../assets/img/findesk-v5/hero-workspace.webp" width="1600"/>
       <span class="zoom-pill">点击放大</span>
     </div>
-    <figcaption>FinDesk 产品总览：先以 FinSearch-X 管住底表口径、代码算术与来源绑定，再分流承载高频轻量问答（Chat-Bot）与长程受控执行（Personal-Agent）。</figcaption>
+    <figcaption>FinDesk 核心工作台实景：顶导划分 Chat-Bot / 深度研报 / Personal-Agent 三个工作区并收口 <code>工具 ▾</code>；正文保持简洁，绿色数字角标支持在右栏同屏对照原数、估值快照与跳转 K 线。</figcaption>
   </figure>
 
   <!-- ============ BODY ============ -->
@@ -81,11 +82,12 @@
     <aside aria-label="本页目录" class="toc">
       <span class="toc-title">本页目录</span>
       <ol>
-        <li><a href="#problem">01 · 问题定义与边界</a></li>
-        <li><a href="#analysis">02 · 可信基座与评测</a></li>
-        <li><a href="#decisions">03 · 双形态与交互取舍</a></li>
-        <li><a href="#products">04 · 双产品能力与入口</a></li>
-        <li><a href="#retro">05 · 实验账本与复盘</a></li>
+        <li><a href="#problem">01 · 背景与痛点洞察</a></li>
+        <li><a href="#architecture">02 · 产品架构与系统思考</a></li>
+        <li><a href="#scenarios">03 · 端到端体验样例</a></li>
+        <li><a href="#decisions">04 · 关键设计取舍</a></li>
+        <li><a href="#craft">05 · AI 交互细节打磨</a></li>
+        <li><a href="#retro">06 · 复盘与演进思考</a></li>
       </ol>
     </aside>
 
@@ -93,365 +95,351 @@
       <details class="toc-mobile">
         <summary>展开本页目录</summary>
         <ol>
-          <li><a href="#problem">01 · 问题定义与边界</a></li>
-          <li><a href="#analysis">02 · 可信基座与评测</a></li>
-          <li><a href="#decisions">03 · 双形态与交互取舍</a></li>
-          <li><a href="#products">04 · 双产品能力与入口</a></li>
-          <li><a href="#retro">05 · 实验账本与复盘</a></li>
+          <li><a href="#problem">01 · 背景与痛点洞察</a></li>
+          <li><a href="#architecture">02 · 产品架构与系统思考</a></li>
+          <li><a href="#scenarios">03 · 端到端体验样例</a></li>
+          <li><a href="#decisions">04 · 关键设计取舍</a></li>
+          <li><a href="#craft">05 · AI 交互细节打磨</a></li>
+          <li><a href="#retro">06 · 复盘与演进思考</a></li>
         </ol>
       </details>
 
-      <!-- 01 问题定义与边界 -->
+      <!-- 01 背景与痛点洞察 -->
       <section class="chapter" id="problem">
-        <span class="eyebrow">01 / 问题定义与边界</span>
-        <h2>通用大模型看财报：2 秒生成看似专业，10 分钟核对发现算错了账。</h2>
-        <p>在严肃投研场景中，用户最先卡住的不是“模型文笔好不好”，而是<b>信任成本与核对成本</b>。一句「营收同比增长 18.4%」，如果要切去行情软件查现价、翻百页年报 PDF 核对报告期、再确认港币还是人民币，工具就已经变成了负资产。</p>
-        <p>进一步复盘我发现，如果把「几秒查清一个问题」和「需要跑脚本/盯异动/记偏好的长程任务」混进同一个聊天框，还会带来第三层混乱：轻量问答被长流程拖慢，长程执行又缺少独立的工作区、等待确认与状态回溯。</p>
+        <span class="eyebrow">01 / 背景与痛点洞察</span>
+        <h2>投研的真正耗时不在“找不到资料”，而在工具割裂与反复核对。</h2>
+        <p>研究一只股票时，投资者往往要在行情软件、研报 PDF、搜索引擎、电子表格和备忘录之间来回切换。现有两类工具各自只解决了半截问题，反而放大了切换与核对成本：</p>
 
-        <div class="card-grid three">
-          <div class="sub-card">
-            <span class="sc-tag">痛点 01 · 数据与口径错配</span>
-            <h4>报告期、币种与单位混算</h4>
-            <p>跨市场比较时把今年全年和去年前三季度混比，或把「百万元」与「千元」、人民币与港币直接混算。</p>
+        <figure class="fig">
+          <div aria-label="点击放大查看传统终端与通用对话 AI 的割裂对比图" class="fig-zoom" role="button" tabindex="0">
+            <img alt="从孤立行情标签和失控的通用聊天框，走向结构连贯的 FinDesk 工作台" height="768" loading="lazy" src="../assets/img/findesk-v5/pain-split.webp" width="1376"/>
+            <span class="zoom-pill">点击放大</span>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">痛点 02 · 模型心算编数</span>
-            <h4>26.67% 回答含无出处数字</h4>
-            <p>早期无护栏测试里，超过四分之一回答会凭语言惯性自己心算增长率，或在缺数据时补写出看似合理的数字。</p>
+          <figcaption>核心痛点对比：传统终端孤立静态、通用对话 AI 容器过载且不可信；FinDesk 按投研节奏拆出清晰流畅的联动工作区。</figcaption>
+        </figure>
+
+        <div class="fd-compare-grid">
+          <div class="fd-compare-card">
+            <span class="sc-tag">现状 A · 传统行情与数据终端</span>
+            <h4>数据齐全，但彼此孤立且无语义串联</h4>
+            <p>K 线、估值指标、公告与自选股躺在互不相通的标签页里。“最近回调是业绩还是估值杀？跟我手里其他持仓怎么联动？”这类跨维度问题，全靠人肉拼图。</p>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">痛点 03 · 交互心智耦合</span>
-            <h4>单对话窗承载过载</h4>
-            <p>快速查数被重流程拖慢；写长研报与跑定时盯盘又缺乏真实步骤可见性、人机确认与跨页统一估值口径。</p>
+          <div class="fd-compare-card is-ai">
+            <span class="sc-tag">现状 B · 通用对话框 AI</span>
+            <h4>2 秒写完结论，却既“不可信”也“接不住”</h4>
+            <p>一方面缺少出处绑定与代码算术，核对耗时远大于生成；另一方面把秒级查数、5 分钟深研和后台代码跑批全塞在一条消息流里，简单问数被拖慢，交付物也没处安放。</p>
           </div>
         </div>
 
         <blockquote class="quote-block">
-          金融产品的第一原则是「宁可明确说某条数据暂缺，也绝不用顺畅的术语输出一个算错的数」——且系统明确只做研究辅助，绝不替代用户下买卖指令。
-          <cite>给 FinDesk 立下的两条产品红线（写死在每次研究结论页脚）</cite>
+          重构命题：如何让个人投研的「查数、看盘、深研、代码验证、盯盘、交付」放进同一套上下文连续、每步可溯源、且绝不让人在页面间重新打字的系统？
         </blockquote>
       </section>
 
-      <!-- 02 可信基座与评测 -->
-      <section class="chapter" id="analysis">
-        <span class="eyebrow">02 / 统一可信基座 · FinSearch-X</span>
+      <!-- 02 产品架构与系统思考 -->
+      <section class="chapter" id="architecture">
+        <div id="analysis"></div>
         <div id="evolution"></div>
-        <h2>先建 120 题隔离评测基座，再把算术、校验与口径收口到底层。</h2>
-        <p>做任何功能迭代前，我先挑了 A 股、港股、美股 9 家代表上市公司的 27 份真实年报，围绕查数、计算、同比趋势、归因和缺数据拒答设计了 120 道题目，严格划分为调参开发集（Dev 30 题）、交叉验证集（Val 30 题）与封存盲测集（Blind 60 题），避免用同一套题自测自夸。</p>
+        <span class="eyebrow">02 / 产品架构与系统思考</span>
+        <h2>按“等待节奏”和“动作目的”拆出 3 工作区 × 5 工具，再用共享上下文缝合。</h2>
+        <p>早期原型把 K 线、盯盘和研报塞在折叠菜单里，很快出现“菜单里套菜单”。重构后，所有能力不再按技术模块罗列，而是按用户的真实预期清晰分层：</p>
 
         <figure class="fig">
-          <div aria-label="点击放大查看 FinSearch-X 120题评测底座全景图" class="fig-zoom" role="button" tabindex="0">
-            <img alt="FinSearch-X 评测底座全景：真实年报事实层 FFL、120 题三层隔离评测、6 类题型与 E0 到 E6 消融实验路径" height="1067" loading="lazy" src="../assets/img/finsearch-overview.webp" width="1600"/>
+          <div aria-label="点击放大查看 FinDesk 三层信息架构图" class="fig-zoom" role="button" tabindex="0">
+            <img alt="FinDesk 三层信息架构：3 核心工作区、5 协同工具、底层共享持仓与跨页上下文底座" height="768" loading="lazy" src="../assets/img/findesk-v5/system-architecture.webp" width="1376"/>
             <span class="zoom-pill">点击放大</span>
           </div>
-          <figcaption>FinSearch-X 基座结构：先沉淀标准化金融事实层（FFL），再做单变量消融评测与线上受控约束。</figcaption>
+          <figcaption>FinDesk 三层架构图：顶层按等待节奏分流三大工作区，中层收口五个专项工具，底层由 Portfolio 持仓池与跨页状态参数串联。</figcaption>
         </figure>
 
-        <div class="decision">
-          <span class="eyebrow">基座诊断 01 · 30 题错 27 题的真实归因</span>
-          <p class="dq">财报数字答不准，根因在模型推理不够强吗？</p>
-          <ul class="opts">
-            <li><b>常见误区 · 盲目堆长 Prompt 或换更大模型</b>底表结构化科目如果本身串行或单位没换算，换再强的模型也只是用更体面的语气算错数。</li>
-            <li class="chosen"><b>日志归因 · 27 道错题中 17 道（63%）出在表格解析与单位换算 ✓</b>高频失败点是把「百万元」当「元」、母公司报表与合并报表串行，以及港美股财报日历错位。</li>
-          </ul>
-          <p class="d-note"><b>落地动作：</b>优先重洗多市场财报事实表并冻结指标口径，再推进 Agent 工具与路由策略。</p>
-        </div>
-
-        <div class="decision">
-          <span class="eyebrow">基座诊断 02 · 2,000 条微调（SFT）对照与果断止损</span>
-          <p class="dq">用 Qwen3-4B 跑完 2,000 条 SFT 后，合成评测到了 100%，要不要上生产？</p>
-          <ul class="opts">
-            <li><b>同分布假象 · 合成测试集 75.5% → 100%</b>同分布数据上模型格式极其工整，看着像“已经练成了金融专家”。</li>
-            <li class="chosen"><b>盲测止损 · 放到 60 道真实跨公司题上不涨分，立即停训 ✓</b>换到没见过的新公司年报附注时依然找错科目，只是学会了研报腔调，果断停止 SFT 上线，把投入转回检索与代码护栏。</li>
-          </ul>
-        </div>
-
-        <h3>沉淀为可信基座的四项硬工程约束</h3>
-        <div class="card-grid">
-          <div class="sub-card">
-            <span class="sc-tag">基座约束 01 · 前置分流（Query Router）</span>
-            <h4>简单查数走代码直连，省掉 50% 模型调用</h4>
-            <p>「现价多少」「PE 几倍」等单点查询不进 Agent 循环，前置路由直接调行情/数据库接口响应，平均耗时从 <b>3.36s 降至 2.36s</b>。</p>
+        <div class="fd-arch-bands">
+          <div class="fd-arch-band">
+            <span class="sc-tag">第一层 · 3 核心工作区</span>
+            <h4>按等待节奏分流任务</h4>
+            <ul>
+              <li><b>Chat-Bot（秒级）</b>：实时行情、估值快照、四视角重答与右栏核验。</li>
+              <li><b>Deep Research（3–5 分钟）</b>：多轮检索、深读、交叉验证与长文成稿。</li>
+              <li><b>Personal-Agent（异步沙箱）</b>：Python 回测画图、角色预设、知识库与提案记忆。</li>
+            </ul>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">基座约束 02 · 算术归代码</span>
-            <h4>剥离模型一切加减乘除与分位心算</h4>
-            <p>涨跌幅、同比环比、52 周分位与历史估值全部由 Python 在底层算出后喂给模型做文字综合，杜绝模型自己算错小数点。</p>
+          <div class="fd-arch-band">
+            <span class="sc-tag">第二层 · 5 专项工具</span>
+            <h4>顶导 <code>Tools ▾</code> 统一收口</h4>
+            <ul>
+              <li><b>Portfolio</b>：全站自选股池与持仓成本盈亏。</li>
+              <li><b>Chart Desk</b>：跨市场 K 线、均线指标与估值分位。</li>
+              <li><b>Watch</b>：异动规则与 Webhook/邮件早晚报。</li>
+              <li><b>Studio</b>：简报、表格、导图、信息图加工。</li>
+              <li><b>Report Guide</b>：上百页长研报定位与拆解。</li>
+            </ul>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">基座约束 03 · 答案绑出处 ID &amp; 留白</span>
-            <h4>后置校验拦截无出处数字，缺数报错不补数</h4>
-            <p>每个数字强制绑定来源编号；外部数据源限流或暂无历史估值序列时触发熔断与缺口声明，测试集无出处编造从 <b>26.67% → 0%</b>。</p>
-          </div>
-          <div class="sub-card">
-            <span class="sc-tag">基座约束 04 · 跨产品同源同口径</span>
-            <h4>消除看板、问答与研报之间的数字打架</h4>
-            <p>Chat-Bot、深度研报、K 线看板与沙箱脚本统一读取同一份估值计算模块（<code>unified_valuation</code>）与 250 交易日高点口径，做到多端完全对齐。</p>
+          <div class="fd-arch-band is-base">
+            <span class="sc-tag">第三层 · 共享上下文底座</span>
+            <h4>全站无缝接力，零重复输入</h4>
+            <ul>
+              <li><code>Portfolio</code> 维护的自选股自动同步到 Chat、Desk、Watch 与 Deep Research。</li>
+              <li>带着 <code>?symbol=</code> 看盘/盯盘，带着 <code>?session=&amp;turn=</code> 进 Studio，带着摘要 <code>?from=research</code> 回 Chat 快问。</li>
+              <li><code>lang=en</code> 沿全站跨页链接稳定透传。</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <!-- 03 双形态与交互取舍 -->
+      <!-- 03 核心场景与端到端体验样例 -->
+      <section class="chapter" id="scenarios">
+        <span class="eyebrow">03 / 核心场景与端到端体验</span>
+        <h2>不报功能菜单，看三个真实投研任务如何在工作台里一气呵成。</h2>
+
+        <!-- 场景 1 -->
+        <div class="fd-scenario">
+          <div class="fd-scenario-head">
+            <h3>场景 01｜从一条自然语言好奇，到一份可发给同事的引用简报</h3>
+            <span class="sc-tag">Chat-Bot → Desk → Studio</span>
+          </div>
+          <div class="fd-flow-steps">
+            <div class="fd-flow-step"><b>STEP 01</b><strong>自然语言秒切标的</strong><span>刚问完腾讯再问“苹果和宁德时代估值如何”，系统实时识别多标的并刷新会话标题。</span></div>
+            <div class="fd-flow-step"><b>STEP 02</b><strong>正文干净同屏查证</strong><span>正文仅留绿色角标，悬停预览来源，点击在右栏对照实时估值快照。</span></div>
+            <div class="fd-flow-step"><b>STEP 03</b><strong>带标直达 K 线看板</strong><span>点「看 K 线」携带 <code>?symbol=sz300750</code> 打开 Desk，主图表优先出图。</span></div>
+            <div class="fd-flow-step"><b>STEP 04</b><strong>锁定轮次送 Studio</strong><span>以 <code>?session=&amp;turn=</code> 定位该轮回答，生成带引用角标的简报或对比表。</span></div>
+          </div>
+          <figure class="fig">
+            <div aria-label="点击放大查看从 Desk 到 Studio 的实机流转图" class="fig-zoom" role="button" tabindex="0">
+              <img alt="左侧为宁德时代 Desk K 线与估值快照，右侧为 Studio 选中轮次后生成的带角标研究简报" height="686" loading="lazy" src="../assets/img/findesk-v5/scenario-desk-studio.webp" width="1600"/>
+              <span class="zoom-pill">点击放大</span>
+            </div>
+            <figcaption>实机联动：左侧 Desk 确认 K 线均线与估值分位（<code>sz300750</code>）；右侧 Studio 精准高亮当前轮次（<code>当前选中 · 第 2/2 轮</code>），产物继续保留原始引用编号并支持带时间戳导出。</figcaption>
+          </figure>
+        </div>
+
+        <!-- 场景 2 -->
+        <div class="fd-scenario">
+          <div class="fd-scenario-head">
+            <h3>场景 02｜带着自己的持仓视角，跑完 5 分钟深研后秒级回 Chat 追问</h3>
+            <span class="sc-tag">Portfolio → Deep Research → Chat-Bot</span>
+          </div>
+          <div class="fd-flow-steps">
+            <div class="fd-flow-step"><b>STEP 01</b><strong>自动载入关注股票池</strong><span>Deep Research 顶部直出 Portfolio 持仓标签，研究前先绑定本人关注视角。</span></div>
+            <div class="fd-flow-step"><b>STEP 02</b><strong>多阶段透明执行</strong><span>滚动展示拆解与检索来源数，任务持久化不怕刷新；失败会明确显示原因。</span></div>
+            <div class="fd-flow-step"><b>STEP 03</b><strong>生成关联持仓影响</strong><span>报告末尾按直接标的、上下游与观察对照拆解利好/利空，并可派给 Agent。</span></div>
+            <div class="fd-flow-step"><b>STEP 04</b><strong>追问不重跑 5 分钟</strong><span>点「带去 Chat 快问 →」将报告摘要带回 Chat 顶部横幅，几秒完成细究。</span></div>
+          </div>
+          <figure class="fig">
+            <div aria-label="点击放大查看 Deep Research 与 Chat 追问无缝接力实景" class="fig-zoom" role="button" tabindex="0">
+              <img alt="左侧为 Deep Research 报告展示多阶段流程与双追问出口，右侧为 Chat-Bot 载入研报摘要横幅并预填问题" height="686" loading="lazy" src="../assets/img/findesk-v5/scenario-research-handoff.webp" width="1600"/>
+              <span class="zoom-pill">点击放大</span>
+            </div>
+            <figcaption>上下文接力：在 Deep Research 点击「带去 Chat 快问 →」，自动携研报摘要与预设追问落入 <code>/chat?from=research</code>（底部绿色上下文条可随时关闭），不再为查一个小数字重跑长任务。</figcaption>
+          </figure>
+        </div>
+
+        <!-- 场景 3 -->
+        <div class="fd-scenario">
+          <div class="fd-scenario-head">
+            <h3>场景 03｜从异动盯盘触达，到沙箱 Python 量化核查与二次交付</h3>
+            <span class="sc-tag">Watch → Personal-Agent Sandbox → Studio</span>
+          </div>
+          <div class="fd-flow-steps">
+            <div class="fd-flow-step"><b>STEP 01</b><strong>定时监控与主动推送</strong><span>在 Watch 套用模板并配置 Webhook / 邮箱早晚报；删规则需二次确认。</span></div>
+            <div class="fd-flow-step"><b>STEP 02</b><strong>隔离目录跑脚本画图</strong><span>Agent 在独立沙箱目录拉行情写 Python 脚本，实打实产出图表、CSV 与脚本。</span></div>
+            <div class="fd-flow-step"><b>STEP 03</b><strong>正文直出下载芯片</strong><span>回复文本里的 <code>.csv</code> / <code>.py</code> 文件名自动变为可点击芯片，右栏同步归档预览。</span></div>
+            <div class="fd-flow-step"><b>STEP 04</b><strong>一键转入 Studio 交付</strong><span>点「送到 Studio 加工 →」将技术回测结论直接封装为可对外阅读的简报或表格。</span></div>
+          </div>
+          <figure class="fig">
+            <div aria-label="点击放大查看 Personal-Agent 沙箱执行与产物直出界面" class="fig-zoom" role="button" tabindex="0">
+              <img alt="Personal-Agent 实机界面：左侧为专属角色卡片，中间回复含可点击产物下载芯片及送 Studio 按钮，右侧展示沙箱文件与 Chat 异动触发流" height="1000" loading="lazy" src="../assets/img/findesk-v5/scenario-agent-sandbox.webp" width="1600"/>
+              <span class="zoom-pill">点击放大</span>
+            </div>
+            <figcaption>Personal-Agent 沙箱现场：正文中提及的 <code>.csv / .json / .py</code> 均可直接下载；底部提供「送到 Studio 加工 →」，右侧实时同步 Chat-Bot 推送过来的定时触发告警。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 04 关键产品与设计取舍 -->
       <section class="chapter" id="decisions">
-        <span class="eyebrow">03 / 产品形态与核心交互取舍</span>
-        <h2>为什么要把同一套底座拆成 Chat-Bot 和 Personal-Agent 两种形态？</h2>
-        <p>做产品评审和用户走查时我们发现，把“查实时事实 + 生成深度报告”和“沙箱跑脚本 + 定时盯盘 + 维护个人知识库”强行堆在一个界面，会让操作过载且心智混乱。按照<b>「低延迟研究获取」</b>与<b>「长程受控任务托管」</b>两种使用心智，我把产品拆成了职责清晰、单向流转的双形态：</p>
+        <span class="eyebrow">04 / 关键产品与设计取舍</span>
+        <h2>好的多工作台体验不是堆按钮，而是三次关键克制的结果。</h2>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>对比维度</th>
-                <th>Chat-Bot（<code>/chat</code> · <code>/research</code> · <code>/chat/desk</code>）</th>
-                <th>Personal-Agent（<code>/agent</code>）</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>核心用户心智</b></td>
-                <td>高频、轻量、即查即核对；需要深度专题时升级完整研报</td>
-                <td>长程托管、深度加工与持续跟踪；拥有自己的“数字助理”工作区</td>
-              </tr>
-              <tr>
-                <td><b>交互节奏与延迟</b></td>
-                <td>极速模式并行流式直出；深度研报显式呈现 6 阶段任务拆解</td>
-                <td>可耗时 30~120 秒后台跑脚本，实时播报真实步骤与 <code>waiting_user</code> 确认</td>
-              </tr>
-              <tr>
-                <td><b>核心能力承载</b></td>
-                <td>并行取证、四视角立场重答、K 线估值看板、Studio 简报工坊、6 阶段深度研报</td>
-                <td>隔离沙箱执行 Python/画图、定时盯盘自动派单、PDF 导读知识库与论点证伪审计</td>
-              </tr>
-              <tr>
-                <td><b>防失控/防误导机制</b></td>
-                <td>区分「极速问答 vs 6 阶段深度研报」，严防把单轮思考当研究；异常超长输入保护</td>
-                <td>禁止以 6 周短数据冒充年度回撤结论；记忆采取提案制，由用户确认才长期生效</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="fig">
+          <div aria-label="点击放大查看三大关键设计取舍概览图" class="fig-zoom" role="button" tabindex="0">
+            <img alt="FinDesk 三大设计取舍：01 按等待节奏分层、02 对话区与 Studio 解耦、03 确定性与诚实高于表面顺滑" height="900" loading="lazy" src="../assets/img/findesk-v5/tradeoffs-triptych.webp" width="1600"/>
+            <span class="zoom-pill">点击放大</span>
+          </div>
+          <figcaption>三次核心设计克制：区分快慢节奏、解耦探索对话与正式交付、把口径确定性和诚实边界收进代码与交互细节。</figcaption>
+        </figure>
 
-        <div class="decision">
-          <span class="eyebrow">交互决策 01 · 研究深度分层与预期管理</span>
-          <p class="dq">为什么在「极速问答」旁拆出独立的「深度研报（/research）」，而不是叫“深度思考”？</p>
-          <ul class="opts">
-            <li><b>常规做法 · 提供「快答 / 深度思考」开关</b>用户常以为“深度思考”只是慢几秒的 CoT 推理，容易对单次提问期待过高，且长耗时和交互过程在聊天流里极难展示清晰。</li>
-            <li class="chosen"><b>FinDesk 方案 · 明确宣告「不是深度思考，而是 6 阶段深度研报」 ✓</b>全站引导用户区分：复杂专题进入独立的 6 阶段研究工作台（规划 → 多轮检索 → 全文抓取 → 重排 → 缺口反思 → 引文报告），并在产物页直接支持一键存入知识库或转设定时盯盘。</li>
-          </ul>
-        </div>
+        <div class="fd-tradeoff-list">
+          <article class="fd-tradeoff-card">
+            <span class="sc-tag">TRADE-OFF 01 · 架构收敛与预期管理</span>
+            <h3>为什么拆出三个核心工作区，并严格区分「深度研报」与“深度思考”？</h3>
+            <div class="fd-to-cols">
+              <div class="fd-to-cell">
+                <span class="fd-to-label">面临的矛盾</span>
+                <p>查现价只需要 2 秒，行业深度比较要 5 分钟，跑回测图表是后台长任务。混在一个框里会互相拖慢；把 8 个模块全平铺在顶导又会让界面瞬间失控。</p>
+              </div>
+              <div class="fd-to-cell">
+                <span class="fd-to-label">常见备选方案</span>
+                <p>在单个输入框里放“快速 / 深度思考 / 代码”切换开关；或直接把 8 个路由全做成一级菜单按钮。</p>
+              </div>
+              <div class="fd-to-cell is-chosen">
+                <span class="fd-to-label">最终选择与理由 ✓</span>
+                <p>采用「3 核心工作区 + <code>Tools ▾</code>」两级导航，明确拒绝易产生误导的“深度思考”命名，并在研报底拆出「带去 Chat 快问」与「再开深度研报」两个出口。</p>
+              </div>
+            </div>
+          </article>
 
-        <div class="decision">
-          <span class="eyebrow">交互决策 02 · 跨端协同（防重复提问设计）</span>
-          <p class="dq">用户在 Chat-Bot 查完估值后，「投研信息推送」卡片把信息推到 Personal-Agent 应该做什么？</p>
-          <ul class="opts">
-            <li><b>低效流转 · 带着原问题跳去 Agent 再问一遍</b>既浪费等待时间，又制造重复答案，用户很快觉得“两个页面只是换个皮肤聊同一件事”。</li>
-            <li class="chosen"><b>可执行流转 · 推送直接对应 5 个真实可落地的 Agent 动作 ✓</b>答后推送卡片按当前上下文直接提供：<b>① 设定时盯盘任务</b>（弹窗提炼阈值与轮询间隔）；<b>② 生成 Studio 简报</b>；<b>③ 升级 6 阶段深度研报</b>；<b>④ 派发沙箱跑 Python 回测与 PNG 出图</b>；<b>⑤ 沉淀知识库</b>。</li>
-          </ul>
-        </div>
+          <article class="fd-tradeoff-card">
+            <span class="sc-tag">TRADE-OFF 02 · 对话流与交付物解耦</span>
+            <h3>为什么独立做 Studio 加工工坊，而不是把简报、宽表和导图全塞进对话框？</h3>
+            <div class="fd-to-cols">
+              <div class="fd-to-cell">
+                <span class="fd-to-label">面临的矛盾</span>
+                <p>多轮聊天天生是流式的、草稿化的；而发给团队看的简报、可排序的同业对比表与思维导图，需要稳定宽画布与独立导出体验，不能随后续聊天滚出屏幕。</p>
+              </div>
+              <div class="fd-to-cell">
+                <span class="fd-to-label">常见备选方案</span>
+                <p>直接把长卡片与宽表格嵌在聊天气泡内，或者让用户手动复制文字去外部笔记里再整理一遍。</p>
+              </div>
+              <div class="fd-to-cell is-chosen">
+                <span class="fd-to-label">最终选择与理由 ✓</span>
+                <p>保持聊天区轻盈阅读节奏，有沉淀价值的回答通过 <code>?session=&amp;turn=</code> 一键入 Studio；工坊内继承全部原始引用角标，且支持一键存知识库或导出文件。</p>
+              </div>
+            </div>
+          </article>
 
-        <div class="decision">
-          <span class="eyebrow">交互决策 03 · 长程 Agent 的透明度、异常态与数据诚实</span>
-          <p class="dq">Personal-Agent 在沙箱后台跑任务时，怎样让用户敢把重要研究工作交出去？</p>
-          <ul class="opts">
-            <li><b>黑箱进度条 · 转圈展示“已完成 68%”</b>百分比往往是前端写死的假动画；遇到数据缺失时硬凑一年回测结论更是严重误导。</li>
-            <li class="chosen"><b>真实状态机 + 数据口径硬防护 ✓</b>步骤只来自真实动作；明确区分 <code>running / waiting_user / partial / failed / unknown</code>；外部行情只取到近 6 周时禁止模型输出“近一年最大回撤”，强制先亮覆盖不足预警再给有限区间的量化统计。</li>
-          </ul>
+          <article class="fd-tradeoff-card">
+            <span class="sc-tag">TRADE-OFF 03 · 速度、密集度与诚实边界</span>
+            <h3>并发多接口与跨轮切标的时，怎么避免“表面好看但暗地出错”？</h3>
+            <div class="fd-to-cols">
+              <div class="fd-to-cell">
+                <span class="fd-to-label">面临的矛盾</span>
+                <p>自然语言换标容易被上一轮粘住；K 线页挂载并发七八个请求会堵死浏览器连接池；缺数时硬凑指标最伤用户信任。</p>
+              </div>
+              <div class="fd-to-cell">
+                <span class="fd-to-label">常见备选方案</span>
+                <p>用上一轮标的兜底空解析、缺数时由模型估算补齐、K 线页挂载时无节制并发所有副卡片。</p>
+              </div>
+              <div class="fd-to-cell is-chosen">
+                <span class="fd-to-label">最终选择与理由 ✓</span>
+                <p>算术和估值口径统一代码算清；自然语言由后端权威 <code>targets</code> 实时纠偏标的；Desk 采用主图表优先 + 新闻错峰 + <code>AbortController</code>；缺数直报缺口不补数。</p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- 04 双产品形态拆解与线上入口 -->
-      <section class="chapter" id="products">
-        <span class="eyebrow">04 / 双产品形态拆解与线上入口</span>
-        <h2>从截图到真实功能：两个形态各自解决什么问题，又如何闭环？</h2>
-
-        <h3>形态一：Chat-Bot（高频问答 · 6 阶段深度研报 · 统一看板）</h3>
-        <p>定位为「高密度的投研第一入口」：首次进入直接加载带可核验引用的真实样式示例，支持免登录立即提问；右栏随时展开指标与出处原文，并可在不同市场看板间无缝跳转。</p>
+      <!-- 05 AI 交互细节与体验打磨 -->
+      <section class="chapter" id="craft">
+        <span class="eyebrow">05 / AI 交互细节与体验打磨</span>
+        <h2>决定产品是“演示玩具”还是“趁手工具”的五个微交互。</h2>
 
         <figure class="fig">
-          <div aria-label="点击放大查看 FinDesk Chat-Bot 实机界面" class="fig-zoom" role="button" tabindex="0">
-            <img alt="FinDesk Chat-Bot 研究问答实机界面：左侧市场自选与会话，中间并行检索步骤、内联引用回答、四视角重答与可执行推送，右侧来源与估值指标" height="900" loading="lazy" src="../assets/img/findesk-chatbot-ui.webp" width="1440"/>
+          <div aria-label="点击放大查看五个微交互细节实机拼图" class="fig-zoom" role="button" tabindex="0">
+            <img alt="三联细节展示：Chat 角标悬浮预览卡、Watch 推送与时间设置、以及全站英文透传的 CATL 与 M/T 单位对齐" height="604" loading="lazy" src="../assets/img/findesk-v5/details-triptych.webp" width="1600"/>
             <span class="zoom-pill">点击放大</span>
           </div>
-          <figcaption>Chat-Bot 线上实景：顶导清晰区隔双产品及衍生工坊；回答中的每个数字均带绿色出处锚点并可在右栏同屏对照。</figcaption>
+          <figcaption>细节落点：从 Chat 正文轻悬浮看来源，到 Watch 通道配置与防误删确认，再到 EN 模式下标的简称与 <code>M / T</code> 单位的同步对齐。</figcaption>
         </figure>
 
-        <div class="card-grid">
-          <div class="sub-card">
-            <span class="sc-tag">01 · 极速并行取证</span>
-            <h4>多源异步并发，实时吐出引文</h4>
-            <p>并行拉取同花顺实时行情、量价技术面、估值分位、财经资讯与全网线索，流式文本自动对超长来源标题做响应式截断与防溢出控制。</p>
+        <div class="fd-micro-grid">
+          <div class="fd-micro-card">
+            <span class="sc-tag">细节 01 · 渐进披露</span>
+            <h4>三层引用机制，阅读与核验各取所需</h4>
+            <p>正文拒绝插入大块引用卡打断视线，只留轻量绿色角标；悬浮弹出精简来源摘要；点击则在右栏或详情面板展开原文全文对照。</p>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">02 · 四视角重答 &amp; Studio 工坊</span>
-            <h4>立场可切换，结论一键出图出表</h4>
-            <p>答案区下方支持一键切换「默认中立 / 买方多头 / 做空排雷 / 宏观风控」重答；可通过 Studio 加工出研究简报、对比矩阵与思维导图。</p>
+          <div class="fd-micro-card">
+            <span class="sc-tag">细节 02 · 不丢现场</span>
+            <h4>输入草稿按会话跨页持久化</h4>
+            <p>问了一半临时跳去 Desk 看 K 线、再切回 Chat，没发出的文字稳稳留在输入框中；真正点击发送后立即清干净，不留残影。</p>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">03 · DeepSeek 6 阶段深度研报</span>
-            <h4>专治复杂专题，拒绝浅层思考</h4>
-            <p>面向“行业竞争格局对比”“长周期下跌归因”等课题，独立跑 6 阶段检索-抓全文-重排-反思循环，生成带可点击角标引文的长篇研报。</p>
+          <div class="fd-micro-card">
+            <span class="sc-tag">细节 03 · 预期管理</span>
+            <h4>长任务不放假进度条</h4>
+            <p>Deep Research 明示预计耗时 3–5 分钟与真实检索阶段数；Agent 沙箱严格区分 <code>running / waiting_user / partial / failed</code> 状态机。</p>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">04 · 跨市场 K 线估值看板</span>
-            <h4>全市场搜索切换与 URL 分享</h4>
-            <p>支持输入股票代码/名称搜索建议下拉与回车即时切换，<code>?symbol=</code> 同步 URL；与 Chat-Bot 共用统一估值快照（PE / PB / PS / 总市值）。</p>
+          <div class="fd-micro-card">
+            <span class="sc-tag">细节 04 · 安全网与混排</span>
+            <h4>行内直下产物 + 不可逆操作二次确认</h4>
+            <p>Agent 回复提及的脚本/CSV 文件自动升格为可点击下载芯片；Watch 删盯盘规则必弹二次确认，杜绝手滑丢失监控条件。</p>
+          </div>
+          <div class="fd-micro-card is-wide">
+            <span class="sc-tag">细节 05 · 真正的跨页双语（EN / ZH）</span>
+            <h4>从导航到金融数字习惯的全链本地化</h4>
+            <p>切换英文后，<code>lang=en</code> 自动沿 Chat、Desk、Watch、Portfolio、Deep Research 的所有站内跳转透传；股票名称在 <code>宁德时代 ↔ CATL</code> 间同步切换，成交量与市值单位同步从 <code>万 / 亿</code> 换算为规范的 <code>K / M / B / T</code>。</p>
           </div>
         </div>
+      </section>
 
-        <h3>形态二：Personal-Agent（隔离沙箱 · 定时盯盘 · 知识库闭环）</h3>
-        <p>定位为「有持久记忆和动手能力的个人投研助理」：具备专属角色预设（如哨兵/量化/研究员）、独立沙箱工作目录，能够承接 Chat-Bot 派发的任务，也能在盯盘触发异常时自动审计用户既有的投资逻辑。</p>
+      <!-- 06 阶段复盘与演进思考 -->
+      <section class="chapter" id="retro">
+        <span class="eyebrow">06 / 阶段复盘与演进思考</span>
+        <h2>从“好用的问答工作台”走向“贯穿持仓周期的投资时间线”。</h2>
 
         <figure class="fig">
-          <div aria-label="点击放大查看 FinDesk Personal-Agent 实机界面" class="fig-zoom" role="button" tabindex="0">
-            <img alt="FinDesk Personal-Agent 个人工作台实机界面：左侧任务会话与角色预设，中间沙箱执行与步骤播报，右侧沙箱产物、长期记忆与个人知识库" height="900" loading="lazy" src="../assets/img/findesk-agent-ui.webp" width="1440"/>
+          <div aria-label="点击放大查看 FinDesk 下一阶段持仓生命周期演进图" class="fig-zoom" role="button" tabindex="0">
+            <img alt="FinDesk 演进路径：从建仓论点、深研简报、日常盯盘、沙箱证伪到单标决策时间线复盘闭环" height="900" loading="lazy" src="../assets/img/findesk-v5/roadmap-lifecycle.webp" width="1600"/>
             <span class="zoom-pill">点击放大</span>
           </div>
-          <figcaption>Personal-Agent 线上实景：顶导统一收敛导航层级；支持沙箱执行、快速问答与升级深度研报三态协同，右侧面板沉淀脚本产物与知识库。</figcaption>
+          <figcaption>演进蓝图：以 Portfolio 持仓标的为核心时间轴，把买入立项、盯盘异动、沙箱证伪与最终复盘串联成完整生命周期。</figcaption>
         </figure>
 
-        <div class="card-grid">
-          <div class="sub-card">
-            <span class="sc-tag">01 · 受控隔离沙箱</span>
-            <h4>独立目录跑 Python + Matplotlib 出图</h4>
-            <p>针对量化回测与长区间分析需求，在受控工作区创建任务目录、拉取历史行情并由 Python 渲染高分辨率图表（PNG）与分析文档。</p>
+        <div class="retro-grid">
+          <div class="retro-col">
+            <h4>这轮完整重构验证成立的产品判断</h4>
+            <ul>
+              <li><b>工作台分层 + 持仓底座打通后，摩擦明显下降：</b>用户不再把精力耗在“重新描述标的”或“把聊天记录截屏搬去表格”上。</li>
+              <li><b>体验瓶颈常在模块接缝处：</b>自然语言切标延迟一轮、深研完追问被迫重跑、跳一页语言参数丢失——把接缝缝平，比堆新 AI 按钮更重要。</li>
+            </ul>
           </div>
-          <div class="sub-card">
-            <span class="sc-tag">02 · 主动定时盯盘与派单</span>
-            <h4>异动触发后台执行，告别死等</h4>
-            <p>设定价格波动或公告阈值后由后台轮询守护，触发通知时可一键自动向指定 Agent 派发复核任务并推送站内提醒。</p>
-          </div>
-          <div class="sub-card">
-            <span class="sc-tag">03 · 论点强化 / 证伪闭环</span>
-            <h4>拿着你的原话，检验新消息</h4>
-            <p>当监控捕获到财报或突发消息时，系统会自动比对用户知识库里沉淀的既有投资论点，给出强化（STRENGTHEN）或证伪预警（FALSIFY）。</p>
-          </div>
-          <div class="sub-card">
-            <span class="sc-tag">04 · PDF 导读 &amp; 提案制记忆</span>
-            <h4>只基于勾选资料，删除可追溯</h4>
-            <p>支持上传研报/PDF 生成结构化来源导读（关键发现与建议追问）；长期记忆采用确认提案制，避免 AI 把未验证观点私自写入记忆。</p>
+          <div class="retro-col is-limit">
+            <h4>下一阶段的三块关键拼图</h4>
+            <ul>
+              <li><b>以持仓标的为轴的时间线复盘：</b>把建仓时的研报、期间 Watch 预警、沙箱核查与调仓复盘收口到同一条单标时间线。</li>
+              <li><b>商业级数据授权与长尾口径治理：</b>接入更稳定的商业行情与跨市场非标会计科目归并词典，压缩极端时段接口限流导致的缺口。</li>
+              <li><b>移动端早晚报与简报轻消费：</b>保持桌面端高密度主力工作台的同时，把 Watch 推送与 Studio 语音简报延展到碎片化触达场景。</li>
+            </ul>
           </div>
         </div>
 
         <div class="callout" id="try">
-          <b>四个线上体验入口（阿里云香港 ECS HTTPS 直连，免登录可试玩）</b>
-          <p style="margin-top:8px">建议从 <b>Chat-Bot</b> 或 <b>深度研报</b> 开始体验答后推送，再切换到 <b>Personal-Agent</b> 查看沙箱与知识库闭环；或先访问 <a href="https://47.243.118.32.nip.io/landing" rel="noopener" target="_blank">FinDesk 产品全景首页（/landing）↗</a>。</p>
+          <b>线上公开可试玩（阿里云香港 ECS · 免登录体验全部主工作区与联动工具）</b>
+          <p style="margin-top:8px">建议顺序：先在 <b>Chat-Bot</b> 体验即时问答与「送入 Studio / 看 K 线」，再去 <b>Deep Research</b> 试一次多阶段深研与「带去 Chat 快问」，或到 <b>Personal-Agent</b> 查看沙箱脚本产物。</p>
         </div>
 
         <div class="card-grid">
           <div class="sub-card is-featured">
-            <span class="sc-tag">形态一 · 高频研究起点 · 免登录</span>
-            <h4>Chat-Bot 极速问答与可执行推送（/chat）</h4>
-            <p>并行检索行情/估值/资讯，支持默认/多头/排雷/风控四视角重答；答后卡片可直接设盯盘、做简报、跳深度研报或派沙箱出图。</p>
+            <span class="sc-tag">核心工作区 01 · 秒级入口</span>
+            <h4>Chat-Bot 即时问答与跨页联动（/chat）</h4>
+            <p>并行取证、四视角重答、三层渐进引用核验，以及直达 K 线、盯盘与 Studio 工坊。</p>
             <div class="sc-act">
               <a class="btn btn-sm" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">打开 Chat-Bot ↗</a>
             </div>
           </div>
 
           <div class="sub-card is-featured">
-            <span class="sc-tag">形态一 · 深度研报引擎（非深度思考）</span>
-            <h4>6 阶段全网深度研报工作台（/research）</h4>
-            <p>清晰区别于单轮“深度思考”：完整展示规划、多轮检索、深读、反思与引用成稿过程，并支持一键存入知识库或转设盯盘。</p>
+            <span class="sc-tag">核心工作区 02 · 自主深研</span>
+            <h4>Deep Research 深度研报（/research）</h4>
+            <p>关联 Portfolio 持仓自动解读，展示多阶段检索流程，支持携摘要回 Chat 秒级追问。</p>
             <div class="sc-act">
               <a class="btn btn-sm" href="https://47.243.118.32.nip.io/research" rel="noopener" target="_blank">打开深度研报 ↗</a>
             </div>
           </div>
 
           <div class="sub-card">
-            <span class="sc-tag">形态二 · 隔离沙箱与知识库</span>
-            <h4>Personal-Agent 个人工作台（/agent）</h4>
-            <p>独立角色预设、沙箱 Python 回测出图、人机确认状态机（<code>waiting_user</code>）、定时盯盘自动派单与论点证伪审计。</p>
+            <span class="sc-tag">核心工作区 03 · 异步沙箱</span>
+            <h4>Personal-Agent 工作台（/agent）</h4>
+            <p>独立沙箱执行 Python 与出图、行内直下产物芯片、定时派单联动与论点证伪。</p>
             <div class="sc-act">
               <a class="btn btn-sm btn-ghost" href="https://47.243.118.32.nip.io/agent" rel="noopener" target="_blank">打开 Personal-Agent ↗</a>
             </div>
           </div>
 
           <div class="sub-card">
-            <span class="sc-tag">形态一 · 统一口径行情视图</span>
-            <h4>跨市场 K 线与估值看板（/chat/desk）</h4>
-            <p>A 股 / 港股 / 美股搜索下拉与回车切换、K 线均线指标、PE/PB/PS 快照与 52 周区间，与 Chat-Bot 共享底层数据与计算口径。</p>
+            <span class="sc-tag">协同工具 · 看板与持仓</span>
+            <h4>K 线估值看板 &amp; 自选持仓（/chat/desk · /portfolio）</h4>
+            <p>统一估值口径的跨市场 K 线、均线技术读盘、以及驱动全站视角的自选持仓池。</p>
             <div class="sc-act">
               <a class="btn btn-sm btn-ghost" href="https://47.243.118.32.nip.io/chat/desk" rel="noopener" target="_blank">打开 K 线看板 ↗</a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05 评测账本与复盘 -->
-      <section class="chapter" id="retro">
-        <span class="eyebrow">05 / 量化评测账本与边界复盘</span>
-        <h2>单步消融数据全部可追溯，同时坦诚当前产品边界与待补工程项。</h2>
-        <p>整个基座评测围绕 Qwen3-4B 这种 4B 小参数底座在「数字、单位、出处必须全对」的严苛口径下做单步消融对照。结果证明：哪怕基座模型很小，只要底表洗净、算术交代码、护栏卡死，关键可靠性指标就会大幅跃升。</p>
-
-        <div id="eval"></div>
-        <figure class="fig">
-          <div aria-label="点击放大查看 AI Agent 产品评估四维体系图" class="fig-zoom" role="button" tabindex="0">
-            <img alt="AI Agent 产品评估四维体系：模型质量、成本与效率、业务与风控、防作弊评测纪律" height="1024" loading="lazy" src="../assets/img/home/home-eval-matrix.webp" width="1536"/>
-            <span class="zoom-pill">点击放大</span>
-          </div>
-          <figcaption>评估体系约束：不仅看离线答案质量，还把调用成本、响应时延、拒答诚实度与防作弊隔离写进同一张验收表。</figcaption>
-        </figure>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>改造与对照步骤</th>
-                <th>评测集范围</th>
-                <th>可验证数据变化</th>
-                <th>提炼出的产品决策原则</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>1. 错题日志归因 + 重洗年报底表</b></td>
-                <td>Dev 开发集 30 题</td>
-                <td>确认 <b>17 / 27 错题（63%）</b> 源于表格解析与单位换算</td>
-                <td>答不准先查数据源与口径字典，调提示词掩盖不了脏数据</td>
-              </tr>
-              <tr>
-                <td><b>2. 算术剥离给代码 + 无出处拦截</b></td>
-                <td>120 题真实年报题库</td>
-                <td>无出处编造数字比例 <b><code>26.67% → 0%</code></b></td>
-                <td>金融场景靠代码护栏与后置校验兜底，不依赖大模型“自觉遵守”</td>
-              </tr>
-              <tr>
-                <td><b>3. 前置意图路由分流（Query Router）</b></td>
-                <td>同上 120 题基准</td>
-                <td>大模型调用量 <b><code>-50%</code></b>，平均耗时 <b><code>3.36s → 2.36s</code></b></td>
-                <td>约一半简单查数请求无需进大模型推理，同时降低成本与首字等待</td>
-              </tr>
-              <tr>
-                <td><b>4. 整套基座护栏前后对照</b><br/><span class="muted">（4B 小模型数字/单位/出处严苛全对口径）</span></td>
-                <td>120 题隔离考卷</td>
-                <td>Dev 全对率 <b><code>6.67% → 43.33%</code></b><br/>Val 泛化全对率 <b><code>6.67% → 13.33%</code></b></td>
-                <td>护栏配合净表可数倍提效，但跨公司非标科目长尾映射仍受底座能力制约</td>
-              </tr>
-              <tr>
-                <td><b>5. 2,000 条微调（SFT）对照实验</b></td>
-                <td>同分布合成题 vs 60 道真实跨公司题</td>
-                <td>合成题 <b><code>75.5% → 100%</code></b>，真实跨公司题<b>无提升</b></td>
-                <td>果断停训不上生产——SFT 仅学会句式，没解决跨公司附注查表问题</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="retro-grid">
-          <div class="retro-col">
-            <h4>这套架构做对了哪些关键取舍</h4>
-            <ul>
-              <li><b>先立盲测与防作弊纪律，再决定做不做微调：</b>如果没有隔离 Blind 集，2,000 条微调在合成题上的满分很容易误导团队多养一套无效训练管线。</li>
-              <li><b>按心智拆出双形态并用“答后推送”打通闭环：</b>让 Chat-Bot 专心解决“高频问数 + 深度研报”，Personal-Agent 专心解决“沙箱执行 + 盯盘记忆”，避免两边功能相互拖拽。</li>
-              <li><b>把诚实变成产品设计的一部分：</b>明确告知深度研报非深度思考、6 周样本不出年度回撤、接口熔断直报缺口、AI 观点先提案再确认，大幅降低了错判隐蔽性。</li>
-            </ul>
-          </div>
-          <div class="retro-col is-limit">
-            <h4>当前仍然存在的短板与上线边界</h4>
-            <ul>
-              <li><b>跨公司非标会计科目对齐长尾：</b>4B 严苛口径下 Val 仅 <code>13.33%</code>，不同财报附注里的同义科目（如“履约成本”vs“营业成本明细”）仍需持续扩展会计语义归并词典。</li>
-              <li><b>免费/第三方数据源授权与限流：</b>部分历史估值序列受接口限制或跨境网络超时触发熔断（香港机对 iFinD 已补足超时控制与冷却），面向大规模多租户商用前仍需正式商业行情数据授权。</li>
-              <li><b>删除任务在托管层的边界：</b>记忆删除已在检索层秒级生效，但第三方大模型厂商保留期与数据库冷备份无法在应用层自证物理抹除，产品交互上必须如实提示而非伪装“已完全清除”。</li>
-            </ul>
           </div>
         </div>
       </section>
