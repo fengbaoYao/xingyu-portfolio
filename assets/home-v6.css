@@ -212,7 +212,7 @@ h1, h2, h3, h4 {
 /* ---------- Opening Stage (Monumental non-split hero bleeding to y = 0) ---------- */
 .hero-canvas {
   margin-top: -68px;
-  padding: clamp(112px, 13vw, 152px) 0 clamp(48px, 6vw, 76px);
+  padding: clamp(92px, 8.5vw, 118px) 0 clamp(40px, 5vw, 64px);
   background:
     radial-gradient(64% 58% at 50% 0%, rgba(15, 92, 71, 0.09) 0%, rgba(15, 92, 71, 0) 72%),
     linear-gradient(180deg, #EAEEEC 0%, var(--bg) 56%);
@@ -224,30 +224,50 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
+.hero-role {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 auto 14px;
+}
+
 .hero-center h1 {
   font-size: var(--hero-display);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--ink);
   margin-bottom: 22px;
 }
-.hero-clause {
+.hero-chunk {
   display: inline-block;
 }
 
-.hero-sub {
-  max-width: 58ch;
-  margin: 0 auto 18px;
+.hero-body {
+  max-width: 38em;
+  margin: 0 auto 26px;
   font-size: var(--text-body);
   line-height: 1.78;
   color: var(--ink-2);
 }
+.hero-body p {
+  max-width: none;
+  margin: 0 0 4px;
+}
+.hero-body p:last-child {
+  margin-bottom: 0;
+}
+.hero-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
 
-.hero-tagline {
-  font-size: var(--text-sm);
-  color: var(--muted);
-  margin: 0 auto 10px;
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .hero-status {
@@ -256,9 +276,9 @@ h1, h2, h3, h4 {
   justify-content: center;
   gap: 8px;
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--accent);
-  margin: 0 auto 24px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 auto;
 }
 
 .status-dot {
@@ -290,10 +310,32 @@ h1, h2, h3, h4 {
   transform: translateY(-1px);
 }
 
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.cta-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(15, 92, 71, 0.04);
+}
+
 /* Centered wide portrait stage visible in the opening screen */
 .portrait-stage {
   max-width: 980px;
-  margin: clamp(32px, 4.5vw, 48px) auto 0;
+  margin: clamp(28px, 3.8vw, 40px) auto 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -326,7 +368,8 @@ h1, h2, h3, h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 12px;
   padding: 14px 6px 2px;
 }
@@ -554,6 +597,66 @@ h1, h2, h3, h4 {
   font-size: var(--text-sm);
   color: var(--muted);
   margin-bottom: 16px;
+}
+
+/* ---------- Problem / Decision / Result Triad ---------- */
+.work-triad {
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.triad-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.triad-row dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.triad-row dd {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-2);
+  line-height: 1.72;
+}
+
+/* ---------- Judgement Section (Dark obsidian band, 4 crisp rules) ---------- */
+.judgement-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-on-dark);
+}
+.judgement-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line-on-dark);
+}
+.judgement-claim {
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink-on-dark);
+}
+.judgement-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-on-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.judgement-link:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Section 2: How I Work (Dark obsidian band + segmented tabs) ---------- */
@@ -870,6 +973,25 @@ h1, h2, h3, h4 {
   }
   .nav.open { display: flex; }
   .brand-sub { display: none; }
+}
+
+@media (max-width: 640px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
+  }
+  .triad-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .judgement-list li {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
