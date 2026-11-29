@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Court Diary 网球盲操记录与 AI 剪辑 — 星宇</title>
-<meta content="星宇开发的 iOS + Apple Watch 网球录球与剪辑应用（TestFlight 实测中）：场上抬腕盲操记好球，赛后用自训声纹模型先滤掉 85%+ 捡球时长，再按需切片追踪球路轨迹。" name="description"/>
+<meta content="星宇开发的 iOS + Apple Watch 网球录球与剪辑应用（TestFlight 实测中）：场上抬腕盲操记好球，赛后用自训声纹模型先砍掉绝大部分走动捡球死时长，将两小时原片缩减至 12%–15% 待选回合，再按需切片追踪球路轨迹。" name="description"/>
 <link href="../assets/img/favicon.png" rel="icon"/>
 <link href="../assets/styles.css" rel="stylesheet"/>
 <script defer="" src="../assets/site.js"></script>
@@ -28,12 +28,12 @@
       <span class="status st-beta">TestFlight 真机球友实测中</span>
     </div>
     <h1 id="t">Court Diary — 网球场盲操记好球与赛后 AI 快剪</h1>
-    <p class="case-sub">给自己和球友写的 iOS + Apple Watch 网球录球剪辑 App。平时打一场球录两小时，85% 以上的时间都在走动、擦汗和捡球；场上满手汗没法跑到底线看手机，回家对着十几 G 的原片拖进度条找十几个好球又很耗精力。我做了一套先在场上盲按手表或喊口令打标、下场后用声音模型几秒筛掉捡球片段、再只对挑出来的回合画球路弧线的工具，点三次屏幕就能导出 60 秒视频发朋友圈。</p>
+    <p class="case-sub">给自己和球友写的 iOS + Apple Watch 网球录球剪辑 App。平时打一场球录两小时，85% 以上的时间都在走动、擦汗和捡球；场上满手汗没法跑到底线看手机，回家对着十几 G 的原片拖进度条找十几个好球又很耗精力。我做了一套先在场上盲按手表或喊口令打标、下场后用声音模型几秒筛掉绝大部分死球片段（留下约 12%–15% 的待选回合）、再只对挑出来的回合画球路弧线的工具，点三次屏幕就能导出 60 秒视频发朋友圈。</p>
 
     <div aria-label="核心指标" class="metric-row four">
       <div class="metric-box">
-        <span class="m-val">85%+</span>
-        <span class="m-lbl">先按声音粗筛，几秒过滤八成以上捡球时长</span>
+        <span class="m-val">留 12%–15%</span>
+        <span class="m-lbl">先按声音粗筛，两小时原片几秒缩减至十余分钟待选回合</span>
       </div>
       <div class="metric-box">
         <span class="m-val">≤ 3 次点击</span>
@@ -109,7 +109,7 @@
           </div>
         </div>
 
-        <p>所以我立项时给自己定了两条死标准：第一，场上盲操记好球，不看屏幕靠手表震动或语音反馈确认；第二，赛后自动过滤掉 85% 以上的捡球无效时长，从长按收工到导出 60 秒朋友圈集锦，核心点击控制在 3 次以内。</p>
+        <p>所以我立项时给自己定了两条死标准：第一，场上盲操记好球，不看屏幕靠手表震动或语音反馈确认；第二，赛后先把两小时里占八成多的走动捡球废片压到 15% 左右再交给人选，从长按收工到导出 60 秒朋友圈集锦，核心点击控制在 3 次以内。</p>
       </section>
 
       <!-- 02 为什么纯视觉跑不通 -->
@@ -145,17 +145,17 @@
           <p class="dq">怎么在不把手机跑烫的前提下，从两小时录像里切出回合还能画球路？</p>
           <ul class="opts">
             <li><b>方案 A · 全程交给视觉模型逐帧找球</b>算力消耗大十倍，等待时间长，捡球时随手颠球也会被画出一堆碎轨迹。</li>
-            <li class="chosen"><b>方案 B · 自训声纹模型几秒滤掉 85%+ 废片 → 仅对高光按 1 秒切片跑视觉 ✓</b>音轨的数据量比视频画面小几个数量级。先用轻量声纹模型几秒扫完两小时音轨，识别我喊的口令和密集击球声，砍掉 <code>85%+</code> 捡球时间；然后只把留下的十几段高光按<strong>每秒切片</strong>喂给微调后的 <code>GridTrackNet</code> 追踪球路，把内存锁在安全范围内。</li>
+            <li class="chosen"><b>方案 B · 自训声纹模型先砍掉绝大部分死球（留 12%–15% 待选回合） → 仅对高光按 1 秒切片跑视觉 ✓</b>音轨的数据量比视频画面小几个数量级。先用轻量声纹模型几秒扫完两小时音轨，识别口令和密集击球声，将待选时长压到原片的 <code>12%–15%</code>（好球保留率由场上盲标保底）；然后只把挑定的回合按<strong>每秒切片</strong>喂给微调后的 <code>GridTrackNet</code> 追踪球路，把内存锁在安全范围内。</li>
           </ul>
           <p class="d-note"><b>回合起止切分：</b>打赢一分后才会喊好球或按手表，如果死板地「往前切 8 秒」，一拍 Ace 会塞进一堆准备动作，20 拍拉锯又会被截断。程序会把触发点当成结束锚点，沿着音轨往前回溯连续击球声脉冲，把切片自动对齐到「发球前 1 秒 → 得分后 1.5 秒」。</p>
         </div>
 
         <figure class="fig">
           <div aria-label="点击放大查看 Court Diary 端侧两步推理管线与无 AI 保底链图" class="fig-zoom" role="button" tabindex="0">
-            <img alt="Court Diary 端侧两步推理管线：抗噪声纹粗筛 85%+ 捡球时长、GridTrackNet 1 秒切片追踪与物理抛物线平滑" height="533" loading="lazy" src="../assets/img/home/home-court-pipeline.webp" width="1600"/>
+            <img alt="Court Diary 端侧两步推理管线：抗噪声纹粗筛留 12%–15% 待选回合、GridTrackNet 1 秒切片追踪与物理抛物线平滑" height="533" loading="lazy" src="../assets/img/home/home-court-pipeline.webp" width="1600"/>
             <span class="zoom-pill">点击放大</span>
           </div>
-          <figcaption>端侧两步推理管线与三层保底链：声纹先滤掉 85%+ 捡球时长，再按 1 秒切片追踪轨迹并做重力抛物线平滑。</figcaption>
+          <figcaption>端侧两步推理管线与三层保底链：声纹粗筛仅保留约 12%–15% 的有效候选回合，再按 1 秒切片追踪轨迹并做重力抛物线平滑。</figcaption>
         </figure>
 
         <figure class="fig">
@@ -183,7 +183,7 @@
               <text fill="#3f433b" font-family="-apple-system,PingFang SC,sans-serif" font-size="12" x="18" y="106">• 校验「本人音色 + 近场大音量」</text>
               <text fill="#3f433b" font-family="-apple-system,PingFang SC,sans-serif" font-size="12" x="18" y="128">• 屏蔽隔壁球场喊「好球」的误触发</text>
               <text fill="#3f433b" font-family="-apple-system,PingFang SC,sans-serif" font-size="12" x="18" y="150">• 顺击球声回溯找准发球起点</text>
-              <text fill="#1b4d38" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" x="18" y="196">→ 过滤掉 85%+ 捡球垃圾时长</text>
+              <text fill="#1b4d38" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" x="18" y="196">→ 保留 12%–15% 有效候选回合</text>
             </g>
             <path d="M532 139 H560" stroke="#1b4d38" stroke-width="1.5"></path>
             <polygon fill="#1b4d38" points="560,139 552,134 552,144"></polygon>
@@ -247,22 +247,22 @@
       <!-- 05 实测状态与短板 -->
       <section class="chapter" id="retro">
         <span class="eyebrow">05 / 实测状态与短板</span>
-        <h2>TestFlight 球友实测中，双打多人声纹和特殊场地还在补样本。</h2>
-        <p>目前 Court Diary 已打包上线 <strong>iOS TestFlight</strong>，由我自己和球友在深圳室外硬地和夜场灯光球场真机实测。根据实测日志，声音粗筛能稳定过滤掉每场 <strong>85% 以上</strong> 的捡球和死球时长；从按住收工、滑卡凑够 60 秒到导出朋友圈，<strong>3 次核心点击</strong>的主流程已经跑通。</p>
+        <h2>TestFlight 球友实测反馈：改掉了误触与窜音，双打声纹和特殊场地还在补样本。</h2>
+        <p>目前 Court Diary 已打包上线 <strong>iOS TestFlight</strong>，由我自己和三位常一起打球的球友在深圳室外硬地与夜场灯光场真机实测。根据实测日志，两小时原片经声音粗筛后，平均留下的待选片段占总时长的 <strong>12%–15%</strong>（且依靠场上盲按保底，未出现完整好球回合漏删）；球友真实反馈直接推动了两次关键改动——烈日反光下小按钮极易按停录像，于是把结束触发改成了长按左半屏；隔壁场叫好误触发后，大家重录了双打底噪加上近场音量校验。从按住收工、滑卡凑够 60 秒到导出朋友圈，<strong>3 次核心点击</strong>的主流程已经跑通。</p>
 
         <div class="retro-grid">
           <div class="retro-col">
             <h4>做对的几点</h4>
             <ul>
               <li>自己拿着手机去球场打球测试，像「开录前 8 秒不黑屏」「3 秒内连点合并成一条」都是满手汗打两盘才发现的需求。</li>
-              <li>用极轻的音频模型先把两小时缩减十倍，再交给视觉模型，端侧发热量才能压住。</li>
+              <li>用极轻的音频模型把待选切片缩减到原来的约七分之一，再交给视觉模型，端侧发热量才能压住。</li>
               <li>在深度学习输出后面加一层刚体抛物线约束，比盲目加大模型管用。</li>
             </ul>
           </div>
           <div class="retro-col is-limit">
             <h4>目前的局限与后续</h4>
             <ul>
-              <li><b>实测范围说明：</b>过滤 85%+ 捡球时长与 ≤ 3 次点击来自我和球友团的 TestFlight 实测记录，尚未经过大规模公网冷启动用户验证。</li>
+              <li><b>实测范围说明：</b>约 12%–15% 的候选保留率与 ≤ 3 次点击来自我和球友团的 TestFlight 实测记录，尚未经过大规模公网冷启动用户验证。</li>
               <li><b>双打与花色场地短板：</b>当前声纹模型主要识别手机主人一个人的声音，双打时四个人都在喊，接下来会加上开打前搭档各喊一句绑定声纹；另外在红土场、室内深蓝地胶和傍晚强逆光下，远端小球追踪偶尔会断线，还在继续攒实拍样本。</li>
             </ul>
           </div>
