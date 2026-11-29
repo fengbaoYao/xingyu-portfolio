@@ -38,8 +38,10 @@
 <section aria-labelledby="hero-title" class="hero-canvas">
   <div class="wrap">
     <div class="hero-center">
-      <h1 id="hero-title">把大模型做成可核验、算得清账的生产系统</h1>
-      <p class="hero-sub">星宇，深圳十年金融科技一线。做金融系统让我习惯先问最坏情况：评估集怎么防作弊，以及推理成本、响应延迟与幻觉风险之间如何取舍。</p>
+      <h1 id="hero-title"><span class="hero-clause">金融 Agent 产品经理</span> <span class="hero-clause">· 十年金融科技一线</span></h1>
+      <p class="hero-sub">星宇，深圳。现任头部财险金融科技部二级主管，主导过全量上线的理赔影像 AI 分流（召回率 99.63%，盲抽 1,650 张零漏检）；业余做了可公开体验的投研 Agent 工作台 FinDesk。做金融系统让我习惯先问最坏情况：评估集怎么防作弊，推理成本、响应延迟与幻觉风险之间如何取舍。</p>
+      <p class="hero-tagline">把大模型做成可核验、算得清账的生产系统</p>
+      <p class="hero-status"><span aria-hidden="true" class="status-dot"></span>正在看金融 Agent 产品经理的机会（深圳）</p>
       <a class="cta-primary" href="#work">浏览代表作品</a>
     </div>
 
@@ -49,7 +51,7 @@
         <img alt="星宇的点云肖像：正装" aria-hidden="true" class="p-img p-life" decoding="async" fetchpriority="low" height="1200" src="assets/img/portrait-point-cloud-original-face-v6.webp" width="900"/>
       </div>
       <figcaption class="portrait-bar">
-        <span class="portrait-note">十年金融科技研发、运维与产品带队背景 · 五个真实上线或持续日用的 AI 项目</span>
+        <span class="portrait-note">十年金融科技研发、运维与产品带队背景 · 1 个生产全量上线、1 个可公开体验的投研 Agent、3 个持续日用的 AI 工具</span>
         <div aria-label="切换肖像" class="seg-control" role="group">
           <button aria-pressed="true" data-portrait-btn="work" type="button">工作</button>
           <button aria-pressed="false" data-portrait-btn="life" type="button">正装</button>
@@ -92,19 +94,6 @@
     </article>
 
     <div class="work-list">
-      <article class="work-spread is-diagram" data-case-href="cases/rstack-guide/index.html">
-        <figure class="work-media" style="margin:0;">
-          <img alt="rstack 双 AI 分工、每周会话扫描与历史错题重跑架构图" height="1182" loading="lazy" sizes="(max-width: 900px) 100vw, 44vw" src="assets/img/rstack/rstack-overview-960.webp" srcset="assets/img/rstack/rstack-overview-960.webp 960w, assets/img/rstack/rstack-overview.webp 1330w" width="1330"/>
-        </figure>
-        <div>
-          <span class="meta-line">rstack · 双 AI 协同与每周错题复盘 · 连续 4 期日用追踪</span>
-          <h3 class="work-title-lg"><a href="cases/rstack-guide/index.html">让架构决策与脏活分离的研发底座</a></h3>
-          <p>为了让主窗口专注产品方案而不被数十个源码文件和报错日志撑爆，我将任务拆为前端架构验收与后台施工，并每周扫描会话日志，把高频卡点沉淀成短命令和前置拦截钩子。</p>
-          <p class="work-metric-line">实测表现：连续 4 期跟踪工具摸索查帮助频次下降 55%，高危拦截下降 78%，第四期接入外部新接口报错回升也如实记账。</p>
-          <a class="text-link" href="cases/rstack-guide/index.html">查看 4 期复盘账本与口径修正 →</a>
-        </div>
-      </article>
-
       <article class="work-spread is-diagram" data-case-href="cases/image-routing.html">
         <figure class="work-media" style="margin:0;">
           <img alt="理赔影像智能分流：需识别单据进入大模型解析，无字现场照直接跳过" height="887" loading="lazy" sizes="(max-width: 900px) 100vw, 44vw" src="assets/img/claims-image-routing-hero-light-v1-960.webp" srcset="assets/img/claims-image-routing-hero-light-v1-960.webp 960w, assets/img/claims-image-routing-hero-light-v1.webp 1774w" width="1774"/>
@@ -115,6 +104,19 @@
           <p>针对无字现场照与收费单混入视觉大模型带来的算力浪费，依据非对称错误代价把需认字单据召回率设为红线；按外观归并 23 类并将放行阈值解耦配置，联合一线团队盲抽 1,650 张跳过照片确认零漏检后推向全量。</p>
           <p class="work-metric-line">生产结果：测试集召回率 99.63%，视觉大模型调用次数压降约 25%（不与整体账单混淆），支持阈值秒级热更新。</p>
           <a class="text-link" href="cases/image-routing.html">查看完整业务决策与盲抽验收 →</a>
+        </div>
+      </article>
+
+      <article class="work-spread is-diagram" data-case-href="cases/rstack-guide/index.html">
+        <figure class="work-media" style="margin:0;">
+          <img alt="rstack 双 AI 分工、每周会话扫描与历史错题重跑架构图" height="1182" loading="lazy" sizes="(max-width: 900px) 100vw, 44vw" src="assets/img/rstack/rstack-overview-960.webp" srcset="assets/img/rstack/rstack-overview-960.webp 960w, assets/img/rstack/rstack-overview.webp 1330w" width="1330"/>
+        </figure>
+        <div>
+          <span class="meta-line">rstack · 双 AI 协同与每周错题复盘 · 连续 4 期日用追踪</span>
+          <h3 class="work-title-lg"><a href="cases/rstack-guide/index.html">让架构决策与脏活分离的研发底座</a></h3>
+          <p>为了让主窗口专注产品方案而不被数十个源码文件和报错日志撑爆，我将任务拆为前端架构验收与后台施工，并每周扫描会话日志，把高频卡点沉淀成短命令和前置拦截钩子。</p>
+          <p class="work-metric-line">实测表现：第 1 期查帮助频次降 55%，第 4 期高危拦截降 78%；第 4 期工具报错率反弹至 20.2/千次，已记入账本。</p>
+          <a class="text-link" href="cases/rstack-guide/index.html">查看 4 期复盘账本与口径修正 →</a>
         </div>
       </article>
 
@@ -156,13 +158,13 @@
 
     <div class="practice-bar">
       <div aria-label="做事方式切换" class="practice-tabs" role="tablist">
-        <button aria-controls="spanel-01" aria-selected="true" class="is-active" data-skill-tab="01" id="stab-01" role="tab" type="button">把需求翻成契约</button>
+        <button aria-controls="spanel-01" aria-selected="false" data-skill-tab="01" id="stab-01" role="tab" type="button">把需求翻成契约</button>
         <button aria-controls="spanel-02" aria-selected="false" data-skill-tab="02" id="stab-02" role="tab" type="button">按错误代价定指标</button>
         <button aria-controls="spanel-03" aria-selected="false" data-skill-tab="03" id="stab-03" role="tab" type="button">敢自查水分与止损</button>
         <button aria-controls="spanel-04" aria-selected="false" data-skill-tab="04" id="stab-04" role="tab" type="button">永远留保底与降级</button>
         <button aria-controls="spanel-05" aria-selected="false" data-skill-tab="05" id="stab-05" role="tab" type="button">人机界面各司其职</button>
       </div>
-      <button aria-pressed="false" class="practice-expand-btn" data-skill-expand="" type="button">展开全部 5 维</button>
+      <button aria-pressed="true" class="practice-expand-btn" data-skill-expand="" type="button">收起为单维视图</button>
     </div>
 
     <div data-skill-stack="">
@@ -182,7 +184,7 @@
         <a class="practice-link" href="cases/image-routing.html">查看理赔影像分流案例详情 →</a>
       </article>
 
-      <article aria-labelledby="stab-02" class="practice-panel" data-skill-panel="02" hidden="" id="spanel-02" role="tabpanel">
+      <article aria-labelledby="stab-02" class="practice-panel" data-skill-panel="02" id="spanel-02" role="tabpanel">
         <h3>非对称错误代价定指标</h3>
         <p class="practice-statement">不用平均准确率自欺欺人，谁错不起就先卡死谁的红线。</p>
         <div class="practice-grid">
@@ -198,7 +200,7 @@
         <a class="practice-link" href="cases/image-routing.html#analysis">查看错误代价分析与指标定义 →</a>
       </article>
 
-      <article aria-labelledby="stab-03" class="practice-panel" data-skill-panel="03" hidden="" id="spanel-03" role="tabpanel">
+      <article aria-labelledby="stab-03" class="practice-panel" data-skill-panel="03" id="spanel-03" role="tabpanel">
         <h3>评测防作弊与果断止损</h3>
         <p class="practice-statement">宁肯把变差的数字和止损线摊开在台面上，也不拿同分布高分自嗨。</p>
         <div class="practice-grid">
@@ -214,7 +216,7 @@
         <a class="practice-link" href="cases/rstack-guide/index.html#delivery">查看 rstack 口径修正与四期实录 →</a>
       </article>
 
-      <article aria-labelledby="stab-04" class="practice-panel" data-skill-panel="04" hidden="" id="spanel-04" role="tabpanel">
+      <article aria-labelledby="stab-04" class="practice-panel" data-skill-panel="04" id="spanel-04" role="tabpanel">
         <h3>物理边界下的降级与保底链</h3>
         <p class="practice-statement">AI 模型永远可能出错或过热退出，核心体验必须有一条脱离 AI 也能走通的路。</p>
         <div class="practice-grid">
@@ -230,7 +232,7 @@
         <a class="practice-link" href="cases/court-diary.html#decisions">查看端侧降级策略与实地实测 →</a>
       </article>
 
-      <article aria-labelledby="stab-05" class="practice-panel" data-skill-panel="05" hidden="" id="spanel-05" role="tabpanel">
+      <article aria-labelledby="stab-05" class="practice-panel" data-skill-panel="05" id="spanel-05" role="tabpanel">
         <h3>自然语言与图形界面合理协同</h3>
         <p class="practice-statement">对话负责表达模糊意图，图形界面守住确定核对与成果交付，不再让所有事挤在单框里。</p>
         <div class="practice-grid">
@@ -263,7 +265,7 @@
         </div>
         <h3>什么时候上 Agent，什么时候留给代码与图形界面？</h3>
         <p>查现价和四则算术交给确定性代码，高频核盘和规则设置留给图形界面，把多轮规划与跨源综合才交给智能体。</p>
-        <a class="text-link" href="cases/financial-bot.html#architecture">看 FinDesk 协同架构 →</a>
+        <a class="text-link" href="cases/financial-bot.html#architecture">看：什么交给开口说，什么留给图形界面 →</a>
       </article>
 
       <article class="note-entry" data-case-href="cases/financial-bot.html#decisions">
@@ -272,7 +274,7 @@
         </div>
         <h3>为什么跑通了高分微调，最后还是决定不上生产？</h3>
         <p>模型在同分布题库拿到满分只代表学会了回答腔调；放到新公司年报附注不涨分，就该及时止损把精力还给数据源和护栏。</p>
-        <a class="text-link" href="cases/financial-bot.html#decisions">看核心取舍与护栏设计 →</a>
+        <a class="text-link" href="cases/financial-bot.html#decisions">看：让系统可靠，比让模型看起来聪明重要 →</a>
       </article>
 
       <article class="note-entry" data-case-href="cases/image-routing.html#analysis">
@@ -281,7 +283,7 @@
         </div>
         <h3>为什么整体准确率到了 95%，依然过不了业务验收？</h3>
         <p>误放无字照片只多耗一次模型费用，漏掉一张手写收据却会触发实打实的赔付风险。错误代价不对称时必须重新定义核心指标。</p>
-        <a class="text-link" href="cases/image-routing.html#analysis">看错误代价与指标重构 →</a>
+        <a class="text-link" href="cases/image-routing.html#analysis">看：把主指标扭成需认字单据召回率 →</a>
       </article>
 
       <article class="note-entry" data-case-href="cases/rstack-guide/index.html#retro">
@@ -290,7 +292,7 @@
         </div>
         <h3>为什么靠静态规矩教不会 AI，必须靠环境约束兜底？</h3>
         <p>规则文档写到几百行照样在翻完十个文件后遗忘；隔离主上下文、将高频卡点封装成短脚本与前置拦截才是长效防线。</p>
-        <a class="text-link" href="cases/rstack-guide/index.html#retro">看上下文隔离与四期实测 →</a>
+        <a class="text-link" href="cases/rstack-guide/index.html#retro">看：查帮助降 55%，第四期变差的指标也记账 →</a>
       </article>
     </div>
   </div>
@@ -346,6 +348,7 @@
         <h2>关于我</h2>
         <p>我习惯从生产系统的底线思考 AI 产品。比起对话界面本身能写多长的文字，我更在意任务应不应该交给语言模型、算不准时哪一步用代码托住、调用开销是否算得过账，以及出问题后能不能沿日志定位到底。</p>
         <p>十年金融科技的一线开发与团队管理经验，让我面对新概念时保持克制，也具备从问题定义一直推到上线验收的动手能力。</p>
+        <p>目前在看金融 Agent 产品经理的机会，base 深圳。最想做的方向是投研 Agent：对话式投研、行情异动解读、研报核验，也就是 FinDesk 正在做的事。</p>
       </div>
       <figure class="about-visual" style="margin:0;">
         <img alt="工程清单、终端与检索放大镜手绘视觉图" height="800" loading="lazy" src="assets/img/home/home-about-engineering.webp" width="1200"/>
@@ -358,12 +361,13 @@
   <div class="wrap">
     <div class="closing-card">
       <div>
-        <h2>如果你也在做金融或严肃企业场景的 AI 产品，欢迎聊聊。</h2>
-        <p>坐标深圳 · 关注智能投研工作台、企业多模态分流与可控 Agent 评测落地。</p>
+        <h2>正在看金融 Agent 产品经理的机会（深圳）。</h2>
+        <p>想聊投研 Agent、理赔影像分流或可控评测，直接发邮件；代码在 GitHub，FinDesk 可以直接打开试用。坐标深圳。</p>
       </div>
       <div class="action-row">
-        <a class="cta-light" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">打开线上 FinDesk</a>
-        <a class="text-link" href="https://github.com/fengbaoYao" rel="noopener" style="color:var(--accent-on-dark);" target="_blank">GitHub (@fengbaoYao) ↗</a>
+        <a class="cta-light" href="mailto:xingyujeff@gmail.com">发邮件联系</a>
+        <a class="cta-light cta-secondary-dark" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">打开线上 FinDesk</a>
+        <a class="text-link" href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" style="color:var(--accent-on-dark);" target="_blank">GitHub：作品源码 ↗</a>
       </div>
     </div>
   </div>

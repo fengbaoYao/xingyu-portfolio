@@ -48,9 +48,9 @@
   </p>
 
   <div class="c-case-head__top">
-    <span class="c-state c-state--concept">
-      <span class="c-state__mark" aria-hidden="true">○</span>
-      <span data-zh>产品设计 · 内部上线观察</span><span data-en>Product design · rollout observed</span>
+    <span class="c-state c-state--live">
+      <span class="c-state__mark" aria-hidden="true">●</span>
+      <span data-zh>运行中 · 企业生产全量上线</span><span data-en>Live · in production</span>
     </span>
     <span class="u-label">业务系统 · AI 决策</span>
   </div>
@@ -62,7 +62,7 @@
 
   <div class="c-case-head__actions">
     
-    <a class="c-btn c-btn--ghost" href="#s01"><span data-zh>看决策记录 &darr;</span><span data-en>Read the decisions &darr;</span></a>
+    <a class="c-btn c-btn--ghost" href="#s1"><span data-zh>看决策记录 &darr;</span><span data-en>Read the decisions &darr;</span></a>
   </div>
 </header>
 
@@ -82,7 +82,7 @@
     </div>
     <div class="c-facts__cell">
       <div class="c-facts__label"><span data-zh>当前状态</span><span data-en>Status</span></div>
-      <div class="c-facts__value"><span data-zh>产品设计 · 团队内已上线观察</span><span data-en>Product design · rolled out internally</span></div>
+      <div class="c-facts__value"><span data-zh>企业生产全量上线（深圳分公司）</span><span data-en>In production (Shenzhen branch)</span></div>
     </div>
     <div class="c-facts__cell">
       <div class="c-facts__label"><span data-zh>可运行</span><span data-en>Runnable</span></div>
@@ -136,8 +136,8 @@
         </span>
       </div>
       <div class="c-sec__body">
-        <div data-zh><p><strong>放弃了「整体准确率」这个更漂亮的指标。</strong></p><p>整体准确率通常更高、更好汇报。但它会把两类错误混在一起，掩盖漏检。</p><p>代价：验收要做专门的漏检标注，比跑一次整体准确率费事得多；汇报时数字也没那么漂亮。</p><p>换来的是：评价口径和真实损失对齐。</p></div>
-        <div data-en><p><strong>I gave up overall accuracy &mdash; the prettier number.</strong></p><p>Overall accuracy reads higher and reports better. It also blends the two error types and hides the misses.</p><p>The cost: acceptance needs dedicated miss-labelling, far more work than one accuracy run, and the reported figure looks worse.</p><p>What it buys: the metric lines up with the actual loss.</p></div>
+        <div data-zh><p><strong>放弃了「整体准确率」与「照搬 90 类业务字典」的做法。</strong></p><p>把近 90 种业务单证按照片外观归并为 <strong>23 个视觉类</strong>（17 个需认字类 + 6 个无字现场类），并将放行阈值从模型拆到独立路由配置表，运营调整门槛改一行配置秒级热更新。</p><p>代价：验收要做专门的漏检标注，比跑一次整体准确率费事得多；汇报时数字也没那么漂亮。</p><p>换来的是：评价口径和真实损失对齐，模型与业务规则解耦。</p></div>
+        <div data-en><p><strong>I gave up overall accuracy and copying the 90-label business dictionary.</strong></p><p>We consolidated ~90 document types by visual appearance into <strong>23 visual classes</strong> (17 OCR-required + 6 no-text field classes) and moved thresholds into a decoupled routing table for instant config updates.</p><p>The cost: acceptance needs dedicated miss-labelling, far more work than one accuracy run, and the reported figure looks worse.</p><p>What it buys: metrics align with actual loss and business rules decouple from retraining.</p></div>
       </div>
     </div>
   </section>
@@ -151,8 +151,8 @@
         </span>
       </div>
       <div class="c-sec__body">
-        <div data-zh><p>上线后看两件事，不看第三件：</p><ol><li><strong>该读的字有没有漏</strong> — 需 OCR 影像的召回率</li><li><strong>调用次数降了多少</strong> — 视觉大模型调用量</li><li>（不看）整体分类准确率 — 只作辅助参考</li></ol><p>因为路由的目标是「下一步处理对不对」，不是「这张图认得多准」。</p></div>
-        <div data-en><p>Two things watched after launch, one deliberately not:</p><ol><li><strong>Did we miss text that needed reading</strong> &mdash; recall on OCR-required images</li><li><strong>How far did calls drop</strong> &mdash; vision model call volume</li><li>(Not watched) overall classification accuracy &mdash; auxiliary only</li></ol><p>Because routing is judged on &ldquo;is the next step right&rdquo;, not &ldquo;how well is this image classified&rdquo;.</p></div>
+        <div data-zh><p>上线前后严查三件事：</p><ol><li><strong>2,464 张独立测试集</strong> — 横向对比 4 套阈值策略，选定需 OCR 召回率 <strong>99.63%</strong>、总准确率 <strong>99.07%</strong>、漏检率 <strong>0.37%</strong> 的方案</li><li><strong>1,650 张线上跳过样本盲抽</strong> — 从生产环境「已被判定跳过」池中随机盲抽人工逐张复核，确认 <strong>0 漏检</strong> 后全量放开</li><li><strong>调用次数压降</strong> — 生产环境视觉大模型调用量下降约 <strong>25%</strong></li></ol><p>因为路由的目标是「该读的零遗漏且下一步处理对」，不是「这张图认得多准」。</p></div>
+        <div data-en><p>Three verification gates around launch:</p><ol><li><strong>2,464-image test set</strong> &mdash; compared 4 threshold strategies, picking <strong>99.63%</strong> OCR-required recall, <strong>99.07%</strong> overall accuracy, and <strong>0.37%</strong> miss rate</li><li><strong>1,650 skipped-pool blind audit</strong> &mdash; manually checked random skipped production photos before full rollout, confirming <strong>0 misses</strong></li><li><strong>Call volume reduction</strong> &mdash; vision model requests dropped ~<strong>25%</strong></li></ol><p>Routing is judged on zero missed text and correct next steps, not classification vanity scores.</p></div>
       </div>
     </div>
   </section>
@@ -166,8 +166,8 @@
         </span>
       </div>
       <div class="c-sec__body">
-        <div data-zh><p><strong>观察到</strong>：视觉大模型调用量下降约 25%。</p><p><strong>这个数字的边界</strong>：这是<strong>调用次数</strong>，不是账单金额。调用量下降不等于费用同比下降——不同分辨率、不同模型档位的单价不同。</p><p><strong>还不可对外验证</strong>：没有公开试用入口；系统在团队内运行，不是公开产品；没有委托方或客户名称可披露。</p></div>
-        <div data-en><p><strong>Observed</strong>: vision model call volume fell roughly 25%.</p><p><strong>What that number is not</strong>: it is <strong>call count</strong>, not billing. Fewer calls does not mean proportionally lower cost &mdash; unit price varies by resolution and model tier.</p><p><strong>Not externally verifiable</strong>: no public demo; the system runs inside a team, not as a public product; no client or business unit can be named.</p></div>
+        <div data-zh><p><strong>生产成果</strong>：已在头部财险深圳分公司全量上线，视觉大模型调用量稳定下降约 <strong>25%</strong>；离线 2,464 张测试集召回率 <strong>99.63%</strong>（准确率 99.07% / 漏检 0.37%），线上盲抽 1,650 张跳过照片 <strong>0 漏检</strong>。</p><p><strong>这个数字的边界</strong>：下降约 25% 严格指<strong>视觉大模型调用次数（Call Volume）</strong>，不混同为财务总账单省 25%——不同分辨率、不同模型档位的单价不同；0.37% 极端模糊斜拍角落小字仍在补充重拍提示与人工兜底。</p><p><strong>不可对外演示</strong>：没有公开试用入口；系统运行在企业内网生产流水线中，不能披露内部脱敏样本以外的数据。</p></div>
+        <div data-en><p><strong>Production outcome</strong>: rolled out across the Shenzhen branch; vision model calls fell ~<strong>25%</strong>, with <strong>99.63%</strong> recall on 2,464 test images (99.07% accuracy / 0.37% miss) and <strong>0 misses</strong> across 1,650 blind-sampled skipped photos.</p><p><strong>What that number is not</strong>: ~25% strictly measures <strong>call count</strong>, not total cloud spend, since image resolution and model tiers vary; the 0.37% extreme-blur edge cases remain routed to retake prompts or manual fallback.</p><p><strong>Not externally verifiable</strong>: no public demo; the pipeline runs inside enterprise production.</p></div>
       </div>
     </div>
   </section>

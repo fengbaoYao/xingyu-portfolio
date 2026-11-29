@@ -719,7 +719,7 @@
       });
     }
 
-    renderSkills('01', false, false);
+    renderSkills('01', true, false);
   }
 
   // 13. 首页卡片点击过渡动效 -> 详情页，以及详情页进入动画

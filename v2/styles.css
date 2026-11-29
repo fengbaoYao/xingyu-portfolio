@@ -212,6 +212,14 @@ p { margin: 0; }
   max-width: 30em;
 }
 
+.c-hero__who {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--fg);
+  max-width: 38em;
+}
+
 /* 6. 组件：证据条 -------------------------------------------------------- */
 .c-proof {
   display: grid;
@@ -446,6 +454,40 @@ html.dark .c-btn--primary { color: oklch(0.18 0.008 250); }
   color: var(--accent);
   border-bottom: 0.5px solid currentColor;
   padding-bottom: 2px;
+}
+
+/* 11b. 组件：经历 --------------------------------------------------------- */
+.c-exp-list { display: grid; gap: 0; }
+
+.c-exp-item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-5);
+  border-top: 0.5px solid var(--hairline);
+}
+.c-exp-item:last-child { border-bottom: 0.5px solid var(--hairline); }
+
+.c-exp-date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+.c-exp-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+}
+
+.c-exp-desc {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: 1.75;
 }
 
 /* 12. 组件：关于 --------------------------------------------------------- */
@@ -790,7 +832,8 @@ html[lang="en"] [data-en] { display: revert; }
   .c-about { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--space-5); }
 
   .l-split,
-  .c-principle { grid-template-columns: 1fr; gap: var(--space-3); }
+  .c-principle,
+  .c-exp-item { grid-template-columns: 1fr; gap: var(--space-3); }
 
   .c-principle__num { padding-top: 0; }
 }

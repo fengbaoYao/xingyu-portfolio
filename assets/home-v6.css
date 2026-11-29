@@ -219,7 +219,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-center {
-  max-width: 920px;
+  max-width: 1120px;
   margin: 0 auto;
   text-align: center;
 }
@@ -232,13 +232,42 @@ h1, h2, h3, h4 {
   color: var(--ink);
   margin-bottom: 22px;
 }
+.hero-clause {
+  display: inline-block;
+}
 
 .hero-sub {
   max-width: 58ch;
-  margin: 0 auto 28px;
+  margin: 0 auto 18px;
   font-size: var(--text-body);
   line-height: 1.78;
   color: var(--ink-2);
+}
+
+.hero-tagline {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0 auto 10px;
+}
+
+.hero-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 auto 24px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .cta-primary {
@@ -571,6 +600,9 @@ h1, h2, h3, h4 {
   border-radius: var(--radius);
   padding: clamp(24px, 3.5vw, 38px);
 }
+.practice-panel + .practice-panel {
+  margin-top: 20px;
+}
 .practice-panel h3 {
   font-size: var(--text-body);
   font-weight: 600;
@@ -771,6 +803,15 @@ h1, h2, h3, h4 {
   transition: background-color 180ms var(--ease);
 }
 .cta-light:hover { background: var(--accent-on-dark); }
+.cta-light.cta-secondary-dark {
+  background: transparent;
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.cta-light.cta-secondary-dark:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.48);
+}
 
 .site-foot {
   border-top: 1px solid var(--line);
