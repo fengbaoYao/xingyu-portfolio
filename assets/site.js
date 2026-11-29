@@ -879,4 +879,52 @@
       });
     });
   }
+
+  // 14. FinDesk 截图轻轮播（[data-carousel]）
+  var carousels = Array.prototype.slice.call(document.querySelectorAll('[data-carousel]'));
+  carousels.forEach(function (box) {
+    var slides = Array.prototype.slice.call(box.querySelectorAll('[data-carousel-slide]'));
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[data-carousel-tab]'));
+    var prevBtn = box.querySelector('[data-carousel-prev]');
+    var nextBtn = box.querySelector('[data-carousel-next]');
+    if (!slides.length) return;
+    var cur = 0;
+
+    var showSlide = function (nextIdx) {
+      cur = ((nextIdx % slides.length) + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        s.classList.toggle('is-active', i === cur);
+      });
+      tabs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+    };
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showSlide(i); });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(cur - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(cur + 1); });
+  });
+
+  // 15. 联系区一键复制邮箱
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy-email]'));
+  copyBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      var finish = function () {
+        var orig = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(finish, function () { finish(); });
+      } else {
+        finish();
+      }
+    });
+  });
 })();
