@@ -2890,7 +2890,19 @@ html.case-entering main {
 .fd-mag .fd-mag-hero {
   max-width: 780px;
   margin: 0 auto;
-  padding: clamp(32px, 4.5vw, 52px) 0 18px;
+  padding: clamp(28px, 4vw, 44px) 0 18px;
+}
+.fd-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) {
+  .fd-hero-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .fd-mag .fd-mag-kicker {
   display: inline-block;
