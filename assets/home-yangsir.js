@@ -137,7 +137,7 @@
   }
 })();
 
-/* #work unified 5-project Grid & Fanned Stack controller */
+/* #work unified 5-project Grid & Fanned Stack controller (global scroll-lock + auto stack↔grid) */
 (function () {
   var deck = document.querySelector('.ys-deck');
   if (!deck) return;
@@ -151,9 +151,12 @@
   var stageEl = deck.querySelector('.ys-deck-stage');
   if (!cards.length) return;
 
+  var isMobile = function () { return window.innerWidth <= 860; };
   var activeIdx = 0;
-  var curMode = deck.getAttribute('data-mode') || 'grid';
-  var lastWheelTs = 0;
+  var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'stack');
+  var lastSwitchTs = 0;
+  var COOLDOWN = 620;
+  var touchStartY = null;
 
   var pad2 = function (n) {
     return n < 10 ? '0' + n : String(n);
@@ -224,22 +227,78 @@
     });
   });
 
-  // Mouse-wheel scroll switching inside grid showcase; let page scroll naturally at ends
-  if (stageEl) {
-    stageEl.addEventListener('wheel', function (e) {
-      if (curMode !== 'grid') return;
-      if (Math.abs(e.deltaY) < 18 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      var goingDown = e.deltaY > 0;
-      if ((goingDown && activeIdx >= cards.length - 1) || (!goingDown && activeIdx <= 0)) {
-        return;
-      }
+  var isStageLocked = function () {
+    if (!stageEl || isMobile()) return false;
+    var r = stageEl.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var center = r.top + r.height / 2;
+    return Math.abs(center - vh / 2) < vh * 0.30;
+  };
+
+  // Global window wheel handler (yangsir.net pattern):
+  // - Centered in #work while in stack + scrolling down -> unfold to grid (card 01)
+  // - Centered in #work while in grid -> step 01 -> 05; release at 05 down; fold back to stack at 01 up
+  window.addEventListener('wheel', function (e) {
+    if (!isStageLocked()) return;
+    if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var goingDown = e.deltaY > 0;
+    var now = performance.now();
+
+    if (curMode === 'stack') {
+      if (!goingDown) return; // scrolling up in stack releases naturally to Hero
       e.preventDefault();
-      var now = Date.now();
-      if (now - lastWheelTs < 380) return;
-      lastWheelTs = now;
+      if (now - lastSwitchTs < COOLDOWN) return;
+      lastSwitchTs = now;
+      setActive(0, 'down');
+      setMode('grid');
+      return;
+    }
+
+    // curMode === 'grid'
+    if (goingDown && activeIdx >= cards.length - 1) {
+      return; // at last card scrolling down -> release to 02 / judgement
+    }
+
+    e.preventDefault();
+    if (now - lastSwitchTs < COOLDOWN) return;
+    lastSwitchTs = now;
+
+    if (!goingDown && activeIdx <= 0) {
+      setMode('stack'); // fold back to fan deck on upward scroll from card 01
+    } else {
       setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
-    }, { passive: false });
-  }
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchstart', function (e) {
+    if (!isStageLocked() || !e.touches.length) { touchStartY = null; return; }
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (touchStartY === null || !isStageLocked() || !e.touches.length) return;
+    var dy = touchStartY - e.touches[0].clientY;
+    var goingDown = dy > 0;
+    if (curMode === 'stack' && !goingDown) return;
+    if (curMode === 'grid' && goingDown && activeIdx >= cards.length - 1) return;
+    if (Math.abs(dy) < 36) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    var now = performance.now();
+    if (now - lastSwitchTs < COOLDOWN) return;
+    lastSwitchTs = now;
+    touchStartY = e.touches[0].clientY;
+    if (curMode === 'stack') {
+      setActive(0, 'down');
+      setMode('grid');
+    } else if (!goingDown && activeIdx <= 0) {
+      setMode('stack');
+    } else {
+      setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
+    }
+  }, { passive: false });
 
   deck.addEventListener('keydown', function (e) {
     if (curMode !== 'grid') return;

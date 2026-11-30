@@ -635,6 +635,7 @@ html.dark .hero-portrait img {
   align-items: center;
   justify-content: space-between;
   gap: 10px 20px;
+  padding-right: 88px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--muted);
@@ -701,8 +702,13 @@ html.dark .hero-portrait img {
   display: none;
 }
 
-.ys-deck,
 .ys-deck-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: clamp(620px, 86vh, 800px);
+}
+.ys-deck {
   position: relative;
   width: 100%;
   min-width: 0;
@@ -909,42 +915,53 @@ html.dark .hero-portrait img {
   font-weight: 600;
 }
 
-/* GRID MODE: single active showcase + crossfade + vertical right dots */
+/* GRID MODE: centered single active showcase + up/down crossfade + vertical right dots */
 .ys-deck[data-mode="grid"] .ys-deck-track {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ys-deck[data-mode="grid"] .ys-deck-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateY(48px) scale(0.975);
+  filter: blur(4px);
+  transition:
+    opacity 620ms cubic-bezier(.4, 0, .2, 1) 40ms,
+    transform 760ms cubic-bezier(.32, .72, .15, 1) 30ms,
+    filter 520ms cubic-bezier(.4, 0, .2, 1) 40ms,
+    border-color 220ms var(--ease),
+    box-shadow 280ms var(--ease);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
+  transform: translateY(-48px) scale(0.975);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:hover {
   border-color: var(--hairline-strong);
   box-shadow: 0 26px 50px -28px color-mix(in oklch, var(--fg) 30%, transparent);
 }
-.ys-deck[data-mode="grid"] .ys-deck-card:not(.is-active) {
-  position: absolute;
-  inset: 0;
-  max-height: 100%;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-  transform: translateY(32px) scale(0.985);
-  filter: blur(3px);
-}
-.ys-deck[data-mode="grid"][data-dir="up"] .ys-deck-card:not(.is-active) {
-  transform: translateY(-32px) scale(0.985);
-}
 .ys-deck[data-mode="grid"] .ys-deck-card.is-active {
-  position: relative;
   opacity: 1;
   pointer-events: auto;
-  z-index: 2;
+  z-index: 5;
   transform: translateY(0) scale(1);
   filter: blur(0);
+  transition-delay: 0s;
 }
 
 /* Right vertical capsule pagination dots (matches yangsir.net step_8/step_10) */
 .ys-deck-dots {
   position: absolute;
   right: 16px;
-  top: clamp(160px, 20.5vw, 270px);
+  top: 50%;
   transform: translateY(-50%);
   z-index: 10;
   display: flex;
@@ -990,12 +1007,13 @@ html.dark .ys-deck-dots {
   display: none;
 }
 
-/* STACK MODE: 5 Fanned Overlapping Poker Cards (matches yangsir.net step_28) */
+/* STACK MODE: 5 Fanned Overlapping Poker Cards centered inside fixed stage */
 .ys-deck[data-mode="stack"] .ys-deck-track {
+  position: absolute;
+  inset: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding: 34px 10px 44px;
   overflow: visible;
 }
 .ys-deck[data-mode="stack"] .ys-deck-card {
@@ -1004,32 +1022,67 @@ html.dark .ys-deck-dots {
   filter: none;
   pointer-events: auto;
   cursor: pointer;
-  flex: 0 0 clamp(220px, 21.5vw, 280px);
-  box-shadow: 0 18px 36px -22px color-mix(in oklch, var(--fg) 36%, transparent);
-  transform-origin: center 80%;
+  flex: 0 0 clamp(240px, 23vw, 310px);
+  box-shadow:
+    0 12px 26px -14px color-mix(in oklch, var(--fg) 26%, transparent),
+    0 3px 8px -3px color-mix(in oklch, var(--fg) 12%, transparent);
+  transform-origin: bottom center;
   transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px));
 }
 .ys-deck[data-mode="stack"] .ys-deck-card:not(:first-child) {
-  margin-left: -116px;
+  margin-left: -148px;
 }
-.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(1) { --rot: -6deg; --ty: 24px; z-index: 1; }
-.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(2) { --rot: -3deg; --ty: 9px;  z-index: 2; }
-.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(3) { --rot: 0deg;  --ty: 0px;  z-index: 3; }
-.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(4) { --rot: 3deg;  --ty: 10px; z-index: 4; }
-.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(5) { --rot: 6deg;  --ty: 26px; z-index: 5; }
+.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(1) { --rot: -11deg; --ty: 14px; z-index: 14; }
+.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(2) { --rot: -5.5deg; --ty: 2px; z-index: 13; }
+.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(3) { --rot:   0deg; --ty: -4px; z-index: 12; }
+.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(4) { --rot:  5.5deg; --ty: 2px; z-index: 11; }
+.ys-deck[data-mode="stack"] .ys-deck-card:nth-child(5) { --rot:  11deg; --ty: 14px; z-index: 10; }
 
 .ys-deck[data-mode="stack"] .ys-deck-card:hover,
 .ys-deck[data-mode="stack"] .ys-deck-card:focus-within {
-  transform: rotate(0deg) translateY(-28px) scale(1.05);
-  z-index: 25;
+  z-index: 100;
   border-color: var(--hairline-strong);
-  box-shadow: 0 32px 60px -24px color-mix(in oklch, var(--fg) 45%, transparent);
+  box-shadow:
+    0 24px 48px -18px color-mix(in oklch, var(--fg) 36%, transparent),
+    0 6px 14px -4px color-mix(in oklch, var(--fg) 16%, transparent);
 }
 .ys-deck[data-mode="stack"] .ys-deck-card:hover ~ .ys-deck-card {
-  transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px)) translateX(38px);
+  transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px)) translateX(26px);
 }
 .ys-deck[data-mode="stack"] .ys-deck-card:has(~ .ys-deck-card:hover) {
-  transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px)) translateX(-22px);
+  transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px)) translateX(-16px);
+}
+
+/* Counter-rotated horizontal hover pill (matches yangsir.net .product-hover-tip) */
+.ys-hover-tip {
+  display: none;
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(8px) rotate(calc(-1 * var(--rot, 0deg)));
+  padding: 8px 15px;
+  background: color-mix(in oklch, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  box-shadow: 0 8px 20px -8px color-mix(in oklch, var(--fg) 32%, transparent);
+  transition: opacity 220ms ease, transform 300ms var(--ease);
+}
+.ys-deck[data-mode="stack"] .ys-hover-tip {
+  display: block;
+}
+.ys-deck[data-mode="stack"] .ys-deck-card:hover .ys-hover-tip {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0) rotate(calc(-1 * var(--rot, 0deg)));
 }
 
 .ys-deck[data-mode="stack"] .ys-win-bar {
@@ -1488,6 +1541,22 @@ html.dark .ys-deck-dots {
   .ys-dir-grid {
     grid-template-columns: 1fr;
   }
+  .ys-deck-stage {
+    height: auto;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-track {
+    position: relative;
+    display: block;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-card:not(.is-active) {
+    position: absolute;
+    inset: 0;
+    max-height: 100%;
+    overflow: hidden;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-card.is-active {
+    position: relative;
+  }
   .ys-deck-viewport {
     aspect-ratio: 2 / 1;
   }
@@ -1496,8 +1565,10 @@ html.dark .ys-deck-dots {
   }
   .ys-deck[data-mode="stack"] .ys-deck-stage {
     overflow: hidden;
+    height: auto;
   }
   .ys-deck[data-mode="stack"] .ys-deck-track {
+    position: relative;
     justify-content: flex-start;
     width: 100%;
     max-width: 100%;
