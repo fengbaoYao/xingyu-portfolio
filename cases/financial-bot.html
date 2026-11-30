@@ -100,11 +100,11 @@
   </div>
 
   <figure class="fd-mag-figure">
-    <div aria-label="点击放大查看两类工具断层与工作台解法示意" class="fig-zoom" role="button" tabindex="0">
-      <img alt="投研场景痛点对照：传统多软件割裂与通用大模型算错数、聊完即走的断层对比" height="768" loading="lazy" src="../assets/img/findesk-v5/pain-split.webp" width="1376"/>
+    <div aria-label="点击放大查看信息过载提纯漏斗示意图" class="fig-zoom" role="button" tabindex="0">
+      <img alt="信息过载与研报噪音经过 AI 提纯漏斗转化为结构化知识与核心洞察" height="571" loading="lazy" src="../assets/img/findesk-v9/07-pain-funnel.webp" width="1024"/>
       <span class="zoom-pill">点击放大</span>
     </div>
-    <figcaption>问题拆解：传统工具缺上下文串联，通用对话缺算术确定性与溯源机制，FinDesk 从「可验证、可执行、有状态」三端重构工作流。</figcaption>
+    <figcaption>问题拆解：把多软件割裂与「信息过载 / 研报噪音」收进 AI 提纯漏斗，输出可验证的结构化知识与核心洞察。</figcaption>
   </figure>
 
   <!-- ============ 02 · 产品架构全景 ============ -->
@@ -155,50 +155,52 @@
     </div>
 
     <figure class="fd-option-block">
-      <div aria-label="点击放大查看 FinDesk 三大核心板块闭环架构全景图" class="fig-zoom" role="button" tabindex="0">
-        <img alt="FinDesk 产品架构全景图：顶层轻量 7B 本地模型前置路由与护栏，中层 Chat-bot、深度研报、Personal-Agent 三大核心板块通过带去快问、资产沉淀和事件闭环联动，底层自选持仓全局上下文与三档信息源及 Python 沙箱支撑" height="940" loading="lazy" src="../assets/img/findesk-v7/architecture-3modules.webp" width="1600"/>
+      <div aria-label="点击放大查看 FinDesk 多源输入到决策闭环全景图" class="fig-zoom" role="button" tabindex="0">
+        <img alt="FinDesk 系统闭环：PDF 财报、新闻快讯与行情图表多源输入，经过 AI 引擎处理，直达可执行的决策闭环" height="571" loading="lazy" src="../assets/img/findesk-v9/08-pipeline-loop.webp" width="1024"/>
         <span class="zoom-pill">点击放大</span>
       </div>
-      <figcaption>架构全景：上方由轻量 7B 本地模型分流快慢通道，中间三大板块覆盖高频查数、多轮取证与定量监控，底部以自选持仓上下文和三档信息源/代码沙箱贯通全站。</figcaption>
+      <figcaption>闭环链路：多源输入经 AI 引擎与代码算术层处理后，直接输出带图表与可核验行动项的决策闭环。</figcaption>
     </figure>
   </div>
 
   <div class="fd-mag-prose">
     <h3 class="fd-mag-subhead">三大板块线上实景界面</h3>
-    <p>以下四张单屏实景截图分别展示 Chat-bot（看盘联动）、深度研报、Studio 交付工坊与 Personal-Agent 沙箱在部署环境中的真实交互：</p>
+    <p>以下四张单屏实景截图分别展示 Chat-bot（K 线看盘）、深度研报、Studio 交付工坊与 Personal-Agent 沙箱在部署环境中的真实交互（点击可放大）：</p>
   </div>
 
-  <figure class="fd-mag-figure">
-    <div aria-label="点击放大查看 Chat-bot K线看板实景界面" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk K 线看板与自选持仓实景：跨市场自选快捷条、日 K 线走势、均线技术速读与估值快照联动问答与盯盘" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-desk.webp" width="1600"/>
-      <span class="zoom-pill">点击放大</span>
-    </div>
-    <figcaption>板块 01 · Chat-bot（K 线看板联动）：自选持仓一键切换标的，查看日 K 线、均线与估值指标，并直连「去 Chat-Bot 提问 / 生成深度研报 / 设为定时盯盘」。</figcaption>
-  </figure>
+  <div class="fd-shot-grid">
+    <figure>
+      <div aria-label="点击放大查看 Chat-bot K线看板实景界面" class="fig-zoom" role="button" tabindex="0">
+        <img alt="FinDesk K 线看板与自选持仓实景：跨市场自选快捷条、日 K 线走势、均线技术速读与估值快照联动问答与盯盘" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-desk.webp" width="1600"/>
+        <span class="zoom-pill">点击放大</span>
+      </div>
+      <figcaption>板块 01 · Chat-bot（K 线看板）：自选持仓一键切换标的，直连提问、研报与盯盘。</figcaption>
+    </figure>
 
-  <figure class="fd-mag-figure">
-    <div aria-label="点击放大查看深度研报实景界面" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk 深度研报实景：明确提示 3–5 分钟耗时且可随时中断，自动同步自选持仓并展示四阶段白盒研报流程" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-research.webp" width="1600"/>
-      <span class="zoom-pill">点击放大</span>
-    </div>
-    <figcaption>板块 02 · 深度研报（3–5 分钟）：自动同步自选持仓作为解读基线，摊开「拟定大纲 → 多家观点抽取 → 交叉验证 → 溯源长文与自选解读」四阶段流程。</figcaption>
-  </figure>
+    <figure>
+      <div aria-label="点击放大查看深度研报实景界面" class="fig-zoom" role="button" tabindex="0">
+        <img alt="FinDesk 深度研报实景：明确提示 3–5 分钟耗时且可随时中断，自动同步自选持仓并展示四阶段白盒研报流程" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-research.webp" width="1600"/>
+        <span class="zoom-pill">点击放大</span>
+      </div>
+      <figcaption>板块 02 · 深度研报（3–5 分钟）：自动同步持仓，摊开四阶段白盒研报流程。</figcaption>
+    </figure>
 
-  <figure class="fd-mag-figure">
-    <div aria-label="点击放大查看 Studio 交付工坊实景界面" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk Studio 交付工坊实景：左侧锁定问答轮次，右侧生成包含核心判断、关键指标、利好催化、风险分歧与待核查缺口的结构化研究简报，保留数字引用角标并可导出" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-studio.webp" width="1600"/>
-      <span class="zoom-pill">点击放大</span>
-    </div>
-    <figcaption>板块 02 · Studio 交付工坊：选中问答沉淀为包含「核心判断 / 关键指标 / 风险分歧 / 待核查缺口」的结构化简报或对比表，导出保留全部引用角标。</figcaption>
-  </figure>
+    <figure>
+      <div aria-label="点击放大查看 Studio 交付工坊实景界面" class="fig-zoom" role="button" tabindex="0">
+        <img alt="FinDesk Studio 交付工坊实景：左侧锁定问答轮次，右侧生成包含核心判断、关键指标、利好催化、风险分歧与待核查缺口的结构化研究简报，保留数字引用角标并可导出" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-studio.webp" width="1600"/>
+        <span class="zoom-pill">点击放大</span>
+      </div>
+      <figcaption>板块 02 · Studio 交付工坊：锁定问答沉淀为结构化简报或对比表，导出保留角标。</figcaption>
+    </figure>
 
-  <figure class="fd-mag-figure">
-    <div aria-label="点击放大查看 Personal-Agent 沙箱与产物实景" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk Personal-Agent 沙箱实景：左侧 5 位专职角色，中间在隔离 Python 环境执行脚本，右侧沙箱产物区直接预览生成走势图并下载 CSV/JSON/Python 原文件" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-agent.webp" width="1600"/>
-      <span class="zoom-pill">点击放大</span>
-    </div>
-    <figcaption>板块 03 · Personal-Agent（十余秒–分钟级 / 事件驱动）：在隔离 Python 环境运行定量脚本，右栏直接预览走势图并下载 CSV、JSON 与原始脚本。</figcaption>
-  </figure>
+    <figure>
+      <div aria-label="点击放大查看 Personal-Agent 沙箱与产物实景" class="fig-zoom" role="button" tabindex="0">
+        <img alt="FinDesk Personal-Agent 沙箱实景：左侧 5 位专职角色，中间在隔离 Python 环境执行脚本，右侧沙箱产物区直接预览生成走势图并下载 CSV/JSON/Python 原文件" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-agent.webp" width="1600"/>
+        <span class="zoom-pill">点击放大</span>
+      </div>
+      <figcaption>板块 03 · Personal-Agent：隔离 Python 沙箱执行定量脚本，直接预览走势图并下载原文件。</figcaption>
+    </figure>
+  </div>
 
   <!-- ============ 03 · 核心产品决策与架构权衡 ============ -->
   <div class="fd-mag-prose">
@@ -239,7 +241,7 @@
           </div>
           <figure class="fd-mag-figure" style="margin:20px 0 0;">
             <div aria-label="点击放大查看确定性代码计算与三档信息源分级机制图" class="fig-zoom" role="button" tabindex="0">
-              <img alt="FinDesk 权衡 01 机制图：S1/S2/S3 三档数据源分级、LLM 与 Python 确定性算术引擎解耦、以及带编号引用结论与数据缺失显式声明" height="768" loading="lazy" src="../assets/img/findesk-v8/diagram-a-calc-sources.webp" width="1376"/>
+              <img alt="FinDesk 权衡 01 机制图：S1/S2/S3 三档数据源分级、LLM 与 Python 确定性算术引擎解耦、以及带编号引用结论与数据缺失显式声明" height="571" loading="lazy" src="../assets/img/findesk-v9/01-calc-sources.webp" width="1024"/>
               <span class="zoom-pill">点击放大</span>
             </div>
             <figcaption>机制图 A：三档信息源分级 + LLM/Python 算术解耦，缺数时显式声明缺口而不脑补。</figcaption>
@@ -266,7 +268,7 @@
           </div>
           <figure class="fd-mag-figure" style="margin:20px 0 0;">
             <div aria-label="点击放大查看前置 7B 路由与快慢分离接力流程图" class="fig-zoom" role="button" tabindex="0">
-              <img alt="FinDesk 权衡 02 流程图：前置轻量 7B 路由分流至 Chat-bot 快问（2-8s）、深度研报（3-5min）与 Personal-Agent，并通过「带去快问」实现跨层接力" height="768" loading="lazy" src="../assets/img/findesk-v8/diagram-b-routing-7b.webp" width="1376"/>
+              <img alt="FinDesk 权衡 02 流程图：前置轻量 7B 路由分流至 Chat-bot 快问（2-8s）、深度研报（3-5min）与 Personal-Agent，并通过「带去快问」实现跨层接力" height="571" loading="lazy" src="../assets/img/findesk-v9/02-routing-7b.webp" width="1024"/>
               <span class="zoom-pill">点击放大</span>
             </div>
             <figcaption>机制图 B：前置轻量 7B 路由分流快慢通道，研报与交付物可一键「带去快问」跨层追问。</figcaption>
@@ -291,6 +293,13 @@
               </ul>
             </div>
           </div>
+          <figure class="fd-mag-figure" style="margin:20px 0 0;">
+            <div aria-label="点击放大查看 AI Agent 智能协同示意图" class="fig-zoom" role="button" tabindex="0">
+              <img alt="AI Agent 智能协同：围绕持仓基线开展长周期追踪、市场监控、任务拆解与自动推送" height="571" loading="lazy" src="../assets/img/findesk-v9/09-agent-collab.webp" width="1024"/>
+              <span class="zoom-pill">点击放大</span>
+            </div>
+            <figcaption>机制图：以持仓上下文为底座，协同长周期追踪、市场监控、任务拆解与自动推送。</figcaption>
+          </figure>
         </article>
 
         <!-- 权衡 4 -->
@@ -328,7 +337,7 @@
           </div>
           <figure class="fd-mag-figure" style="margin:20px 0 0;">
             <div aria-label="点击放大查看硬编码门禁与 agent.md 柔性契约权限边界对比图" class="fig-zoom" role="button" tabindex="0">
-              <img alt="FinDesk 权衡 04 权限治理对比图：左侧系统级硬编码权限门禁（只读放行、改删二次确认、禁区红线拒绝），右侧 agent.md Prompt 契约柔性治理" height="768" loading="lazy" src="../assets/img/findesk-v8/diagram-c-guardrails.webp" width="1376"/>
+              <img alt="FinDesk 权衡 04 权限治理对比图：左侧系统级硬编码权限门禁（只读放行、改删二次确认、禁区红线拒绝），右侧 agent.md Prompt 契约柔性治理" height="571" loading="lazy" src="../assets/img/findesk-v9/03-guardrails.webp" width="1024"/>
               <span class="zoom-pill">点击放大</span>
             </div>
             <figcaption>机制图 C：系统级硬编码守住不可逾越的合规红线，日常复杂交互由 agent.md Prompt 契约柔性治理。</figcaption>
@@ -377,10 +386,10 @@
 
   <figure class="fd-mag-figure">
     <div aria-label="点击放大查看 120 条三层隔离评测集与延迟分层图" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk 120 条三层隔离评测集结构、编造财务数字错误率从 26.67% 降至 4.3% 对比及快慢路径真实延迟分级" height="768" loading="lazy" src="../assets/img/findesk-v8/diagram-e-eval.webp" width="1376"/>
+      <img alt="FinDesk 120 条三层隔离评测集结构、编造财务数字错误率从 26.67% 降至 4.3% 对比及快慢路径真实延迟分级" height="571" loading="lazy" src="../assets/img/findesk-v9/04-eval-metrics.webp" width="1024"/>
       <span class="zoom-pill">点击放大</span>
     </div>
-    <figcaption>评测与延迟分级图 E：120 条三层隔离评测集验证算账错误率从 26.67% 降至 4.3%（降幅超 83%），并呈现快慢路径真实延迟分层。</figcaption>
+    <figcaption>评测与延迟分级图：120 条三层隔离评测集验证算账错误率从 26.67% 降至 4.3%（降幅超 83%），并呈现快慢路径真实延迟分层。</figcaption>
   </figure>
 
   <!-- ============ 05 · 边界认知与后续演进 ============ -->
@@ -416,19 +425,26 @@
 
   <figure class="fd-mag-figure">
     <div aria-label="点击放大查看数据源解耦与持仓全生命周期闭环路线图" class="fig-zoom" role="button" tabindex="0">
-      <img alt="FinDesk V2 演进路线图：上轨为抽象统一 Data Adapter 接口层平滑切换商业数据源，下轨为买前体检、持有期盯盘、复盘期归因（本地 7B 隐私处理）持仓全生命周期闭环" height="768" loading="lazy" src="../assets/img/findesk-v8/diagram-d-roadmap.webp" width="1376"/>
+      <img alt="FinDesk V2 演进路线图：上轨为抽象统一 Data Adapter 接口层平滑切换商业数据源，下轨为买前体检、持有期盯盘、复盘期归因（本地 7B 隐私处理）持仓全生命周期闭环" height="571" loading="lazy" src="../assets/img/findesk-v9/05-roadmap.webp" width="1024"/>
       <span class="zoom-pill">点击放大</span>
     </div>
-    <figcaption>演进路线图 D：底层通过 Data Adapter 解耦平滑升级商业数据源，上层串联「买前—持有—复盘」完整持仓生命周期。</figcaption>
+    <figcaption>演进路线图：底层通过 Data Adapter 解耦平滑升级商业数据源，上层串联「买前—持有—复盘」完整持仓生命周期。</figcaption>
   </figure>
 
   <!-- ============ QUIET TRY BAND ============ -->
   <section class="fd-try-band" id="try">
-    <span class="fd-mag-kicker" style="margin-bottom:6px;">LIVE PREVIEW · 在线体验</span>
-    <h2 style="font-family:var(--serif);font-size:1.55rem;font-weight:500;margin-bottom:8px;">公开部署在线上节点，统一由 FinDesk 介绍页进入体验</h2>
-    <p style="font-size:.95rem;color:var(--ink-2);margin:0 0 20px;">通过统一入口即可直达 Chat-bot 实时问答、深度研报、Studio 交付工坊与 Personal-Agent 沙箱。</p>
-    <div class="cta-row" style="margin:0;">
-      <a class="btn" href="https://47.243.118.32.nip.io/landing" rel="noopener" target="_blank">打开线上 FinDesk ↗</a>
+    <div class="fd-try-grid">
+      <div>
+        <span class="fd-mag-kicker" style="margin-bottom:6px;">LIVE PREVIEW · 在线体验</span>
+        <h2 style="font-family:var(--serif);font-size:1.55rem;font-weight:500;margin-bottom:8px;">公开部署在线上节点，统一由 FinDesk 介绍页进入体验</h2>
+        <p style="font-size:.95rem;color:var(--ink-2);margin:0 0 20px;">通过统一入口即可直达 Chat-bot 实时问答、深度研报、Studio 交付工坊与 Personal-Agent 沙箱。</p>
+        <div class="cta-row" style="margin:0;">
+          <a class="btn" href="https://47.243.118.32.nip.io/landing" rel="noopener" target="_blank">打开线上 FinDesk ↗</a>
+        </div>
+      </div>
+      <div class="fd-try-art">
+        <img alt="FinDesk AI 投研工作台手绘插画：智能研报分析与数据洞察" height="571" loading="lazy" src="../assets/img/findesk-v9/06-workbench-hero.webp" width="1024"/>
+      </div>
     </div>
   </section>
 </div>
