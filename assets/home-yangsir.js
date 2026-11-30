@@ -155,7 +155,13 @@
   var activeIdx = 0;
   var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'stack');
   var lastSwitchTs = 0;
-  var COOLDOWN = 620;
+  var COOLDOWN = 580;
+  var BIG_DELTA = 100;       // single big wheel tick -> scroll page
+  var BURST_DELTA = 220;     // rapid cumulative scroll -> scroll page
+  var BURST_WINDOW = 160;
+  var burstSum = 0;
+  var burstStartTs = 0;
+  var bypassUntil = 0;       // inertia guard after a big scroll
   var touchStartY = null;
 
   var pad2 = function (n) {
@@ -232,17 +238,32 @@
     var r = stageEl.getBoundingClientRect();
     var vh = window.innerHeight;
     var center = r.top + r.height / 2;
-    return Math.abs(center - vh / 2) < vh * 0.30;
+    return Math.abs(center - vh / 2) < vh * 0.36;
   };
 
-  // Global window wheel handler (yangsir.net pattern):
-  // - Centered in #work while in stack + scrolling down -> unfold to grid (card 01)
-  // - Centered in #work while in grid -> step 01 -> 05; release at 05 down; fold back to stack at 01 up
+  // Global window wheel handler:
+  // - Small scroll inside #work -> lock page completely, switch cards only
+  // - Big/fast scroll -> bypass lock and scroll the page normally
   window.addEventListener('wheel', function (e) {
     if (!isStageLocked()) return;
     if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    var goingDown = e.deltaY > 0;
+
     var now = performance.now();
+    var absDy = Math.abs(e.deltaY);
+
+    if (now - burstStartTs > BURST_WINDOW) {
+      burstStartTs = now;
+      burstSum = 0;
+    }
+    burstSum += absDy;
+
+    // Large flick or rapid burst -> scroll the page (don't switch cards)
+    if (absDy >= BIG_DELTA || burstSum >= BURST_DELTA || now < bypassUntil) {
+      bypassUntil = now + 650;
+      return;
+    }
+
+    var goingDown = e.deltaY > 0;
 
     if (curMode === 'stack') {
       if (!goingDown) return; // scrolling up in stack releases naturally to Hero
