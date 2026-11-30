@@ -30,7 +30,7 @@
   <!-- ============ HERO ============ -->
   <header class="fd-mag-hero">
     <span class="fd-mag-kicker">01 / CASE STUDY · 个人与轻量级投研 AI 工作台</span>
-    <h1>findesk：AI 投研工作台</h1>
+    <h1>FinDesk：AI 投研工作台</h1>
     <p class="fd-mag-lead">
       面向个人与轻量级投研场景的 AI 研究工作台。通过「确定性代码计算 + 事实分级溯源 + 快慢分离调度 + 持仓上下文贯通」，解决通用大模型在严肃金融场景中「不敢信、不好用、与决策脱节」的核心痛点。
     </p>
@@ -39,9 +39,6 @@
       <span><strong>覆盖市场</strong>A 股 · 港股 · 美股</span>
       <span><strong>评测基准</strong>120 条三层隔离评测集</span>
       <span><strong>状态</strong>已部署，公开可体验</span>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-ghost" href="#why-agent">从头读起 ↓</a>
     </div>
   </header>
 
@@ -67,6 +64,13 @@
         </div>
       </div>
 
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="信息过载与研报噪音经过 AI 提纯漏斗转化为结构化知识与核心洞察" height="571" loading="lazy" src="../assets/img/findesk-v9/07-pain-funnel.webp" width="1019"/>
+        </div>
+        <figcaption>问题拆解：把多软件割裂与「信息过载 / 研报噪音」收进 AI 提纯漏斗，输出可验证的结构化知识与核心洞察。</figcaption>
+      </figure>
+
       <blockquote class="fd-mag-quote">
         设计思路：不做更会聊天的 Chatbot，而是围绕「可验证（Verifiable）、可执行（Executable）、有状态（Stateful）」三个原则，搭建从信息输入到报告交付的投研工作流。
       </blockquote>
@@ -91,13 +95,6 @@
     </section>
   </div>
 
-  <figure class="fd-mag-figure">
-    <div class="fd-fig-frame">
-      <img alt="信息过载与研报噪音经过 AI 提纯漏斗转化为结构化知识与核心洞察" height="571" loading="lazy" src="../assets/img/findesk-v9/07-pain-funnel.webp" width="1024"/>
-    </div>
-    <figcaption>问题拆解：把多软件割裂与「信息过载 / 研报噪音」收进 AI 提纯漏斗，输出可验证的结构化知识与核心洞察。</figcaption>
-  </figure>
-
   <!-- ============ 02 · 产品架构全景 ============ -->
   <div class="fd-mag-prose">
     <section class="fd-mag-chapter" id="architecture">
@@ -112,7 +109,7 @@
   <div class="fd-compare-block">
     <figure class="fd-option-block">
       <div class="fd-fig-frame">
-        <img alt="FinDesk 系统闭环：PDF 财报、新闻快讯与行情图表多源输入，经过 AI 引擎处理，直达可执行的决策闭环" height="571" loading="lazy" src="../assets/img/findesk-v9/08-pipeline-loop.webp" width="1024"/>
+        <img alt="FinDesk 系统闭环：PDF 财报、新闻快讯与行情图表多源输入，经过 AI 引擎处理，直达可执行的决策闭环" height="351" loading="lazy" src="../assets/img/findesk-v9/08-pipeline-loop.webp" width="902"/>
       </div>
       <figcaption>闭环链路：多源输入经 AI 引擎与代码算术层处理后，直接输出带图表与可核验行动项的决策闭环。</figcaption>
     </figure>
@@ -202,6 +199,12 @@
         <article class="fd-to-v7-card">
           <span class="sc-tag">权衡 01 · 确定性 vs. 易用性</span>
           <h3>坚决不让大模型“心算”和“脑补”</h3>
+          <figure class="fd-mag-figure" style="margin:0 0 18px;">
+            <div class="fd-fig-frame">
+              <img alt="FinDesk 权衡 01 机制图：S1/S2/S3 三档数据源分级、LLM 与 Python 确定性算术引擎解耦、以及带编号引用结论与数据缺失显式声明" height="531" loading="lazy" src="../assets/img/findesk-v9/01-calc-sources.webp" width="1007"/>
+            </div>
+            <figcaption>机制图 A：三档信息源分级 + LLM/Python 算术解耦，缺数时显式声明缺口而不脑补。</figcaption>
+          </figure>
           <div class="fd-to-v7-stack">
             <div class="fd-to-v7-row">
               <span class="fd-to-label">核心矛盾</span>
@@ -225,18 +228,18 @@
               <p>牺牲了一定的“无所不能”的感官流畅度，换来了严肃金融场景下最稀缺的信任感。</p>
             </div>
           </div>
-          <figure class="fd-mag-figure" style="margin:20px 0 0;">
-            <div class="fd-fig-frame">
-              <img alt="FinDesk 权衡 01 机制图：S1/S2/S3 三档数据源分级、LLM 与 Python 确定性算术引擎解耦、以及带编号引用结论与数据缺失显式声明" height="571" loading="lazy" src="../assets/img/findesk-v9/01-calc-sources.webp" width="1024"/>
-            </div>
-            <figcaption>机制图 A：三档信息源分级 + LLM/Python 算术解耦，缺数时显式声明缺口而不脑补。</figcaption>
-          </figure>
         </article>
 
         <!-- 权衡 2 -->
         <article class="fd-to-v7-card">
           <span class="sc-tag">权衡 02 · 响应速度 vs. 思考深度</span>
           <h3>快慢分离与本地 7B 前置调度</h3>
+          <figure class="fd-mag-figure" style="margin:0 0 18px;">
+            <div class="fd-fig-frame">
+              <img alt="FinDesk 权衡 02 流程图：前置轻量 7B 路由分流至 Chat-bot 快问（2-8s）、深度研报（3-5min）与 Personal-Agent，并通过「带去快问」实现跨层接力" height="542" loading="lazy" src="../assets/img/findesk-v9/02-routing-7b.webp" width="1000"/>
+            </div>
+            <figcaption>机制图 B：前置轻量 7B 路由分流快慢通道，研报与交付物可一键「带去快问」跨层追问。</figcaption>
+          </figure>
           <div class="fd-to-v7-stack">
             <div class="fd-to-v7-row">
               <span class="fd-to-label">核心矛盾</span>
@@ -251,18 +254,18 @@
               </ul>
             </div>
           </div>
-          <figure class="fd-mag-figure" style="margin:20px 0 0;">
-            <div class="fd-fig-frame">
-              <img alt="FinDesk 权衡 02 流程图：前置轻量 7B 路由分流至 Chat-bot 快问（2-8s）、深度研报（3-5min）与 Personal-Agent，并通过「带去快问」实现跨层接力" height="571" loading="lazy" src="../assets/img/findesk-v9/02-routing-7b.webp" width="1024"/>
-            </div>
-            <figcaption>机制图 B：前置轻量 7B 路由分流快慢通道，研报与交付物可一键「带去快问」跨层追问。</figcaption>
-          </figure>
         </article>
 
         <!-- 权衡 3 -->
         <article class="fd-to-v7-card">
           <span class="sc-tag">权衡 03 · 探索广度 vs. 线索串联</span>
           <h3>以「持仓」作为全站状态基线</h3>
+          <figure class="fd-mag-figure" style="margin:0 0 18px;">
+            <div class="fd-fig-frame">
+              <img alt="AI Agent 智能协同：围绕持仓基线开展长周期追踪、市场监控、任务拆解与自动推送" height="566" loading="lazy" src="../assets/img/findesk-v9/09-agent-collab.webp" width="1007"/>
+            </div>
+            <figcaption>机制图：以持仓上下文为底座，协同长周期追踪、市场监控、任务拆解与自动推送。</figcaption>
+          </figure>
           <div class="fd-to-v7-stack">
             <div class="fd-to-v7-row">
               <span class="fd-to-label">核心矛盾</span>
@@ -277,18 +280,18 @@
               </ul>
             </div>
           </div>
-          <figure class="fd-mag-figure" style="margin:20px 0 0;">
-            <div class="fd-fig-frame">
-              <img alt="AI Agent 智能协同：围绕持仓基线开展长周期追踪、市场监控、任务拆解与自动推送" height="571" loading="lazy" src="../assets/img/findesk-v9/09-agent-collab.webp" width="1024"/>
-            </div>
-            <figcaption>机制图：以持仓上下文为底座，协同长周期追踪、市场监控、任务拆解与自动推送。</figcaption>
-          </figure>
         </article>
 
         <!-- 权衡 4 -->
         <article class="fd-to-v7-card">
           <span class="sc-tag">权衡 04 · 自动化效率 vs. 合规安全</span>
           <h3>Personal-Agent 划定清晰的人机边界</h3>
+          <figure class="fd-mag-figure" style="margin:0 0 18px;">
+            <div class="fd-fig-frame">
+              <img alt="FinDesk 权衡 04 权限治理对比图：左侧系统级硬编码权限门禁（只读放行、改删二次确认、禁区红线拒绝），右侧 agent.md Prompt 契约柔性治理" height="570" loading="lazy" src="../assets/img/findesk-v9/03-guardrails.webp" width="1018"/>
+            </div>
+            <figcaption>机制图 C：系统级硬编码守住不可逾越的合规红线，日常复杂交互由 agent.md Prompt 契约柔性治理。</figcaption>
+          </figure>
           <div class="fd-to-v7-stack">
             <div class="fd-to-v7-row">
               <span class="fd-to-label">核心矛盾</span>
@@ -318,12 +321,6 @@
               </p>
             </div>
           </div>
-          <figure class="fd-mag-figure" style="margin:20px 0 0;">
-            <div class="fd-fig-frame">
-              <img alt="FinDesk 权衡 04 权限治理对比图：左侧系统级硬编码权限门禁（只读放行、改删二次确认、禁区红线拒绝），右侧 agent.md Prompt 契约柔性治理" height="571" loading="lazy" src="../assets/img/findesk-v9/03-guardrails.webp" width="1024"/>
-            </div>
-            <figcaption>机制图 C：系统级硬编码守住不可逾越的合规红线，日常复杂交互由 agent.md Prompt 契约柔性治理。</figcaption>
-          </figure>
         </article>
       </div>
     </section>
@@ -334,6 +331,14 @@
     <section class="fd-mag-chapter" id="eval">
       <span class="fd-chap-eyebrow">04 · 核心指标与评测验证</span>
       <h2>不靠体感自夸，用三层隔离评测集与可核验率说话</h2>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="FinDesk 120 条三层隔离评测集结构、编造财务数字错误率从 26.67% 降至 4.3% 对比及快慢路径真实延迟分级" height="546" loading="lazy" src="../assets/img/findesk-v9/04-eval-metrics.webp" width="1021"/>
+        </div>
+        <figcaption>评测与延迟分级图：120 条三层隔离评测集验证算账错误率从 26.67% 降至 4.3%（降幅超 83%），并呈现快慢路径真实延迟分层。</figcaption>
+      </figure>
+
       <p>
         所有工程护栏与路由分层都在真实数据与隔离评测集上做了量化回归验证，并直接反映在用户可验证的交互交付物上：
       </p>
@@ -358,18 +363,19 @@
     </section>
   </div>
 
-  <figure class="fd-mag-figure">
-    <div class="fd-fig-frame">
-      <img alt="FinDesk 120 条三层隔离评测集结构、编造财务数字错误率从 26.67% 降至 4.3% 对比及快慢路径真实延迟分级" height="571" loading="lazy" src="../assets/img/findesk-v9/04-eval-metrics.webp" width="1024"/>
-    </div>
-    <figcaption>评测与延迟分级图：120 条三层隔离评测集验证算账错误率从 26.67% 降至 4.3%（降幅超 83%），并呈现快慢路径真实延迟分层。</figcaption>
-  </figure>
-
   <!-- ============ 05 · 边界认知与后续演进 ============ -->
   <div class="fd-mag-prose">
     <section class="fd-mag-chapter" id="next">
       <span class="fd-chap-eyebrow">05 · 边界认知与后续演进（Roadmap）</span>
       <h2>看清当前边界，把研究串联进完整持仓生命周期</h2>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="FinDesk V2 演进路线图：上轨为抽象统一 Data Adapter 接口层平滑切换商业数据源，下轨为买前体检、持有期盯盘、复盘期归因（本地 7B 隐私处理）持仓全生命周期闭环" height="533" loading="lazy" src="../assets/img/findesk-v9/05-roadmap.webp" width="996"/>
+        </div>
+        <figcaption>演进路线图：底层通过 Data Adapter 解耦平滑升级商业数据源，上层串联「买前—持有—复盘」完整持仓生命周期。</figcaption>
+      </figure>
+
       <p>
         清楚知道系统当下能兜住什么、在什么边界之外需要平滑升级，是投研工具走向严谨实盘的前提：
       </p>
@@ -396,13 +402,6 @@
     </section>
   </div>
 
-  <figure class="fd-mag-figure">
-    <div class="fd-fig-frame">
-      <img alt="FinDesk V2 演进路线图：上轨为抽象统一 Data Adapter 接口层平滑切换商业数据源，下轨为买前体检、持有期盯盘、复盘期归因（本地 7B 隐私处理）持仓全生命周期闭环" height="571" loading="lazy" src="../assets/img/findesk-v9/05-roadmap.webp" width="1024"/>
-    </div>
-    <figcaption>演进路线图：底层通过 Data Adapter 解耦平滑升级商业数据源，上层串联「买前—持有—复盘」完整持仓生命周期。</figcaption>
-  </figure>
-
   <!-- ============ QUIET TRY BAND ============ -->
   <section class="fd-try-band" id="try">
     <div class="fd-try-grid">
@@ -415,7 +414,7 @@
         </div>
       </div>
       <div class="fd-try-art">
-        <img alt="FinDesk AI 投研工作台手绘插画：智能研报分析与数据洞察" height="571" loading="lazy" src="../assets/img/findesk-v9/06-workbench-hero.webp" width="1024"/>
+        <img alt="FinDesk AI 投研工作台手绘插画：智能研报分析与数据洞察" height="472" loading="lazy" src="../assets/img/findesk-v9/06-workbench-hero.webp" width="493"/>
       </div>
     </div>
   </section>

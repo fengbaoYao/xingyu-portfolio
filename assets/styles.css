@@ -2890,7 +2890,7 @@ html.case-entering main {
 .fd-mag .fd-mag-hero {
   max-width: 780px;
   margin: 0 auto;
-  padding: clamp(44px, 6vw, 76px) 0 36px;
+  padding: clamp(32px, 4.5vw, 52px) 0 18px;
 }
 .fd-mag .fd-mag-kicker {
   display: inline-block;
@@ -2899,38 +2899,38 @@ html.case-entering main {
   letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .fd-mag .fd-mag-hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.35rem, 1.8rem + 2vw, 3.15rem);
-  font-weight: 600;
+  font-family: var(--sans);
+  font-size: clamp(2.25rem, 1.75rem + 2vw, 3.05rem);
+  font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -.018em;
-  margin-bottom: 18px;
+  letter-spacing: -.025em;
+  margin-bottom: 16px;
   color: var(--ink);
 }
 .fd-mag .fd-mag-lead {
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-size: 1.05rem;
+  line-height: 1.78;
   color: var(--ink-2);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .fd-mag .fd-mag-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
-  padding: 14px 0;
+  gap: 6px 22px;
+  padding: 8px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  font-size: .875rem;
-  color: var(--muted);
-  margin-bottom: 24px;
+  font-size: .78rem;
+  color: #8c918e;
+  margin-bottom: 0;
 }
 .fd-mag .fd-mag-meta strong {
-  color: var(--ink);
-  font-weight: 600;
-  margin-right: 6px;
+  color: #767b78;
+  font-weight: 500;
+  margin-right: 5px;
 }
 .fd-mag .fd-mag-wide {
   max-width: 780px;
@@ -2947,9 +2947,9 @@ html.case-entering main {
 .fd-mag .fd-mag-wide figcaption,
 .fd-mag .fd-mag-figure figcaption {
   display: block;
-  margin-top: 10px;
-  font-size: .85rem;
-  line-height: 1.6;
+  margin-top: 6px;
+  font-size: .84rem;
+  line-height: 1.55;
   color: var(--muted);
   text-align: left;
 }
@@ -2958,12 +2958,12 @@ html.case-entering main {
   margin: 0 auto;
 }
 .fd-mag .fd-mag-chapter {
-  padding: 56px 0 18px;
+  padding: 36px 0 10px;
   border-top: 1px solid var(--line);
 }
 .fd-mag .fd-mag-chapter:first-of-type {
   border-top: none;
-  padding-top: 24px;
+  padding-top: 16px;
 }
 .fd-mag .fd-chap-eyebrow {
   display: block;
@@ -2988,17 +2988,17 @@ html.case-entering main {
   margin-bottom: 1.2em;
 }
 .fd-mag .fd-mag-quote {
-  margin: 28px 0;
-  padding: 6px 0 6px 22px;
-  border-left: 3px solid var(--accent);
+  margin: 20px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--line);
   font-family: var(--serif);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   line-height: 1.65;
   color: var(--ink);
 }
 .fd-mag .fd-mag-figure {
   max-width: 780px;
-  margin: 28px auto 36px;
+  margin: 14px auto 20px;
 }
 .fd-mag .fd-fig-frame {
   border-radius: 6px;
@@ -3073,17 +3073,16 @@ html.case-entering main {
 }
 .fd-try-art img {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
-  object-position: right center;
+  max-height: 230px;
+  object-fit: contain;
   display: block;
 }
 .fd-shot-grid {
   max-width: 780px;
-  margin: 20px auto 40px;
+  margin: 14px auto 26px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 .fd-shot-grid figure {
   margin: 0;
@@ -3160,33 +3159,33 @@ html.case-entering main {
 
 /* ---------- FINDESK V7 EDITORIAL (FLATTENED) ---------- */
 .fd-mag .fd-compare-grid {
-  gap: 28px;
-  margin: 22px 0 28px;
+  gap: 24px;
+  margin: 18px 0 20px;
 }
 .fd-mag .fd-compare-card {
   background: transparent;
   border: 0;
-  border-top: 2px solid var(--line);
+  border-top: 1px solid var(--line);
   border-radius: 0;
-  padding: 16px 0 0;
+  padding: 14px 0 0;
   box-shadow: none;
 }
 .fd-mag .fd-compare-card.is-ai {
-  border-top-color: var(--accent);
+  border-top-color: var(--line);
   background: transparent;
 }
 .fd-principles-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  margin: 24px 0 28px;
+  margin: 18px 0 14px;
 }
 .fd-principle-card {
   background: transparent;
   border: 0;
-  border-top: 2px solid var(--accent);
+  border-top: 1px solid var(--line);
   border-radius: 0;
-  padding: 14px 0 0;
+  padding: 12px 0 0;
 }
 .fd-principle-card .fd-pr-tag {
   display: block;
@@ -3212,10 +3211,10 @@ html.case-entering main {
 
 .fd-compare-block {
   max-width: 780px;
-  margin: 24px auto 12px;
+  margin: 14px auto 8px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 18px;
 }
 .fd-option-block {
   background: transparent;
@@ -3300,7 +3299,7 @@ html.case-entering main {
   border: 0;
   border-top: 1px solid var(--line);
   border-radius: 0;
-  padding: 28px 0 32px;
+  padding: 20px 0 24px;
   box-shadow: none;
 }
 .fd-to-v7-card:last-child {
@@ -3427,14 +3426,14 @@ html.case-entering main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  margin: 24px 0 28px;
+  margin: 18px 0 14px;
 }
 .fd-metric-card {
   background: transparent;
   border: 0;
-  border-top: 2px solid var(--accent);
+  border-top: 1px solid var(--line);
   border-radius: 0;
-  padding: 16px 0 0;
+  padding: 14px 0 0;
   box-shadow: none;
 }
 .fd-metric-card .fd-m-num {
