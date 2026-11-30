@@ -2925,28 +2925,28 @@ html.case-entering main {
   margin-right: 6px;
 }
 .fd-mag .fd-mag-wide {
-  max-width: 1040px;
-  margin: 34px auto 48px;
+  max-width: 780px;
+  margin: 28px auto 44px;
 }
 .fd-mag .fd-mag-wide .fig-zoom,
 .fd-mag .fd-mag-figure .fig-zoom {
-  border-radius: var(--radius);
+  border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-  background: var(--surface);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 .fd-mag .fd-mag-wide figcaption,
 .fd-mag .fd-mag-figure figcaption {
   display: block;
-  margin-top: 12px;
-  font-size: .875rem;
-  line-height: 1.65;
+  margin-top: 10px;
+  font-size: .85rem;
+  line-height: 1.6;
   color: var(--muted);
   text-align: left;
 }
 .fd-mag .fd-mag-prose {
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto;
 }
 .fd-mag .fd-mag-chapter {
@@ -2989,8 +2989,8 @@ html.case-entering main {
   color: var(--ink);
 }
 .fd-mag .fd-mag-figure {
-  max-width: 980px;
-  margin: 36px auto 40px;
+  max-width: 780px;
+  margin: 28px auto 36px;
 }
 .fd-mag .fd-mag-subhead {
   font-family: var(--serif);
@@ -3035,12 +3035,14 @@ html.case-entering main {
   margin-bottom: 0;
 }
 .fd-mag .fd-try-band {
-  max-width: 980px;
-  margin: 36px auto 72px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(24px, 4vw, 38px);
+  max-width: 780px;
+  margin: 40px auto 64px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 28px 0;
 }
 .fd-mag .fd-try-links {
   display: grid;
@@ -3092,19 +3094,35 @@ html.case-entering main {
 
 
 
-/* ---------- FINDESK V7 EDITORIAL ---------- */
+/* ---------- FINDESK V7 EDITORIAL (FLATTENED) ---------- */
+.fd-mag .fd-compare-grid {
+  gap: 28px;
+  margin: 22px 0 28px;
+}
+.fd-mag .fd-compare-card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0 0;
+  box-shadow: none;
+}
+.fd-mag .fd-compare-card.is-ai {
+  border-top-color: var(--accent);
+  background: transparent;
+}
 .fd-principles-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 22px 0 28px;
+  gap: 24px;
+  margin: 24px 0 28px;
 }
 .fd-principle-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--accent);
+  border-radius: 0;
+  padding: 14px 0 0;
 }
 .fd-principle-card .fd-pr-tag {
   display: block;
@@ -3129,18 +3147,18 @@ html.case-entering main {
 }
 
 .fd-compare-block {
-  max-width: 980px;
-  margin: 26px auto 12px;
+  max-width: 780px;
+  margin: 24px auto 12px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 28px;
 }
 .fd-option-block {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(18px, 3vw, 26px);
-  box-shadow: var(--shadow-sm);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 .fd-option-head {
   display: flex;
@@ -3196,9 +3214,9 @@ html.case-entering main {
 }
 .fd-option-block .fig-zoom {
   margin: 0;
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 0;
 }
 .fd-option-block figcaption {
   margin-top: 10px;
@@ -3210,56 +3228,65 @@ html.case-entering main {
 .fd-tradeoff-v7 {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin: 24px 0 32px;
+  gap: 0;
+  margin: 16px 0 24px;
 }
 .fd-to-v7-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(20px, 3vw, 26px);
-  box-shadow: var(--shadow-sm);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 28px 0 32px;
+  box-shadow: none;
+}
+.fd-to-v7-card:last-child {
+  border-bottom: 1px solid var(--line);
 }
 .fd-to-v7-card h3 {
   font-family: var(--serif);
-  font-size: 1.24rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: var(--ink);
-  margin: 6px 0 14px;
+  margin: 6px 0 16px;
 }
 .fd-to-v7-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 .fd-to-v7-row {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xs);
-  padding: 13px 16px;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--line);
+  border-radius: 0;
+  padding: 2px 0 2px 16px;
 }
 .fd-to-v7-row.is-decision {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
+  background: transparent;
+  border-left: 2px solid var(--accent);
 }
 .fd-to-v7-row.is-cost {
-  background: var(--surface-2);
+  background: transparent;
+  border-left: 2px solid var(--muted);
 }
 .fd-to-v7-row.is-insight {
-  background: var(--night);
-  border-color: rgba(126, 196, 159, .32);
-  color: var(--night-ink);
+  background: var(--surface-2);
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 14px 18px;
+  color: var(--ink);
 }
 .fd-to-v7-row.is-insight .fd-to-label {
-  color: var(--night-accent);
+  color: var(--accent);
 }
 .fd-to-v7-row.is-insight p {
-  color: #d6dcd8 !important;
+  color: var(--ink-2) !important;
 }
 .fd-to-v7-row p,
 .fd-to-v7-row ul {
-  font-size: .92rem !important;
-  line-height: 1.7 !important;
+  font-size: .95rem !important;
+  line-height: 1.75 !important;
   color: var(--ink-2);
   margin: 0 !important;
 }
@@ -3268,21 +3295,22 @@ html.case-entering main {
   margin-top: 4px !important;
 }
 .fd-to-v7-row li + li {
-  margin-top: 5px;
+  margin-top: 6px;
 }
 .fd-tier-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
+  gap: 14px;
+  margin-top: 12px;
 }
 .fd-tier-chip {
-  background: var(--surface);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius-xs);
-  padding: 9px 11px;
-  font-size: .82rem;
-  line-height: 1.5;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--accent-line);
+  border-radius: 0;
+  padding: 8px 0 0;
+  font-size: .84rem;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 .fd-tier-chip b {
@@ -3295,24 +3323,28 @@ html.case-entering main {
 .fd-perm-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+  gap: 14px;
+  margin-top: 12px;
 }
 .fd-perm-item {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xs);
-  padding: 10px 12px;
-  font-size: .83rem;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--line);
+  border-radius: 0;
+  padding: 8px 0 0;
+  font-size: .84rem;
   line-height: 1.55;
   color: var(--ink-2);
 }
 .fd-perm-item strong {
   display: block;
-  font-size: .85rem;
+  font-size: .86rem;
   color: var(--ink);
   margin-bottom: 3px;
 }
+.fd-perm-item.is-safe { border-top-color: var(--accent); }
+.fd-perm-item.is-confirm { border-top-color: #b45309; }
+.fd-perm-item.is-stop { border-top-color: #b91c1c; }
 .fd-perm-item.is-safe strong { color: var(--accent); }
 .fd-perm-item.is-confirm strong { color: #8a5d00; }
 .fd-perm-item.is-stop strong { color: #9e2a2b; }
@@ -3320,15 +3352,16 @@ html.case-entering main {
 .fd-metric-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 22px 0 28px;
+  gap: 24px;
+  margin: 24px 0 28px;
 }
 .fd-metric-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 20px 20px;
-  box-shadow: var(--shadow-sm);
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--accent);
+  border-radius: 0;
+  padding: 16px 0 0;
+  box-shadow: none;
 }
 .fd-metric-card .fd-m-num {
   display: block;
@@ -3355,14 +3388,15 @@ html.case-entering main {
 .fd-roadmap-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 28px;
   margin: 22px 0 12px;
 }
 .fd-roadmap-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 20px 22px;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0 0;
 }
 .fd-roadmap-card h4 {
   font-family: var(--serif);

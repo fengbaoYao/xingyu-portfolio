@@ -113,18 +113,13 @@
       <span class="fd-chap-eyebrow">02 · 产品架构全景</span>
       <h2>三大核心板块的闭环设计</h2>
       <p>
-        为了承接从几秒查数、3–5 分钟深度课题到定时盯盘监控的完整投研链路，FinDesk 将零散功能收敛为 <strong>Chat-bot</strong>、<strong>深度研报</strong> 与 <strong>Personal-Agent</strong> 三大核心板块，并在页面上同时呈现「结构化表格」与「架构全景图」两个方案供直接对比选用：
+        为了承接从几秒查数、3–5 分钟深度课题到定时盯盘监控的完整投研链路，FinDesk 将零散功能收敛为 <strong>Chat-bot</strong>、<strong>深度研报</strong> 与 <strong>Personal-Agent</strong> 三大核心板块：
       </p>
     </section>
   </div>
 
-  <div class="fd-compare-block" aria-label="三大核心板块展示方案对比：方案 A 表格 vs 方案 B 架构图">
-    <!-- 方案 A：结构化表格 -->
+  <div class="fd-compare-block">
     <div class="fd-option-block">
-      <div class="fd-option-head">
-        <span class="fd-option-badge">方案 A · 结构化表格</span>
-        <span class="fd-option-note">适合快速扫读功能归属、核心价值与延迟分工</span>
-      </div>
       <div class="table-wrap">
         <table class="fd-arch-table">
           <thead>
@@ -159,17 +154,12 @@
       </div>
     </div>
 
-    <!-- 方案 B：架构全景图 -->
     <figure class="fd-option-block">
-      <div class="fd-option-head">
-        <span class="fd-option-badge">方案 B · 架构全景图</span>
-        <span class="fd-option-note">直观展示 7B 前置路由层、三大板块联动与持仓全局底座（点击可放大）</span>
-      </div>
       <div aria-label="点击放大查看 FinDesk 三大核心板块闭环架构全景图" class="fig-zoom" role="button" tabindex="0">
         <img alt="FinDesk 产品架构全景图：顶层轻量 7B 本地模型前置路由与护栏，中层 Chat-bot、深度研报、Personal-Agent 三大核心板块通过带去快问、资产沉淀和事件闭环联动，底层自选持仓全局上下文与三档信息源及 Python 沙箱支撑" height="940" loading="lazy" src="../assets/img/findesk-v7/architecture-3modules.webp" width="1600"/>
         <span class="zoom-pill">点击放大</span>
       </div>
-      <figcaption>方案 B 架构全景图：上方由轻量 7B 本地模型分流快慢通道，中间三大板块分别覆盖高频查数、多轮取证与定量监控，底部以自选持仓上下文和三档信息源/代码沙箱贯通全站。</figcaption>
+      <figcaption>架构全景：上方由轻量 7B 本地模型分流快慢通道，中间三大板块覆盖高频查数、多轮取证与定量监控，底部以自选持仓上下文和三档信息源/代码沙箱贯通全站。</figcaption>
     </figure>
   </div>
 
