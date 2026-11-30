@@ -5,267 +5,420 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>星宇 · 金融 Agent 产品经理</title>
 <meta content="星宇 · 金融 Agent 产品经理：十年金融科技一线经验，主导全量上线的理赔影像 AI 分流，以及公开可试用的跨市场投研 Agent 工作台 FinDesk。" name="description"/>
+<script>
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem('xy_theme') || 'light';
+    var a = localStorage.getItem('xy_accent') || 'moss';
+    var m = localStorage.getItem('xy_motion') || 'full';
+    var isDark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) r.classList.add('dark');
+    r.setAttribute('data-accent', a);
+    r.setAttribute('data-motion', m);
+  } catch (e) {}
+})();
+</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png" rel="icon"/>
 <link as="image" href="assets/img/portrait-work-point-cloud-loose-v2.webp" rel="preload"/>
-<link href="assets/home-v6.css" rel="stylesheet"/>
+<link href="assets/home-v7.css" rel="stylesheet"/>
 <script defer="" src="assets/site.js"></script>
+<script defer="" src="assets/home-yangsir.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <div aria-live="polite" class="sr-only" id="live-status"></div>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="#top">星宇<span class="brand-sub">· 金融 Agent PM</span></a>
-    <nav aria-label="主导航" class="nav" id="primary-nav">
-      <a href="#work">作品</a>
-      <a href="#judgement">判断</a>
-      <a href="#experience">经历</a>
-      <a href="#contact">联系</a>
-      <a class="nav-accent" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
-    </nav>
-    <button aria-controls="primary-nav" aria-expanded="false" class="menu-btn" type="button">菜单</button>
-  </div>
-</header>
+<!-- Fixed Top-Right Theme Toggle (yangsir.net pattern) -->
+<div class="ys-top-util">
+  <button aria-label="切换浅色或深色主题" class="ys-util-btn" id="ys-theme-btn" type="button">[ light ]</button>
+</div>
 
 <main id="main">
 <span id="top" tabindex="-1"></span>
 
-<section aria-labelledby="hero-title" class="hero-canvas">
-  <div class="wrap">
-    <div class="hero-split">
-      <div class="hero-left">
-        <p class="hero-role">金融 Agent 产品经理 · 深圳</p>
-        <h1 id="hero-title"><span class="hero-chunk">把大模型做成</span><span class="hero-chunk">算得清账的</span><span class="hero-chunk">金融系统</span></h1>
-        <div class="hero-body">
-          <p>我是星宇，在头部财险做了十年金融科技，从写代码做到带团队。</p>
-          <p>主导的理赔影像 AI 分流已全量上线：召回率 <strong>99.63%</strong>，盲抽 <strong>1,650</strong> 张零漏检。</p>
-          <p>业余做了一个能直接打开用的投研 Agent——FinDesk。</p>
+<!-- ============ HERO ============ -->
+<section aria-labelledby="hero-title" class="ys-hero">
+  <div class="ys-wrap">
+    <header class="ys-topbar">
+      <a class="brand" href="#top">
+        <span aria-hidden="true" class="ys-pulse"></span>
+        <span>星宇</span><span class="brand-sub">· 金融 Agent PM</span>
+      </a>
+
+      <div class="ys-topbar-right">
+        <nav aria-label="主导航" class="nav" id="primary-nav">
+          <a href="#work">作品</a>
+          <a href="#judgement">判断</a>
+          <a href="#experience">经历</a>
+          <a href="#contact">联系</a>
+          <a class="nav-accent" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
+        </nav>
+        <span aria-hidden="true" class="ys-scroll-pct tabular" id="ys-scroll-pct">000%</span>
+        <button aria-controls="primary-nav" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+      </div>
+    </header>
+
+    <div class="ys-grid-12">
+      <!-- Left Rail: // status table -->
+      <aside class="ys-rail">
+        <div class="ys-rail-head">
+          <span class="idx">// status</span>
+          <span>v.2026</span>
         </div>
-        <div class="hero-actions">
-          <a class="cta-primary" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">试用 FinDesk ↗</a>
-          <a class="cta-secondary" href="#work">看作品 ↓</a>
+
+        <div class="ys-status-table">
+          <div class="ys-kv-row">
+            <span class="ys-kv-k">role</span>
+            <span class="ys-kv-v">金融 Agent 产品经理 · 深圳</span>
+          </div>
+          <div class="ys-kv-row">
+            <span class="ys-kv-k">status</span>
+            <span class="ys-kv-v"><span aria-hidden="true" class="ys-pulse"></span>正在看金融 Agent 产品经理的机会</span>
+          </div>
         </div>
-        <p class="hero-status"><span aria-hidden="true" class="status-dot"></span>正在看金融 Agent 产品经理的机会</p>
-        <div aria-label="关键成果摘要" class="hero-chips">
+
+        <div aria-label="关键成果摘要" class="ys-kv-chips">
           <span><strong>10</strong> 年金融科技</span>
           <span><strong>1</strong> 个生产全量上线</span>
           <span><strong>1</strong> 个公开投研 Agent</span>
           <span><strong>3</strong> 个日用 AI 工具</span>
         </div>
-      </div>
+      </aside>
 
-      <div class="hero-portrait">
-        <img alt="星宇的点云肖像" fetchpriority="high" height="960" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
-      </div>
-    </div>
-  </div>
-</section>
+      <!-- Right Stage: Oversized Editorial Title + Portrait + 3-Line Bio -->
+      <div class="ys-stage">
+        <div class="ys-hero-main">
+          <div class="hero-left">
+            <h1 id="hero-title">
+              <span class="hero-line-1">把大模型做成</span>
+              <span class="hero-line-2">算得清账的金融系统<span aria-hidden="true" class="ys-dot-accent">.</span></span>
+            </h1>
 
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="sec-intro">
-      <h2>代表作品</h2>
-      <p>两个核心项目（公开可试用的投研 Agent 与公司生产全量上线的视觉分流），外加三个日常在跑的 AI 工程实验。</p>
-    </div>
+            <div class="hero-body">
+              <p>我是星宇，在头部财险做了十年金融科技，从写代码做到带团队。</p>
+              <p>主导的理赔影像 AI 分流已全量上线：召回率 <strong>99.63%</strong>，盲抽 <strong>1,650</strong> 张零漏检。</p>
+              <p>业余做了一个能直接打开用的投研 Agent——FinDesk。</p>
+            </div>
 
-    <article class="flagship-card" data-carousel-host="">
-      <header class="flagship-head">
-        <div>
-          <span class="card-tag">FinDesk · 个人投研 AI 工作台 · 公开可体验</span>
-          <h3 class="flagship-title"><a href="cases/financial-bot.html">面向严肃金融的 AI 投研工作台：可验证、可执行、有状态</a></h3>
-        </div>
-        <div class="flagship-links">
-          <a class="text-link" href="cases/financial-bot.html">阅读完整产品复盘 →</a>
-          <a class="text-link text-link-muted" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">在线试用 ↗</a>
-        </div>
-      </header>
-
-      <div aria-label="FinDesk 三大核心板块演示截图轮播" aria-roledescription="carousel" class="carousel-box" data-carousel="">
-        <div class="carousel-stage">
-          <img alt="Chat-bot 模块：自然语言实时查数、K线看板与自选持仓，支持侧栏同屏对照原文" class="carousel-slide is-active" data-carousel-slide="0" height="1060" src="assets/img/findesk-v6/hero-editorial.webp" width="1600"/>
-          <img alt="深度研报与交付工坊：跨公司多轮白盒取证，末尾关联持仓并导出保留引用角标的简报" class="carousel-slide" data-carousel-slide="1" decoding="async" height="760" src="assets/img/findesk-v6/flow-research-editorial.webp" width="1600"/>
-          <img alt="Personal-Agent 模块：定时盯盘触发分析，在隔离 Python 沙箱跑真实数据脚本并产出原表" class="carousel-slide" data-carousel-slide="2" decoding="async" height="1090" src="assets/img/findesk-v6/flow-agent-editorial.webp" width="1600"/>
-        </div>
-        <div class="carousel-controls">
-          <div aria-label="切换 FinDesk 演示画面" class="carousel-tabs" role="tablist">
-            <button aria-selected="true" class="is-active" data-carousel-tab="0" role="tab" type="button">01 Chat-bot · 即时问答与核验</button>
-            <button aria-selected="false" data-carousel-tab="1" role="tab" type="button">02 深度研报 · 白盒取证与工坊</button>
-            <button aria-selected="false" data-carousel-tab="2" role="tab" type="button">03 Personal-Agent · 沙箱与盯盘</button>
+            <div class="hero-actions">
+              <a class="cta-primary" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">试用 FinDesk ↗</a>
+              <a class="cta-secondary" href="#work">看作品 ↓</a>
+            </div>
           </div>
-          <div class="carousel-arrows">
-            <button aria-label="上一张演示图" class="carousel-arrow" data-carousel-prev="" type="button">←</button>
-            <button aria-label="下一张演示图" class="carousel-arrow" data-carousel-next="" type="button">→</button>
+
+          <div class="hero-portrait">
+            <img alt="星宇的点云肖像" fetchpriority="high" height="960" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <dl class="triad-grid">
-        <div class="triad-col">
-          <dt>问题</dt>
-          <dd>数据散落在公告、行情与本地表格中，<strong>60%</strong> 以上时间耗在搜集与盯盘；通用 AI 会编造财务数字、来源难核对且聊完即走，无法进入真实决策链路。</dd>
+<!-- ============ 01 / WORK · FLAGSHIP BROWSER CARDS ============ -->
+<section class="ys-section" id="work">
+  <div class="ys-wrap">
+    <div class="ys-grid-12">
+      <aside class="ys-rail">
+        <div class="ys-rail-head">
+          <span class="idx">01 / work</span>
+          <span>2 件核心项目</span>
         </div>
-        <div class="triad-col">
-          <dt>决策</dt>
-          <dd>围绕「可验证、可执行、有状态」拆成 <strong>Chat-bot / 深度研报 / Personal-Agent</strong> 三大板块：算术交代码沙箱、信息源分三档、轻量 <strong>7B</strong> 前置快慢分流，持仓贯通全站上下文。</dd>
-        </div>
-        <div class="triad-col">
-          <dt>结果</dt>
-          <dd>在 <strong>120</strong> 条三层隔离评测集上，开发集编造财务数字错误率从 <strong>26.67%</strong> 降至 <strong>4.3%</strong>（剩余时间差由实时数据后处理兜底）；核心结论均支持原文对照或脚本原表下载。</dd>
-        </div>
-      </dl>
-    </article>
+        <p class="ys-rail-copy">两个核心项目（公开可试用的投研 Agent 与公司生产全量上线的视觉分流），外加三个日常在跑的 AI 工程实验。</p>
+      </aside>
 
-    <article class="flagship-card" data-case-href="cases/image-routing.html">
-      <header class="flagship-head">
-        <div>
-          <span class="card-tag">理赔影像智能分流 · 头部财险深圳分公司全量上线</span>
-          <h3 class="flagship-title"><a href="cases/image-routing.html">理赔照片那么多，哪些才值得让大模型看？</a></h3>
-        </div>
-        <div class="flagship-links">
-          <a class="text-link" href="cases/image-routing.html">查看业务决策与盲抽验收 →</a>
-        </div>
-      </header>
+      <div class="ys-stage">
+        <h2 class="ys-sec-h2">代表<span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
 
-      <figure class="flagship-media">
-        <img alt="理赔影像智能分流架构：标准件走高速 OCR，长尾照片经 23 类外观门控与独立路由表分流" height="887" loading="lazy" sizes="(max-width: 900px) 100vw, 1080px" src="assets/img/claims-image-routing-hero-light-v1-960.webp" srcset="assets/img/claims-image-routing-hero-light-v1-960.webp 960w, assets/img/claims-image-routing-hero-light-v1.webp 1774w" width="1774"/>
-      </figure>
+        <div class="ys-browser-list">
+          <!-- Flagship 01: FinDesk -->
+          <article class="ys-browser-card" data-carousel-host="">
+            <div class="ys-win-bar">
+              <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
+              <span class="ys-win-url">FinDesk · 个人投研 AI 工作台 · 公开可体验</span>
+              <span class="ys-win-live">LIVE</span>
+            </div>
 
-      <dl class="triad-grid">
-        <div class="triad-col">
-          <dt>问题</dt>
-          <dd>现场照和手写收费单混在一起全部送进视觉大模型，大量算力花在了看空地上。</dd>
+            <div aria-label="FinDesk 三大核心板块演示截图轮播" aria-roledescription="carousel" class="carousel-box" data-carousel="">
+              <div class="carousel-stage">
+                <img alt="Chat-bot 模块：自然语言实时查数、K线看板与自选持仓，支持侧栏同屏对照原文" class="carousel-slide is-active" data-carousel-slide="0" height="1060" src="assets/img/findesk-v6/hero-editorial.webp" width="1600"/>
+                <img alt="深度研报与交付工坊：跨公司多轮白盒取证，末尾关联持仓并导出保留引用角标的简报" class="carousel-slide" data-carousel-slide="1" decoding="async" height="760" src="assets/img/findesk-v6/flow-research-editorial.webp" width="1600"/>
+                <img alt="Personal-Agent 模块：定时盯盘触发分析，在隔离 Python 沙箱跑真实数据脚本并产出原表" class="carousel-slide" data-carousel-slide="2" decoding="async" height="1090" src="assets/img/findesk-v6/flow-agent-editorial.webp" width="1600"/>
+              </div>
+              <div class="carousel-controls">
+                <div aria-label="切换 FinDesk 演示画面" class="carousel-tabs" role="tablist">
+                  <button aria-selected="true" class="is-active" data-carousel-tab="0" role="tab" type="button">01 Chat-bot · 即时问答与核验</button>
+                  <button aria-selected="false" data-carousel-tab="1" role="tab" type="button">02 深度研报 · 白盒取证与工坊</button>
+                  <button aria-selected="false" data-carousel-tab="2" role="tab" type="button">03 Personal-Agent · 沙箱与盯盘</button>
+                </div>
+                <div class="carousel-arrows">
+                  <button aria-label="上一张演示图" class="carousel-arrow" data-carousel-prev="" type="button">←</button>
+                  <button aria-label="下一张演示图" class="carousel-arrow" data-carousel-next="" type="button">→</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ys-win-body">
+              <div class="ys-win-meta-top">
+                <span class="ys-win-idx">01 · FinDesk</span>
+                <div class="flagship-links">
+                  <a class="text-link" href="cases/financial-bot.html">阅读完整产品复盘 →</a>
+                  <a class="text-link text-link-muted" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">在线试用 ↗</a>
+                </div>
+              </div>
+              <h3 class="flagship-title"><a href="cases/financial-bot.html">面向严肃金融的 AI 投研工作台：可验证、可执行、有状态</a></h3>
+
+              <dl class="triad-grid">
+                <div class="triad-col">
+                  <dt>问题</dt>
+                  <dd>数据散落在公告、行情与本地表格中，<strong>60%</strong> 以上时间耗在搜集与盯盘；通用 AI 会编造财务数字、来源难核对且聊完即走，无法进入真实决策链路。</dd>
+                </div>
+                <div class="triad-col">
+                  <dt>决策</dt>
+                  <dd>围绕「可验证、可执行、有状态」拆成 <strong>Chat-bot / 深度研报 / Personal-Agent</strong> 三大板块：算术交代码沙箱、信息源分三档、轻量 <strong>7B</strong> 前置快慢分流，持仓贯通全站上下文。</dd>
+                </div>
+                <div class="triad-col">
+                  <dt>结果</dt>
+                  <dd>在 <strong>120</strong> 条三层隔离评测集上，开发集编造财务数字错误率从 <strong>26.67%</strong> 降至 <strong>4.3%</strong>（剩余时间差由实时数据后处理兜底）；核心结论均支持原文对照或脚本原表下载。</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Flagship 02: Claims Image Routing -->
+          <article class="ys-browser-card" data-case-href="cases/image-routing.html">
+            <div class="ys-win-bar">
+              <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
+              <span class="ys-win-url">理赔影像智能分流 · 头部财险深圳分公司全量上线</span>
+              <span class="ys-win-live">PROD</span>
+            </div>
+
+            <figure class="flagship-media">
+              <img alt="理赔影像智能分流架构：标准件走高速 OCR，长尾照片经 23 类外观门控与独立路由表分流" height="887" loading="lazy" sizes="(max-width: 900px) 100vw, 1080px" src="assets/img/claims-image-routing-hero-light-v1-960.webp" srcset="assets/img/claims-image-routing-hero-light-v1-960.webp 960w, assets/img/claims-image-routing-hero-light-v1.webp 1774w" width="1774"/>
+            </figure>
+
+            <div class="ys-win-body">
+              <div class="ys-win-meta-top">
+                <span class="ys-win-idx">02 · Claims AI Routing</span>
+                <div class="flagship-links">
+                  <a class="text-link" href="cases/image-routing.html">查看业务决策与盲抽验收 →</a>
+                </div>
+              </div>
+              <h3 class="flagship-title"><a href="cases/image-routing.html">理赔照片那么多，哪些才值得让大模型看？</a></h3>
+
+              <dl class="triad-grid">
+                <div class="triad-col">
+                  <dt>问题</dt>
+                  <dd>现场照和手写收费单混在一起全部送进视觉大模型，大量算力花在了看空地上。</dd>
+                </div>
+                <div class="triad-col">
+                  <dt>决策</dt>
+                  <dd>漏掉一张收费单比多调一次模型贵得多，所以红线定成「需认字单据召回率」而非整体准确率；按画面长相归并 <strong>23</strong> 类，放行阈值拆进后台配置表，运营改一行秒级生效。</dd>
+                </div>
+                <div class="triad-col">
+                  <dt>结果</dt>
+                  <dd><strong>2,464</strong> 张测试集需认字召回率 <strong>99.63%</strong>，大模型调用量降了约 <strong>25%</strong>；盲抽 <strong>1,650</strong> 张被跳过照片零漏检后全量上线。</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
         </div>
-        <div class="triad-col">
-          <dt>决策</dt>
-          <dd>漏掉一张收费单比多调一次模型贵得多，所以红线定成「需认字单据召回率」而非整体准确率；按画面长相归并 <strong>23</strong> 类，放行阈值拆进后台配置表，运营改一行秒级生效。</dd>
-        </div>
-        <div class="triad-col">
-          <dt>结果</dt>
-          <dd><strong>2,464</strong> 张测试集需认字召回率 <strong>99.63%</strong>，大模型调用量降了约 <strong>25%</strong>；盲抽 <strong>1,650</strong> 张被跳过照片零漏检后全量上线。</dd>
-        </div>
-      </dl>
-    </article>
-
-    <div class="other-work">
-      <h3 class="other-work-title">其他 AI 实验</h3>
-      <div class="mini-grid">
-        <article class="mini-card" data-case-href="cases/rstack-guide/index.html">
-          <span class="card-tag">rstack · 双 AI 研发工作流</span>
-          <h4><a href="cases/rstack-guide/index.html">怎么防止 AI 翻完几十个文件就失忆？</a></h4>
-          <p class="mini-stat">第 <strong>1</strong> 期查帮助降 <strong>55%</strong>，第 <strong>4</strong> 期高危拦截降 <strong>78%</strong>，报错反弹至 <strong>20.2</strong>/千次如实记账。</p>
-          <a class="text-link" href="cases/rstack-guide/index.html">查看 4 期账本 →</a>
-        </article>
-
-        <article class="mini-card" data-case-href="cases/media-to-notes.html">
-          <span class="card-tag">Media to Notes · 开源笔记插件</span>
-          <h4><a href="cases/media-to-notes.html">只抓板书、不编待办的本地笔记插件</a></h4>
-          <p class="mini-stat"><strong>34</strong> 分钟网课产出 <strong>17</strong> 个推导小节与 <strong>32</strong> 张对应时间码的板书截图。</p>
-          <a class="text-link" href="cases/media-to-notes.html">查看防编造规则 →</a>
-        </article>
-
-        <article class="mini-card" data-case-href="cases/court-diary.html">
-          <span class="card-tag">Court Diary · iOS + Watch</span>
-          <h4><a href="cases/court-diary.html">先听声后看图，断掉 AI 照样出片的网球快剪</a></h4>
-          <p class="mini-stat">粗筛保留约 <strong>12%–15%</strong> 待选回合，<strong>3</strong> 次点击导出 <strong>60</strong> 秒集锦。</p>
-          <a class="text-link" href="cases/court-diary.html">查看端侧取舍 →</a>
-        </article>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band band-dark" id="judgement">
-  <div class="wrap">
-    <div class="sec-intro">
-      <h2>我怎么判断</h2>
-    </div>
+<!-- ============ 02 / LABS · 3 COMPACT CARDS ============ -->
+<section class="ys-section" id="experiments">
+  <div class="ys-wrap">
+    <div class="ys-grid-12">
+      <aside class="ys-rail">
+        <div class="ys-rail-head">
+          <span class="idx">02 / labs</span>
+          <span>3 件</span>
+        </div>
+      </aside>
 
-    <ul class="judgement-list">
-      <li>
-        <span class="judgement-claim">什么交给 Agent，什么留给代码和按钮</span>
-        <a class="judgement-link" href="cases/financial-bot.html#architecture">FinDesk →</a>
-      </li>
-      <li>
-        <span class="judgement-claim">错误代价不对称，指标就要跟着改</span>
-        <a class="judgement-link" href="cases/image-routing.html#analysis">理赔影像分流 →</a>
-      </li>
-      <li>
-        <span class="judgement-claim">数字交代码、缺失直说，用三层隔离集真测幻觉</span>
-        <a class="judgement-link" href="cases/financial-bot.html#eval">FinDesk 评测验证 →</a>
-      </li>
-      <li>
-        <span class="judgement-claim">核心路径必须能脱离 AI 走通</span>
-        <a class="judgement-link" href="cases/court-diary.html#decisions">Court Diary →</a>
-      </li>
-      <li>
-        <span class="judgement-claim">数字变差了也照实记账</span>
-        <a class="judgement-link" href="cases/rstack-guide/index.html#retro">rstack →</a>
-      </li>
-    </ul>
+      <div class="ys-stage">
+        <h2 class="ys-sec-h2">其他<span class="ys-muted">AI 实验</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+
+        <div class="ys-oss-grid">
+          <article class="mini-card" data-case-href="cases/rstack-guide/index.html">
+            <div class="ys-oss-top">
+              <span class="ys-oss-num">01</span>
+              <span>rstack · 双 AI 研发工作流</span>
+            </div>
+            <h4><a href="cases/rstack-guide/index.html">怎么防止 AI 翻完几十个文件就失忆？</a></h4>
+            <p class="mini-stat">第 <strong>1</strong> 期查帮助降 <strong>55%</strong>，第 <strong>4</strong> 期高危拦截降 <strong>78%</strong>，报错反弹至 <strong>20.2</strong>/千次如实记账。</p>
+            <a class="text-link" href="cases/rstack-guide/index.html">查看 4 期账本 →</a>
+          </article>
+
+          <article class="mini-card" data-case-href="cases/media-to-notes.html">
+            <div class="ys-oss-top">
+              <span class="ys-oss-num">02</span>
+              <span>Media to Notes · 开源笔记插件</span>
+            </div>
+            <h4><a href="cases/media-to-notes.html">只抓板书、不编待办的本地笔记插件</a></h4>
+            <p class="mini-stat"><strong>34</strong> 分钟网课产出 <strong>17</strong> 个推导小节与 <strong>32</strong> 张对应时间码的板书截图。</p>
+            <a class="text-link" href="cases/media-to-notes.html">查看防编造规则 →</a>
+          </article>
+
+          <article class="mini-card" data-case-href="cases/court-diary.html">
+            <div class="ys-oss-top">
+              <span class="ys-oss-num">03</span>
+              <span>Court Diary · iOS + Watch</span>
+            </div>
+            <h4><a href="cases/court-diary.html">先听声后看图，断掉 AI 照样出片的网球快剪</a></h4>
+            <p class="mini-stat">粗筛保留约 <strong>12%–15%</strong> 待选回合，<strong>3</strong> 次点击导出 <strong>60</strong> 秒集锦。</p>
+            <a class="text-link" href="cases/court-diary.html">查看端侧取舍 →</a>
+          </article>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="experience">
-  <div class="wrap">
-    <div class="sec-intro">
-      <h2>工作经历</h2>
-    </div>
-
-    <div class="company-card">
-      <div class="company-head">
-        <div>
-          <h3>头部财险深圳分公司</h3>
-          <p class="career-track">开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</p>
+<!-- ============ 03 / JUDGEMENT · WARM SURFACE BAND ============ -->
+<section class="ys-section ys-section-warm" id="judgement">
+  <div class="ys-wrap">
+    <div class="ys-grid-12">
+      <aside class="ys-rail">
+        <div class="ys-rail-head">
+          <span class="idx">03 / judgement</span>
+          <span>5 条原则</span>
         </div>
-        <span class="company-span"><strong>2016.08</strong> 至今（<strong>10</strong> 年）</span>
-      </div>
+      </aside>
 
-      <ol class="role-list">
-        <li>
-          <span class="role-date">2024.01 至今</span>
+      <div class="ys-stage">
+        <h2 class="ys-sec-h2">我怎么<span class="ys-muted">判断</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+
+        <ul class="judgement-list">
+          <li>
+            <span class="ys-j-idx">01</span>
+            <span class="judgement-claim">什么交给 Agent，什么留给代码和按钮</span>
+            <a class="judgement-link" href="cases/financial-bot.html#architecture">FinDesk →</a>
+          </li>
+          <li>
+            <span class="ys-j-idx">02</span>
+            <span class="judgement-claim">错误代价不对称，指标就要跟着改</span>
+            <a class="judgement-link" href="cases/image-routing.html#analysis">理赔影像分流 →</a>
+          </li>
+          <li>
+            <span class="ys-j-idx">03</span>
+            <span class="judgement-claim">数字交代码、缺失直说，用三层隔离集真测幻觉</span>
+            <a class="judgement-link" href="cases/financial-bot.html#eval">FinDesk 评测验证 →</a>
+          </li>
+          <li>
+            <span class="ys-j-idx">04</span>
+            <span class="judgement-claim">核心路径必须能脱离 AI 走通</span>
+            <a class="judgement-link" href="cases/court-diary.html#decisions">Court Diary →</a>
+          </li>
+          <li>
+            <span class="ys-j-idx">05</span>
+            <span class="judgement-claim">数字变差了也照实记账</span>
+            <a class="judgement-link" href="cases/rstack-guide/index.html#retro">rstack →</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 / EXPERIENCE · 3-COLUMN CARDS (INVERTED CURRENT ROLE) ============ -->
+<section class="ys-section" id="experience">
+  <div class="ys-wrap">
+    <div class="ys-grid-12">
+      <aside class="ys-rail">
+        <div class="ys-rail-head">
+          <span class="idx">04 / experience</span>
+          <span>10 年</span>
+        </div>
+        <p class="ys-rail-copy">头部财险深圳分公司<br/>开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</p>
+      </aside>
+
+      <div class="ys-stage">
+        <h2 class="ys-sec-h2">工作<span class="ys-muted">经历</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+
+        <div class="ys-exp-head">
           <div>
+            <h3>头部财险深圳分公司</h3>
+            <p class="career-track">开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</p>
+          </div>
+          <span class="company-span"><strong>2016.08</strong> 至今（<strong>10</strong> 年）</span>
+        </div>
+
+        <ol class="ys-exp-grid">
+          <li class="ys-exp-card is-current">
+            <div class="ys-exp-card-top">
+              <span>01</span>
+              <span>2024.01 至今</span>
+            </div>
             <h4>金融科技部二级主管 / 运营条线负责人</h4>
             <p>统筹运营核心系统与 AI 项目立项、评审与验收；主导理赔影像智能分流全量上线，并落地 RPA 自动派单，<strong>3</strong> 名调度员管住约 <strong>200</strong> 名一线查勘理赔人员，释放 <strong>2</strong> 名调度人力转岗。</p>
-          </div>
-        </li>
-        <li>
-          <span class="role-date">2020.01 – 2024.01</span>
-          <div>
+          </li>
+
+          <li class="ys-exp-card">
+            <div class="ys-exp-card-top">
+              <span>02</span>
+              <span>2020.01 – 2024.01</span>
+            </div>
             <h4>管理类应用团队负责人</h4>
             <p>带队重构核心微信业务平台与理赔外派工单系统，平台年服务约 <strong>20 万</strong>人次、承载约 <strong>98%</strong> 线上出单链路。</p>
-          </div>
-        </li>
-        <li>
-          <span class="role-date">2016.08 – 2020.01</span>
-          <div>
+          </li>
+
+          <li class="ys-exp-card">
+            <div class="ys-exp-card-top">
+              <span>03</span>
+              <span>2016.08 – 2020.01</span>
+            </div>
             <h4>开发负责人 / 综合运维</h4>
             <p>负责核心支付与开放对接平台研发运维，沉淀 <strong>8</strong> 类标准接口契约，年均支撑约 <strong>80</strong> 个合作项目、累计接入约 <strong>160</strong> 家机构。</p>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band band-white" id="contact">
-  <div class="wrap">
-    <div class="closing-card">
-      <div>
-        <h2>正在看金融 Agent 产品经理的机会（深圳）。</h2>
-        <div class="contact-email-bar">
-          <span class="contact-email-label">邮箱：</span>
-          <a class="contact-email-link" href="mailto:xingyujeff@gmail.com">xingyujeff@gmail.com</a>
-          <button class="copy-email-btn" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
+<!-- ============ 05 / CONTACT ============ -->
+<section class="ys-section" id="contact">
+  <div class="ys-wrap">
+    <div class="ys-grid-12">
+      <aside class="ys-rail">
+        <div class="ys-rail-head">
+          <span class="idx">05 / contact</span>
+          <span>open</span>
         </div>
-      </div>
-      <div class="action-row">
-        <a class="cta-light" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
-        <a class="cta-light cta-secondary-dark" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">试用 FinDesk ↗</a>
-        <a class="text-link" href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" style="color:var(--accent-on-dark);" target="_blank">GitHub：作品源码 ↗</a>
+      </aside>
+
+      <div class="ys-stage">
+        <h2 class="ys-contact-title">正在看金融 Agent 产品经理的机会（深圳）。</h2>
+
+        <div class="ys-contact-cluster">
+          <a class="ys-contact-pill is-solid" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
+          <a class="ys-contact-pill" href="mailto:xingyujeff@gmail.com">邮箱：xingyujeff@gmail.com</a>
+          <button class="ys-contact-pill" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
+          <a class="ys-contact-pill" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">试用 FinDesk ↗</a>
+        </div>
+
+        <div class="ys-dir-grid">
+          <div>
+            <span class="ys-dir-label">EMAIL</span>
+            <a class="ys-dir-val ul-link" href="mailto:xingyujeff@gmail.com">xingyujeff@gmail.com</a>
+          </div>
+          <div>
+            <span class="ys-dir-label">LIVE DEMO</span>
+            <a class="ys-dir-val ul-link" href="https://47.243.118.32.nip.io/chat" rel="noopener" target="_blank">试用 FinDesk ↗</a>
+          </div>
+          <div>
+            <span class="ys-dir-label">GITHUB</span>
+            <a class="ys-dir-val ul-link" href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" target="_blank">GitHub：作品源码 ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -273,11 +426,46 @@
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
+  <div class="ys-wrap">
     <span>© <span data-year="">2026</span> 星宇 · 深圳</span>
-    <a href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" target="_blank">GitHub ↗</a>
+    <a class="ul-link" href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" target="_blank">GitHub ↗</a>
     <button class="to-top" type="button">↑ 回到顶部</button>
   </div>
 </footer>
+
+<!-- Floating Bottom-Right [ tweak ] Drawer (yangsir.net pattern) -->
+<div class="ys-tweak-wrap">
+  <div aria-label="视觉参数调节" class="ys-tweak-panel" hidden="" id="ys-tweak-panel" role="dialog">
+    <div class="ys-tweak-head">
+      <span>TWEAKS</span>
+      <button class="ys-util-btn" id="ys-tweak-close" style="padding:2px 6px;" type="button">×</button>
+    </div>
+    <div class="ys-tweak-group">
+      <span class="ys-tweak-lbl">MODE</span>
+      <div class="ys-seg" role="group">
+        <button aria-pressed="true" data-set-theme="light" type="button">light</button>
+        <button aria-pressed="false" data-set-theme="dark" type="button">dark</button>
+        <button aria-pressed="false" data-set-theme="auto" type="button">auto</button>
+      </div>
+    </div>
+    <div class="ys-tweak-group">
+      <span class="ys-tweak-lbl">ACCENT</span>
+      <div class="ys-seg" role="group">
+        <button aria-pressed="true" data-set-accent="moss" type="button">moss</button>
+        <button aria-pressed="false" data-set-accent="brick" type="button">brick</button>
+        <button aria-pressed="false" data-set-accent="azure" type="button">azure</button>
+        <button aria-pressed="false" data-set-accent="mono" type="button">mono</button>
+      </div>
+    </div>
+    <div class="ys-tweak-group">
+      <span class="ys-tweak-lbl">MOTION</span>
+      <div class="ys-seg" role="group">
+        <button aria-pressed="true" data-set-motion="full" type="button">full</button>
+        <button aria-pressed="false" data-set-motion="reduced" type="button">reduced</button>
+      </div>
+    </div>
+  </div>
+  <button aria-controls="ys-tweak-panel" aria-expanded="false" class="ys-util-btn" id="ys-tweak-toggle" type="button">[ tweak ]</button>
+</div>
 </body>
 </html>
