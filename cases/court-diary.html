@@ -141,7 +141,7 @@
         <h3 class="fd-mag-subhead">取舍 01 · 场上盲操与防误触</h3>
         <figure class="fd-mag-figure">
           <div class="fd-fig-frame">
-            <img alt="深色盲操录制态示意图：左侧虚线长按结束、右侧盲按记好球与 Apple Watch 震动确认" height="768" loading="lazy" src="../assets/img/court-diary-v2/02-blind-ui.webp" width="1376"/>
+            <img alt="先听声音粗筛 · 再看画面精修" height="756" loading="lazy" src="../assets/img/court-diary-v2/02-audio-then-vision.webp" width="1344"/>
           </div>
         </figure>
         <blockquote class="fd-mag-quote">怎么保证不看屏幕也能记上好球，同时避免擦汗时把录像按停？</blockquote>
@@ -155,7 +155,7 @@
         <h3 class="fd-mag-subhead">取舍 02 · 「声纹粗筛 + 每秒视觉切片」两步走</h3>
         <figure class="fd-mag-figure">
           <div class="fd-fig-frame">
-            <img alt="先听声后看图 · 三段式端侧处理漏斗与三层降级保底链" height="768" loading="lazy" src="../assets/img/court-diary-v2/03-funnel.webp" width="1376"/>
+            <img alt="端侧两步管线与三层保底链" height="756" loading="lazy" src="../assets/img/court-diary-v2/03-pipeline-fallback.webp" width="1344"/>
           </div>
         </figure>
         <blockquote class="fd-mag-quote">怎么在不把手机跑烫的前提下，从两小时录像里切出回合还能画球路？</blockquote>
@@ -164,19 +164,15 @@
           <li><strong>方案 B · 自训声纹模型先砍掉绝大部分死球（留 12%–15% 待选回合） → 仅对高光按 1 秒切片跑视觉 ✓</strong>：音轨的数据量比视频画面小几个数量级。先用轻量声纹模型几秒扫完两小时音轨，识别口令和密集击球声，将待选时长压到原片的 <code>12%–15%</code>（好球保留率由场上盲标保底）；然后只把挑定的回合按<strong>每秒切片</strong>喂给微调后的 <code>GridTrackNet</code> 追踪球路，把内存锁在安全范围内。</li>
           <li><strong>回合起止切分</strong>：遇到真实高光场景才会喊好球或按手表，如果死板地「往前切 8 秒」，一拍 Ace 会塞进一堆准备动作，20 拍拉锯又会被截断。程序会把触发点当成结束锚点，沿着音轨往前回溯连续击球声脉冲，把切片自动对齐到「 <strong>发球</strong>前 1 秒 → <strong>得分</strong> 后 1.5 秒」。</li>
         </ul>
-
-        <blockquote class="fd-mag-quote"><strong>管线图说明 1</strong>：端侧两步推理管线与三层保底链：声纹粗筛仅保留约 12%–15% 的有效候选回合，再按 1 秒切片追踪轨迹并做重力抛物线平滑。</blockquote>
-        <p><strong>架构图文字内容（先听声音粗筛、再看画面精修）</strong>：</p>
-        <ul class="fd-mag-list">
-          <li><strong>INPUT · 2 小时原片</strong>：90–120 分钟录像（1080p/60fps · 逾 30 万帧；85% 以上都在走动捡球；夹杂风声、喘息与隔壁喊声）｜ <strong>100% 保底通道</strong>：手表/屏幕盲按 + 击球音量峰值</li>
-          <li><strong>第一步 · 听声音（几秒扫完）— 自训抗噪声纹识别模型</strong>：混入球场回音与跑动喘息声训练；校验「本人音色 + 近场大音量」；屏蔽隔壁球场喊「好球」的误触发；顺击球声回溯找准发球起点 → <strong>保留 12%–15% 有效候选回合</strong></li>
-          <li><strong>第二步 · 看画面（只跑高光）— 微调球轨迹模型 + 物理平滑</strong>：按 1 秒切片运行，锁住内存占用；补齐平视远端 3×3 像素球与白鞋区分；锁定 60 帧短快门解决夜场残影；用重力抛物线滤除跳变噪点 → <strong>生成连续平滑的球路弧线</strong></li>
-        </ul>
-        <blockquote class="fd-mag-quote"><strong>管线图说明 2</strong>：先用轻量声音模型把两小时视频缩减到原来的约七分之一（留下 12%–15% 待选回合），再只对留下的片段跑视觉追踪，把手机端的算力和发热量压到可控范围。</blockquote>
       </div>
 
       <div class="fd-tradeoff-block">
         <h3 class="fd-mag-subhead">取舍 03 · 降级保底链</h3>
+        <figure class="fd-mag-figure">
+          <div class="fd-fig-frame">
+            <img alt="视频缩减至 1/7 · 压住算力与发热" height="756" loading="lazy" src="../assets/img/court-diary-v2/03b-compress-ratio.webp" width="1344"/>
+          </div>
+        </figure>
         <blockquote class="fd-mag-quote">声纹没听清或者逆光丢球时，怎么保证用户照样能出片？</blockquote>
         <ul class="fd-mag-list">
           <li><strong>强依赖 AI · 识别失败就报错或导出断续的错乱轨迹</strong>：球友打完球看到满屏乱飞的线条基本就会放弃使用。</li>
@@ -238,19 +234,6 @@
         <li><strong>实测范围说明</strong>：约 12%–15% 的候选保留率与 ≤ 3 次点击来自我和球友团的 TestFlight 实测记录，尚未经过大规模公网冷启动用户验证。</li>
         <li><strong>双打与花色场地短板</strong>：双打时，由于遮挡太多，识别精度不是很好，另外在红土场、室内深蓝地胶和傍晚强逆光下，远端小球追踪偶尔会断线，还在继续攒实拍样本。</li>
       </ul>
-    </section>
-
-    <!-- ============ 基本信息 ============ -->
-    <section class="fd-mag-chapter" id="info">
-      <span class="fd-chap-eyebrow">项目概况</span>
-      <h2>基本信息</h2>
-      <ul class="fd-mag-list">
-        <li><strong>我的角色</strong>：独立全栈（产品需求、交互设计、iOS/Watch 开发、训练声纹神经网络、微调球轨迹识别模型）</li>
-        <li><strong>产品形态</strong>：iPhone 录制与快剪 + Apple Watch 高光打标（TestFlight 球友实测中）</li>
-        <li><strong>第一步 · 听声粗筛</strong>：训练轻量声纹识别模型（识别好球欢呼、识别回合击球生，针对喘气、球场回音与远端喊声也做了负样本训练）</li>
-        <li><strong>第二步 · 识球画轨迹和落点</strong>：针对平视机位微调的 GridTrackNet 模型，帧检出网球相比原始版本的模型提升29%（53%→82%）加物理抛物线平滑。</li>
-      </ul>
-      <blockquote class="fd-mag-quote"><strong>主图说明</strong>：场上手机挂底线铁丝网黑屏录制，打完好球按一下 Apple Watch 震动确认，下场后左右滑动挑好片段导出。</blockquote>
     </section>
 
     <!-- ============ 实测对比视频 ============ -->
