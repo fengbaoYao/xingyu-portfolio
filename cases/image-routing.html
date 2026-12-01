@@ -79,35 +79,6 @@
       过去系统将这类非标的影像全量送入视觉大模型（VLM），造成高昂算力空耗。我作为需求发起人，主导上线了前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 <strong>25%</strong>；上线后针对「被跳过通道」人工盲抽 <strong>1,650</strong> 张，均无漏检。
     </blockquote>
 
-    <div class="fd-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>核心成果</th>
-            <th>指标说明</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>压低调用次数</strong></td>
-            <td>生产环境视觉大模型请求调用次数Call Volume压降四分之一</td>
-          </tr>
-          <tr>
-            <td><strong>召回率</strong></td>
-            <td>2,464 张独立测试集（约 80% 为需识字单据）召回率99.63%</td>
-          </tr>
-          <tr>
-            <td><strong>误检率</strong></td>
-            <td>线上跳过池随机盲抽零误拦（95% 置信度下，漏检率 ≤ 0.18%）</td>
-          </tr>
-          <tr>
-            <td><strong>业务解耦</strong></td>
-            <td>剥离业务分类，按视觉外观重分类。并与后台动态路由表分离，实现快速调整</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
     <div class="fd-mag-meta">
       <span><strong>我的角色</strong>项目经理（搜集需求、指标定义、评测）</span>
       <span><strong>业务场景</strong>财险日常理赔核赔流水线，处理非标、混拍乱序的理赔影像</span>
@@ -279,6 +250,39 @@
         <li><strong>数据口径边界：不混淆「调用次数」与「财务总账单」</strong> 在所有内部复盘与对外呈现中，我都明确标注 <code>-25%</code> 指的是<strong>视觉大模型请求调用次数</strong>，而非直接宣称“总算力费用省了 25%”。原因在于被拦下的无字现场照与留下的密集文字单据，在图像分辨率、输出 Token 消耗以及固定 GPU 算力底座成本上并非等比例关系。</li>
         <li><strong>V2 演进方向：治理 0.37% 极限边缘样本，打通前置采集质检</strong> 复盘离线测试中剩余的 0.37% 漏检样本，主要集中在<strong>极度模糊、远距离斜拍、且仅在画面角落带几行小字</strong>的非标照片。下一阶段规划将跳过池抽检常态化，并把门控层与<strong>移动端前置采集质检</strong>打通——对极度模糊的低质照片在上传环节直接触发重拍提示，或路由进人工兜底队列，完成从“单点分流”到“全链路影像治理”的演进闭环。</li>
       </ul>
+    </section>
+
+    <!-- ============ 核心成果汇总 ============ -->
+    <section class="fd-mag-chapter" id="outcomes">
+      <span class="fd-chap-eyebrow">核心成果</span>
+      <div class="fd-table-wrap" style="margin-top:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>核心成果</th>
+              <th>指标说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>压低调用次数</strong></td>
+              <td>生产环境视觉大模型请求调用次数Call Volume压降四分之一</td>
+            </tr>
+            <tr>
+              <td><strong>召回率</strong></td>
+              <td>2,464 张独立测试集（约 80% 为需识字单据）召回率99.63%</td>
+            </tr>
+            <tr>
+              <td><strong>误检率</strong></td>
+              <td>线上跳过池随机盲抽零误拦（95% 置信度下，漏检率 ≤ 0.18%）</td>
+            </tr>
+            <tr>
+              <td><strong>业务解耦</strong></td>
+              <td>剥离业务分类，按视觉外观重分类。并与后台动态路由表分离，实现快速调整</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
 </div>
