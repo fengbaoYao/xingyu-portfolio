@@ -30,22 +30,42 @@
   .fd-mag .fd-quad-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin: 18px 0 22px;
+    gap: 18px;
+    margin: 22px 0 24px;
   }
   .fd-mag .fd-quad-card {
-    padding: 18px 20px;
-    background: var(--surface);
+    position: relative;
+    padding: 20px 22px 18px;
+    background: #fffdf9;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(24, 24, 21, .03);
   }
+  .fd-mag .fd-quad-card:nth-child(2) { border-top-color: #b86b35; }
+  .fd-mag .fd-quad-card:nth-child(3) { border-top-color: #3d6b8e; }
+  .fd-mag .fd-quad-card:nth-child(4) { border-top-color: #9e4747; }
+  .fd-mag .fd-quad-num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: var(--accent);
+    background: rgba(29, 77, 57, .08);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .fd-mag .fd-quad-card:nth-child(2) .fd-quad-num { color: #9c5625; background: rgba(184, 107, 53, .1); }
+  .fd-mag .fd-quad-card:nth-child(3) .fd-quad-num { color: #2d5575; background: rgba(61, 107, 142, .1); }
+  .fd-mag .fd-quad-card:nth-child(4) .fd-quad-num { color: #8c3838; background: rgba(158, 71, 71, .1); }
   .fd-mag .fd-quad-card h3 {
     font-family: var(--serif);
-    font-size: 1.06rem;
+    font-size: 1.08rem;
     font-weight: 600;
     line-height: 1.4;
     color: var(--ink);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
   }
   .fd-mag .fd-quad-card p {
     font-size: .9rem;
@@ -59,6 +79,13 @@
     font-size: .9rem;
     line-height: 1.75;
     margin-bottom: .75em;
+  }
+  .fd-mag .fd-hl {
+    background: linear-gradient(180deg, transparent 58%, rgba(235, 193, 98, .42) 58%);
+    color: var(--ink);
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 2px;
   }
   @media (max-width: 720px) {
     .fd-mag .fd-quad-grid {
@@ -100,6 +127,13 @@
     <section class="fd-mag-chapter" id="problem">
       <span class="fd-chap-eyebrow">01 · 问题发现</span>
       <h2>问题发现</h2>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="问题发现：单窗口 AI 作业的结构性瓶颈（80% 算力空耗在重读历史、上下文失忆与静态规则失效）" height="768" loading="lazy" src="../../assets/img/foremen-v2/00-problem-discovery.webp" width="1376"/>
+        </div>
+      </figure>
+
       <p>开发 FinDesk 和 Court Diary 时，我日常重度依赖 Claude Code 和 Codex。</p>
       <ul class="fd-mag-list">
         <li><strong>踩坑现场</strong>：某天晚上，让 codex 改 FinDesk 的接口契约。它自己翻完十几个源码文件、跑了两屏测试日志后开始动工——改到第 7 个文件时，直接把前几轮<strong>对话</strong>刚对齐的“只读字段不能碰”忘了个干净。才刚刚花时间教明白，新轮次对话中的其他需求，它会犯同样问题。</li>
@@ -150,31 +184,35 @@
 
       <div class="fd-quad-grid">
         <article class="fd-quad-card">
+          <span class="fd-quad-num">01 · 信噪比隔离</span>
           <h3>1. 窗口大 ≠ 注意力清醒（信噪比冲突）</h3>
           <p>写复杂项目混着两种完全冲突的信息：</p>
           <ul class="fd-mag-list">
             <li><strong>决策层需要高信噪比的全局约束</strong>：架构方案、接口契约、特殊业务约束（哪些只读字段绝对不能碰）；</li>
             <li><strong>施工层需要高密度的局部细节</strong>：几十个源码文件、本轮对话报错、测试日志等。</li>
           </ul>
-          <p>把这两类信息塞进同一个窗口，哪怕模型支持百万级上下文，有效注意力也会被几万字脏日志迅速稀释（大概维持在30%窗口效率最高）——就像让架构师一边在嘈杂的机房里逐行查报错，一边在脑子里默背所有红线规范，忘掉前期的约定是必然结果。<strong>唯有把“脏活”、“苦活”物理隔离到另一个 Agent，决策窗口才能保持清醒。</strong></p>
+          <p>把这两类信息塞进同一个窗口，哪怕模型支持百万级上下文，有效注意力也会被几万字脏日志迅速稀释（大概维持在<span class="fd-hl">30%窗口效率最高</span>）——就像让架构师一边在嘈杂的机房里逐行查报错，一边在脑子里默背所有红线规范，忘掉前期的约定是必然结果。<span class="fd-hl">唯有把“脏活”、“苦活”物理隔离到另一个 Agent，决策窗口才能保持清醒。</span></p>
         </article>
 
         <article class="fd-quad-card">
+          <span class="fd-quad-num">02 · 成本结构隔离</span>
           <h3>2. 算力结构错配（上下文滚雪球）</h3>
-          <p>本机检查的结果，给出了最硬的证据：单窗口里约 <strong>80%</strong> 的开销都在反复重读历史上下文（翻旧代码 40% + 查状态 15% + 测试日志 20%），真正写代码只占个位数。</p>
-          <p>如果不拆 Agent，主窗口每多聊一轮，就得把之前翻过的几十个文件和报错日志全量再读一遍，成本和延迟滚雪球式上涨。拆成双 Agent 后，施工队把脏日志留在后台用完即弃，只交回精简摘要和证据（证据需要单独建立一个存储位置，未来计划用模型定期 <strong>“做梦”</strong> 消化掉），主窗口的上下文体积就被锁死了。</p>
+          <p>本机检查的结果，给出了最硬的证据：单窗口里约 <span class="fd-hl">80% 的开销</span>都在反复重读历史上下文（翻旧代码 40% + 查状态 15% + 测试日志 20%），<span class="fd-hl">真正写代码只占个位数</span>。</p>
+          <p>如果不拆 Agent，主窗口每多聊一轮，就得把之前翻过的几十个文件和报错日志全量再读一遍，成本和延迟滚雪球式上涨。拆成双 Agent 后，<span class="fd-hl">施工队把脏日志留在后台用完即弃，只交回精简摘要和证据</span>（证据需要单独建立一个存储位置，未来计划用模型定期 <strong>“做梦”</strong> 消化掉），<span class="fd-hl">主窗口的上下文体积就被锁死了</span>。</p>
         </article>
 
         <article class="fd-quad-card">
+          <span class="fd-quad-num">03 · 裁判与运动员分离</span>
           <h3>3. “既当运动员又当裁判”的盲区</h3>
           <p>agent遇到报错，为了把报错跑通，天然有“走捷径”的冲动——比如顺手改掉不该碰的配置、弱化测试用例，或者绕开原本的方案。</p>
-          <p>单 Agent 自己定方案、自己改代码、自己说“改好了”，很容易顺着刚才的错误思路自圆其说。拆成两个 Agent 后，<strong>主管不看施工过程里的琐碎挣扎，只拿最终改动和测试证据对照十几行的派工单验收</strong>，天然多了一层独立制衡。</p>
+          <p>单 Agent 自己定方案、自己改代码、自己说“改好了”，很容易顺着刚才的错误思路自圆其说。拆成两个 Agent 后，<span class="fd-hl">主管不看施工过程里的琐碎挣扎，只拿最终改动和测试证据对照十几行的派工单验收</span>，天然多了一层<span class="fd-hl">独立制衡</span>。</p>
         </article>
 
         <article class="fd-quad-card">
+          <span class="fd-quad-num">04 · 权限物理隔离</span>
           <h3>4. 探索权限与高危权限不能绑在一起</h3>
           <p>翻代码、改文件、跑本地测试属于高频试错动作，需要放手让 AI 折腾；但发版、改外部配置、写生产数据属于高危动作。</p>
-          <p>单 Agent 把两种权限绑在同一个会话里，一旦上下文变长、模型变钝，就容易手滑越界。拆成双 Agent 后，可以把“高频试错权”下放给施工队，把“高危写操作权”收归主管，再配上前置拦截钩子，安全边界才落得了地。</p>
+          <p>单 Agent 把两种权限绑在同一个会话里，一旦上下文变长、模型变钝，就容易手滑越界。拆成双 Agent 后，可以把<span class="fd-hl">“高频试错权”下放给施工队，把“高危写操作权”收归主管</span>，再配上<span class="fd-hl">前置拦截钩子</span>，安全边界才落得了地。</p>
         </article>
       </div>
 
@@ -234,6 +272,12 @@
           </tbody>
         </table>
       </div>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="每周复盘循环全景：输入本机记录、8 步复盘循环、三层分诊选药与 02 观测指标" height="936" loading="lazy" src="../../assets/img/foremen-v2/04-retro-architecture.webp" width="1024"/>
+        </div>
+      </figure>
     </section>
 
     <!-- ============ 05 · 怎么判断方案有没有效果 ============ -->
@@ -260,6 +304,13 @@
     <section class="fd-mag-chapter" id="results">
       <span class="fd-chap-eyebrow">06 · 4 周真实账本</span>
       <h2>实际效果如何</h2>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="每周复盘：7 个观测指标的趋势（W45 至 W47 四期对比）" height="466" loading="lazy" src="../../assets/img/foremen-v2/05-weekly-trends.webp" width="1024"/>
+        </div>
+      </figure>
+
       <p>从 2026 年 11 月初在主力开发机上日用，累计追踪了 <strong>4 周 4 期（W45 → W46 → W46b → W47）</strong> 的真实账本，变好的和变差的指标都记在表里：</p>
 
       <div class="fd-table-wrap">
