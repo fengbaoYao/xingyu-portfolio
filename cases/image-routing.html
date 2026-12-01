@@ -3,13 +3,61 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>金融单据与理赔影像智能分流 — 星宇</title>
-<meta content="星宇在头部财险公司主导上线的生产级 AI 项目：把近 90 种业务单证按照片外观归并为 23 类并与路由表解耦，生产视觉大模型调用量压降约 25%，线上盲抽 1,650 张跳过照片零漏检。" name="description"/>
+<title>金融单据与理赔影像分流 — 星宇</title>
+<meta content="保司理赔流水线前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 25%；上线后针对「被跳过通道」人工盲抽 1,650 张，均无漏检。" name="description"/>
 <link href="../assets/img/favicon.png" rel="icon"/>
 <link href="../assets/styles.css" rel="stylesheet"/>
 <script defer="" src="../assets/site.js"></script>
+<style>
+  .fd-mag .fd-mag-list {
+    margin: 0 0 1.25em 1.25rem;
+    padding: 0;
+    color: var(--ink-2);
+    font-size: .95rem;
+    line-height: 1.82;
+  }
+  .fd-mag .fd-mag-list li + li {
+    margin-top: .55rem;
+  }
+  .fd-mag .fd-mag-list strong {
+    color: var(--ink);
+  }
+  .fd-mag .fd-arch-pre {
+    margin: 16px 0 20px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: .82rem;
+    line-height: 1.65;
+    color: var(--ink);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .fd-mag .fd-tradeoff-block {
+    padding-top: 22px;
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .fd-mag .fd-tradeoff-block:first-of-type {
+    margin-top: 16px;
+  }
+  .fd-mag .fd-tradeoff-block .fd-mag-subhead {
+    margin-top: 0;
+    font-size: 1.18rem;
+  }
+  .fd-mag .fd-mag-hero .fd-table-wrap {
+    margin: 22px 0 18px;
+  }
+  .fd-mag .fd-table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+</style>
 </head>
-<body>
+<body class="fd-mag">
 <a class="skip" href="#main">跳到正文</a>
 <div aria-live="polite" class="sr-only" id="live-status"></div>
 
@@ -22,226 +70,216 @@
 
 <main id="main">
 <div class="wrap">
-  <section aria-labelledby="t" class="case-hero">
-    <div class="case-hero-top">
-      <span class="eyebrow">02 / ENTERPRISE AI · 公司生产已全量上线</span>
-      <span class="status st-live">需求发起人与产品负责人</span>
+  <!-- ============ HERO ============ -->
+  <header class="fd-mag-hero">
+    <span class="fd-mag-kicker">02 / ENTERPRISE AI · 公司生产已全量上线</span>
+    <h1>金融单据与理赔影像分流</h1>
+    <blockquote class="fd-mag-quote" style="margin:18px 0 22px;">
+      保司的理赔流水线，每天接收海量车主与查勘员随手拍的混杂影像——既有必须精准识字的医院收费单、汽修清单，也有大量事故现场与零件特写。<br/>
+      过去系统将这类非标的影像全量送入视觉大模型（VLM），造成高昂算力空耗。我作为需求发起人，主导上线了前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 <strong>25%</strong>；上线后针对「被跳过通道」人工盲抽 <strong>1,650</strong> 张，均无漏检。
+    </blockquote>
+
+    <div class="fd-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>核心成果</th>
+            <th>指标说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>压低调用次数</strong></td>
+            <td>生产环境视觉大模型请求调用次数Call Volume压降四分之一</td>
+          </tr>
+          <tr>
+            <td><strong>召回率</strong></td>
+            <td>2,464 张独立测试集（约 80% 为需识字单据）召回率99.63%</td>
+          </tr>
+          <tr>
+            <td><strong>误检率</strong></td>
+            <td>线上跳过池随机盲抽零误拦（95% 置信度下，漏检率 ≤ 0.18%）</td>
+          </tr>
+          <tr>
+            <td><strong>业务解耦</strong></td>
+            <td>剥离业务分类，按视觉外观重分类。并与后台动态路由表分离，实现快速调整</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <h1 id="t">金融单据与理赔影像智能分流</h1>
-    <p class="case-sub">这是我在公司主导上线的一个生产级分流模块，装在理赔视觉大模型前面当守门员。车主和查勘员每天上传大批照片，里面既有医院收费单、维修清单等必须认字的单据，也有大量没字的事故现场和零件特写。过去系统把长尾照片全塞给视觉大模型认字，浪费了不少算力；加上前置分流后，视觉大模型调用次数降了约 25%，上线后人工盲抽 1,650 张被跳过照片，零漏检。</p>
 
-    <div aria-label="核心指标" class="metric-row four">
-      <div class="metric-box">
-        <span class="m-val">-25%</span>
-        <span class="m-lbl">生产视觉大模型请求调用次数压降四分之一</span>
-      </div>
-      <div class="metric-box">
-        <span class="m-val">99.63%</span>
-        <span class="m-lbl">2,464 张测试集（约 80% 为需认字单据）召回率</span>
-      </div>
-      <div class="metric-box">
-        <span class="m-val">0 漏检</span>
-        <span class="m-lbl">上线后盲抽 1,650 张被跳过照片，零误拦</span>
-      </div>
-      <div class="metric-box">
-        <span class="m-val">90 → 23 类</span>
-        <span class="m-lbl">按照片长相重新归类，并与业务路由表拆开</span>
-      </div>
+    <div class="fd-mag-meta">
+      <span><strong>我的角色</strong>项目经理（搜集需求、指标定义、评测）</span>
+      <span><strong>业务场景</strong>财险日常理赔核赔流水线，处理非标、混拍乱序的理赔影像</span>
+      <span><strong>方案选型</strong>在 2,464 张独立测试集（约 80% 需识别文字，医疗票据为主）横向对比 4 套策略择优（准确率 <strong>99.07%</strong>、漏检 <strong>0.37%</strong>）</span>
     </div>
+  </header>
 
-    <dl class="facts">
-      <div><dt>我的角色</dt><dd>需求发起人与产品负责人（拉通算法、后端研发与理赔运营交付上线）</dd></div>
-      <div><dt>业务场景</dt><dd>头部财险日常理赔核赔流水线，处理非标长尾单据与现场物损照片</dd></div>
-      <div><dt>方案选型</dt><dd>在 2,464 张独立测试集（约 80% 需认字，医疗票据为主）上对比 4 套策略择优（准确率 99.07%、漏检 0.37%）</dd></div>
-      <div><dt>团队构成</dt><dd>产品发起与方案定义，协同算法、后端研发与理赔运营四方共同落地</dd></div>
-    </dl>
-  </section>
+  <!-- ============ 01 · 问题定义 ============ -->
+  <div class="fd-mag-prose">
+    <section class="fd-mag-chapter" id="problem">
+      <span class="fd-chap-eyebrow">01 · 问题定义</span>
+      <h2>拿最贵的视觉模型去扫全量保司影像，算力账算不平。</h2>
+      <p>保司理赔影像处理长期存在“采集高度非标”与“算力成本高涨”的矛盾：</p>
+      <ul class="fd-mag-list">
+        <li><strong>标准证件已有高速通道</strong>：身份证、银行卡、标准税务发票等规整单证，使用有专用高速 OCR 流水线低成本消化。</li>
+        <li><strong>真正的成本黑洞在长尾混拍</strong>：剩余的大批非标照片高度混杂——既包含各类医院的非标收据、汽修厂手写维修清单、事故认定证明，也夹杂着大量不同角度拍的撞车现场、保险杠划痕与受损货物特写。</li>
+      </ul>
+      <p>早期系统为了不漏检，不管照片有没有价值，把长尾影像全量塞给视觉大模型（VLM）提取文字，导致昂贵的 GPU 算力每天都在大量“空扫”事故场景和损失等非标照片。</p>
+      <p><strong>项目目标</strong>：发掘这部分隐性损耗后，在视觉大模型前面加一层轻量前置分流门控——<strong>把现场照片等无需文字识别的进行分流，压降算力的同时解决理赔对于漏检导致保险责任的疑虑。</strong></p>
+    </section>
 
-  <figure class="case-figure">
-    <div aria-label="点击放大查看理赔影像分流示意图" class="fig-zoom" role="button" tabindex="0">
-      <img alt="理赔影像分流示意：标准件走高速 OCR，长尾件经 23 类视觉门控与独立路由表分流" height="887" src="../assets/img/claims-image-routing-hero-light-v1.webp" width="1774"/>
-      <span class="zoom-pill">点击放大</span>
-    </div>
-    <figcaption>照片进系统后的分流路径：身份证、标准发票走原有专用高速通道；长尾照片先过 23 类外观识别与独立配置表，没字的现场照归档，有字单据进视觉大模型。</figcaption>
-  </figure>
+    <!-- ============ 02 · 系统架构全景 ============ -->
+    <section class="fd-mag-chapter" id="architecture">
+      <span class="fd-chap-eyebrow">02 · 系统架构全景</span>
+      <h2>标准件走高速 OCR，长尾件经「23 类视觉门控 + 独立路由表」三路分流。</h2>
 
-  <div class="case-layout">
-    <aside aria-label="本页目录" class="toc">
-      <span class="toc-title">本页目录</span>
-      <ol>
-        <li><a href="#problem">01 · 背景与目标</a></li>
-        <li><a href="#analysis">02 · 问题拆解与评估</a></li>
-        <li><a href="#decisions">03 · 路由取舍与约束</a></li>
-        <li><a href="#delivery">04 · 核心产出与盲抽验收</a></li>
-        <li><a href="#retro">05 · 量化成果与复盘</a></li>
-      </ol>
-    </aside>
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="理赔影像三路分流与双层门控架构" height="768" loading="lazy" src="../assets/img/image-routing-v2/01-routing-arch.webp" width="1376"/>
+        </div>
+      </figure>
 
-    <div class="prose">
-      <details class="toc-mobile">
-        <summary>展开本页目录</summary>
-        <ol>
-          <li><a href="#problem">01 · 背景与目标</a></li>
-          <li><a href="#analysis">02 · 问题拆解与评估</a></li>
-          <li><a href="#decisions">03 · 路由取舍与约束</a></li>
-          <li><a href="#delivery">04 · 核心产出与盲抽验收</a></li>
-          <li><a href="#retro">05 · 量化成果与复盘</a></li>
-        </ol>
-      </details>
+      <p>为了让轻量模型扛住高并发、同时保证业务规则随时可调，我们将整条理赔影像流水线拆解为三路分流架构：</p>
+      <pre class="fd-arch-pre">[ 1. 车主 / 查勘员上传理赔照片 ]（混杂医疗维修单据、标准证件、事故现场与物损照）
+       │
+       ├──► 标准证件（身份证 / 银行卡 / 标准发票） ──► 原有专用高速 OCR 通道
+       │
+       └──► 非标长尾照片 ──► [ 2. 前置轻量门控：23 类物理外观识别 + 查独立路由配置表 ]
+                                    │
+                                    ├──► 命中 17 类带字视觉类 / 或置信度低于阈值
+                                    │         ──► 全部放行送入视觉大模型（测试集召回 99.63%）
+                                    │
+                                    └──► 高置信度命中 6 类无字现场/物损照
+                                              ──► 直接跳过归档（生产 VLM 调用次数减少约 25%）</pre>
+    </section>
 
-      <!-- 01 背景与目标 -->
-      <section class="chapter" id="problem">
-        <span class="eyebrow">01 / 背景与目标</span>
-        <h2>拿视觉大模型去读大量没字的事故现场照，算力账划不来。</h2>
-        <p>理赔流水线上每天传进来的照片很多。身份证、银行卡、标准税务发票这类规整证件，公司早有专用的高速 OCR 通道处理；难处理的是剩下那批非标长尾照片。</p>
-        <p>长尾照片里既有乡镇医院的手写收费单、汽修厂维修清单、诊断证明，也有大量不同角度拍的撞车现场、保险杠划痕、受损货物特写。早期的做法图省事，不管有没有字全塞给视觉大模型（VL）提取文字，导致大模型每天大量算力都在空扫纯马路和纯车门照片。</p>
-        <p>我看清楚这部分损耗后主动发起立项，目标很直接：在视觉大模型前面加一层轻量前置分流，把不需要认字的现场照拦下来省算力，同时向理赔运营保证带字影响赔付的单据尽量不漏。我作为需求发起人和产品负责人，负责方案定义、指标口径敲定和跨团队交付。</p>
-      </section>
+    <!-- ============ 03 · 产品权衡 ============ -->
+    <section class="fd-mag-chapter" id="decisions">
+      <span class="fd-chap-eyebrow">03 · 产品权衡</span>
+      <h2>用三次「解耦」维持算力、精度、运营敏捷性的三角平衡。</h2>
+      <p>方案定义阶段，没有把它当成单纯的图像分类任务，而是围绕真实生产环境的三个核心冲突：</p>
 
-      <!-- 02 指标定义 -->
-      <section class="chapter" id="analysis">
-        <span class="eyebrow">02 / 问题拆解与评估</span>
-        <h2>把主指标从「整体准确率」扭成「需认字单据召回率」。</h2>
-        <p>刚和算法同学对齐时，大家惯性地想做个分类器，看整体准确率（Overall Accuracy）能不能做到 95% 以上。但在理赔场景里，只看整体准确率很容易埋雷。</p>
-        <p>原因很简单：传上来的照片里本来就是纯现场照占大头。即使整体准确率到了 95%，如果犯错的那 5% 刚好把一张几万块的医院手写收据当成废片跳过，下游核赔就会少算金额或出风控差错。反过来，把一张没字的撞车照片误放给大模型，只是多花一次调用费，不会影响赔付结果。</p>
+      <div class="fd-tradeoff-block" id="analysis">
+        <h3 class="fd-mag-subhead">权衡 1 · 指标解耦（算力降本 vs. 责任风控）：打破「整体准确率」陷阱</h3>
+        <figure class="fd-mag-figure">
+          <div class="fd-fig-frame">
+            <img alt="权衡 1 · 指标解耦：不对称代价下的红线取舍" height="768" loading="lazy" src="../assets/img/image-routing-v2/02-metric-decouple.webp" width="1376"/>
+          </div>
+        </figure>
+        <ul class="fd-mag-list">
+          <li><strong>面临的矛盾</strong>：项目启动时，理赔团队习惯以整体准确率（≥ 95%）作为主指标。但在理赔流水线中，无字现场照本身占大头——哪怕整体准确率高达 95%，只要犯错的那 5% 刚好漏掉一张医院手写收据，下游核赔就会少算金额或引发风控事故。</li>
+          <li><strong>我的决策</strong>：这两类数据其实是<strong>不对称代价</strong>，更合理的方式应该是主指标从OCR+VLM整体准确率变成「需文字识别单据召回率」。</li>
+        </ul>
 
-        <div id="cost"></div>
-        <div class="table-wrap">
+        <div class="fd-table-wrap">
           <table>
             <thead>
               <tr>
                 <th>错误类型</th>
-                <th>业务后果</th>
+                <th>实际业务后果</th>
                 <th>代价评估</th>
-                <th>对应策略</th>
+                <th>产品策略</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><b>误报（放行过多）</b><br/><span class="muted">把没字的现场照当成有字单据</span></td>
-                <td>普通事故照片送进了视觉大模型</td>
-                <td><span class="trend flat">代价低</span><br/>多耗一次调用，不影响下游核赔结果</td>
-                <td><b>可容忍</b><br/>模型把握不够时一律放行</td>
+                <td><strong>误报（放行过多）</strong><br/>把无字现场照误判为有字单据</td>
+                <td>普通事故照片多走了一次视觉大模型</td>
+                <td><strong>代价低</strong><br/>多耗一次调用费，不影响下游核赔结果</td>
+                <td><strong>可容忍</strong><br/>模型置信度不足时一律放行兜底</td>
               </tr>
               <tr>
-                <td><b>漏报（致命漏检）</b><br/><span class="muted">把带字的关键单据直接跳过</span></td>
-                <td>带金额或诊断结论的单据未做提取</td>
-                <td><span class="trend bad">代价高</span><br/>关键字段缺失，造成人工返工或赔付差错</td>
-                <td><b>零容忍红线</b><br/>钉成第一准入指标死守</td>
+                <td><strong>漏报（致命漏检）</strong><br/>把带字关键单据直接跳过</td>
+                <td>含金额或诊断结论的单据未做提取</td>
+                <td><strong>代价极高</strong><br/>关键字段缺失，造成人工返工或错赔风险</td>
+                <td><strong>零容忍红线</strong><br/>钉死为第一准入指标，绝不妥协</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p>算清这两边不对称的代价后，我把需求主指标改成了「需 OCR 召回率」——先把所有需要认字的单据尽量找出来，总分流准确率和省掉多少调用量，只能在守住召回率红线之后再往外挤。</p>
-      </section>
+        <ul class="fd-mag-list">
+          <li><strong>取舍代价与收益</strong>：主动选择，放弃更激进的调用量压降比例（宁可多放行部分存疑现场照给大模型兜底），换取了理赔场景最核心的<strong>零漏检安全底线</strong>，压降幅度只能在守住召回红线之后再往外挤。</li>
+        </ul>
+      </div>
 
-      <!-- 03 架构与规则解耦 -->
-      <section class="chapter" id="decisions">
-        <span class="eyebrow">03 / 路由取舍与约束</span>
-        <h2>按照片长相归并 23 类，把分流规则拆到独立配置表。</h2>
-        <p>定下指标后，我和算法、业务把方案落到了两个关键的解耦设计上，避免上线后每次业务调整都要重训模型。</p>
-
-        <div class="decision">
-          <span class="eyebrow">取舍 01 · 按「照片长相」归并 23 类，而不是按「业务名目」分 90 类</span>
-          <p class="dq">原有业务字典按险种和环节分成近 90 种单证，模型应该按这 90 类去训吗？</p>
-          <ul class="opts">
-            <li><b>方案 A · 照搬业务字典做 90 分类</b>不同险种里的「门诊收据」「住院清单」「药房小票」在照片外观上几乎一样，硬逼视觉模型去区分行政归属，准确率很难提上去。</li>
-            <li class="chosen"><b>方案 B · 剥离险种标签，按视觉外观归并为 23 类 ✓</b>我和业务、算法把近 90 种单证重新盘了一遍：只要外观是带表格票据、手写病历、车架号铭牌等有字特征的，归成 <b>17 个需认字视觉类</b>；外观是远景事故现场、受损零件特写等纯画面的，归成 <b>6 个无字视觉类</b>。</li>
-          </ul>
-          <p class="d-note"><b>实际效果：</b>分类边界清楚了很多，轻量模型的学习难度直接降了一截。</p>
-        </div>
-
-        <div class="decision">
-          <span class="eyebrow">取舍 02 · 模型只管认长相，去向交给独立路由配置表</span>
-          <p class="dq">业务团队临时想收紧某类照片的拦截门槛，怎么办？</p>
-          <ul class="opts">
-            <li><b>方案 A · 模型直接输出「跳过 / 送检」</b>风控口径一变就得重新改标注、重新训练和发版，排期通常要两三周。</li>
-            <li class="chosen"><b>方案 B · 视觉分类与业务路由表物理分离 ✓</b>视觉模型只负责输出「这张图属于 23 类里的哪一类、置信度多少」；哪一类达到多少阈值才允许跳过，全部放在一张后台路由配置表里管理。</li>
-          </ul>
-          <p class="d-note"><b>实际效果：</b>运营调整任何一类的放行门槛，改一行配置表秒级生效，不需要找算法重训模型。</p>
-        </div>
-
-        <div class="flow" aria-label="理赔影像分流流程">
-          <div class="flow-node">
-            <b>1. 客户与查勘员上传理赔照片</b>
-            <span>包含各类医疗/维修单据、证件以及现场与物损照片。</span>
+      <div class="fd-tradeoff-block">
+        <figure class="fd-mag-figure">
+          <div class="fd-fig-frame">
+            <img alt="权衡 2 & 3 · 标签降维与路由策略解耦" height="768" loading="lazy" src="../assets/img/image-routing-v2/03-label-policy-decouple.webp" width="1376"/>
           </div>
-          <div aria-hidden="true" class="flow-arrow">↓</div>
-          <div class="flow-node">
-            <b>2. 标准证件走原有高速通道</b>
-            <span>身份证、银行卡、标准发票直接进专用 OCR；其余长尾照片进入新分流层。</span>
-          </div>
-          <div aria-hidden="true" class="flow-arrow">↓</div>
-          <div class="flow-node">
-            <b>3. 23 类外观识别 + 查独立路由表</b>
-            <span>先识别属于 23 种外观中的哪一类，再对照配置表中的类别与置信度阈值。</span>
-          </div>
-          <div aria-hidden="true" class="flow-arrow">↓</div>
-          <div class="flow-split">
-            <div class="flow-node is-yes">
-              <b>命中 17 类带字单据，或置信度不够</b>
-              <span>全部放行送进视觉大模型深度识别（测试集需认字召回率 <code>99.63%</code>）。</span>
-            </div>
-            <div class="flow-node is-no">
-              <b>高置信度命中 6 类纯现场/物损照</b>
-              <span>直接跳过归档，不再送入视觉大模型（生产调用次数减少约 <code>25%</code>）。</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04 盲抽验收 -->
-      <section class="chapter" id="delivery">
-        <span class="eyebrow">04 / 核心产出与盲抽验收</span>
-        <h2>给「被跳过通道」加了一轮 1,650 张线上盲抽，打消业务方顾虑。</h2>
-        <p>推进全量上线时，卡得最紧的不是研发开发，而是理赔运营的心理底线。运营负责人的担心很有道理：放行去大模型的那批照片错了还能看到；被前置层直接跳过的照片后面就没人看了，万一线上偷偷漏了重要单据怎么发现？</p>
-        <p>我没有用离线报告硬压业务方签字，而是加了一套离线择优加线上盲抽的验收流程。</p>
-
-        <div class="decision">
-          <span class="eyebrow">上线验收 · 离线四策略淘汰对比 + 线上跳过池盲抽</span>
-          <p class="dq">怎么从 4 套方案里筛出最终策略，并证明跳过通道没有漏单？</p>
-          <ul class="opts">
-            <li><b>被淘汰的三类方案 · 高跳过阈值 / 照搬 90 业务类 / 全类单阈值一刀切</b>在 <code>2,464 张</code>（约 <code>80%</code> 为医疗票据等需认字单据）测试集上横向对比时：激进提高跳过阈值的方案虽然调用压得更低，但漏检突破红线被一票否决；按 90 种业务名目直分跨险种外观混淆严重；全类别共用同一阈值无法兼顾各单据模糊度差异，同样淘汰。</li>
-            <li class="chosen"><b>最终入选方案 · 23 类按类阈值 + 线上 1,650 张跳过样本人工盲抽 ✓</b>采用 23 类外观识别 + 后台按类配置阈值策略，测试集需认字召回率 <code>99.63%</code>、总准确率 <code>99.07%</code>；灰度跑起来后，专门从生产环境<strong>已被判定跳过</strong>的池子里随机盲抽 <code>1,650 张</code> 人工逐张复核。</li>
-          </ul>
-          <p class="d-note"><b>复核与统计结论：</b>1,650 张被跳过样本里人工查出的误拦数为 <b>0 张</b>。按统计学的「三分之一法则」（<code>3/n</code>）估算，<code>0/1,650</code> 意味着在 <strong>95% 置信度下，跳过池里漏掉需认字单据的比例不超过约 0.18%</strong>，拿着这份报告四方顺利拍板全量。</p>
-        </div>
-
-        <figure class="fig">
-          <div aria-label="点击放大查看理赔影像智能门控与分流漏斗图" class="fig-zoom" role="button" tabindex="0">
-            <img alt="理赔影像智能门控与分流漏斗：90+业务名目归并23类物理外观、规则解耦路由及三路分流实测指标" height="682" loading="lazy" src="../assets/img/home/home-claims-funnel.webp" width="1600"/>
-            <span class="zoom-pill">点击放大</span>
-          </div>
-          <figcaption>理赔影像智能门控漏斗：2,464 张独立测试集召回 <code>99.63%</code>、总准确率 <code>99.07%</code>、漏检 <code>0.37%</code>；盲抽 1,650 张跳过照片 0 漏检。</figcaption>
         </figure>
-      </section>
 
-      <!-- 05 结果与口径边界 -->
-      <section class="chapter" id="retro">
-        <span class="eyebrow">05 / 量化成果与复盘</span>
-        <h2>生产调用降了约 25%，0.37% 的漏检样本长什么样。</h2>
-        <p>全量上线后，生产环境视觉大模型（VL）调用次数稳定下降约 <strong>25%</strong>；离线 2,464 张独立测试集（约 80% 为医疗票据等需认字单据）召回率 <strong>99.63%</strong>，总分流准确率 <strong>99.07%</strong>；线上 1,650 张跳过样本随机盲抽 <strong>0 漏检</strong>（95% 置信度下漏检率上限不超过约 <strong>0.18%</strong>）。</p>
+        <h3 class="fd-mag-subhead">权衡 2 · 标签解耦（业务字典 vs. 视觉外观）：从 90 类业务分类降维到 23 类识别分类</h3>
+        <ul class="fd-mag-list">
+          <li><strong>面临的矛盾</strong>：公司原有单证字典按险种和理赔环节划分近 90 类（如车险事故认定书、门诊收据、意健险住院清单、药房小票等）。如果直接拿这 90 类去训前置轻量模型，会撞上一堵物理墙——<strong>不同险种下的单据在像素外观上几乎一模一样</strong>。硬逼轻量视觉模型去区分行政归属，必然导致类间严重混淆、准确率锁死。</li>
+          <li><strong>我的决策</strong>：与理赔部门协作，将 90 种单证彻底打散，<strong>剥离险种与业务标签，纯按「照片视觉长相」重构为 23 个视觉类</strong>——只要外观是表格票据、手写病历、车架号铭牌等带字特征的，归为 <strong>17 个需认字视觉类</strong>；外观是远景事故现场、受损零件特写等纯画面的，归为 <strong>6 个无字视觉类</strong>。</li>
+          <li><strong>取舍代价与收益</strong>：放弃了在前置门控层“一步到位输出精细业务单证类型”的贪心想法，换来了像素级清晰的分类边界，用极低的轻量模型推理成本拿到了 <strong>99.63%</strong> 的需认字召回率。</li>
+        </ul>
 
-        <div class="retro-grid">
-          <div class="retro-col">
-            <h4>关键动作</h4>
-            <ul>
-              <li>一开始就按不对称代价把召回率定成第一准入指标，没被笼统的整体准确率带偏。</li>
-              <li>把 90 种业务单证按照片长相合并成 23 类，并和后台配置表拆开，两边都不互相拖累。</li>
-              <li>专门针对「看不见的跳过池」做 1,650 张线上盲抽，用实际数据建立业务方信任。</li>
-            </ul>
-          </div>
-          <div class="retro-col is-limit">
-            <h4>数据口径与边界</h4>
-            <ul>
-              <li><b>不混淆调用次数与财务总账单：</b>所有内部复盘里我都明确标注「下降约 25%」指<strong>视觉大模型请求调用次数（Call Volume）</strong>，没有写成「总算力费用省了 25%」。因为被拦下的无字现场照和留下来的密集文字单据在分辨率、Token 消耗及算力固定成本上并不是等比例的。</li>
-              <li><b>0.37% 的极限边缘样本：</b>离线测试里还有 0.37% 漏检，主要是极度模糊、远距离斜拍且只在角落带几行小字的非标照片。后续打算把抽检常态化，并把极度模糊的照片单独拉进重拍提示或人工兜底队列。</li>
-            </ul>
-          </div>
+        <h3 class="fd-mag-subhead" style="margin-top:26px;">权衡 3 · 策略解耦（模型感知 vs. 路由决策）：把风控开关从「算法黑盒」交还给运营</h3>
+        <ul class="fd-mag-list">
+          <li><strong>面临的矛盾</strong>：算法最省事的做法是做一个端到端二分类模型，直接输出 <code>跳过 / 送检</code>。但在真实保司运营中，<strong>风控松紧度是动态变化的</strong>（例如年底理赔高峰或某类单据集中出现欺诈风险时，运营需要立刻收紧拦截门槛）。如果策略写死在模型里，每次调参都要重新改标注、训练和发版，排期动辄 2–3 周。</li>
+          <li><strong>我的决策</strong>：实施<strong>视觉感知与业务路由的物理分离</strong>。视觉模型只负责输出客观事实——「属于 23 类中的哪一类 + 置信度」；哪一类达到多少阈值才允许跳过，全部收敛至后台独立路由配置表按类管控。</li>
+          <li><strong>取舍代价与收益</strong>：放弃了单一端到端模型的极简链路，增加了后台配置表与按类阈值管理设计；换来了<strong>运营对风控门槛的热更新能力</strong>，改配置即可生效，彻底告别模型调整负担。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 04 · 评测与上线验证 ============ -->
+    <section class="fd-mag-chapter" id="delivery">
+      <span class="fd-chap-eyebrow">04 · 评测与上线验证</span>
+      <h2>离线四策略淘汰 + 线上 1,650 张评估集盲抽，打消业务方最后顾虑。</h2>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="双层验收：离线四策略淘汰 + 线上黑盒跳过池盲抽" height="768" loading="lazy" src="../assets/img/image-routing-v2/04-eval-blindcheck.webp" width="1376"/>
         </div>
-      </section>
-    </div>
+      </figure>
+
+      <p>推进全量上线时，卡得最紧的不是研发开发，而是理赔运营的心理底线。理赔负责人的顾虑非常直接：<em>“放行去大模型的那批照片错了下游还能看见；被前置层直接跳过的照片进了‘黑盒’，万一线上偷偷漏了重要单据怎么发现？”</em></p>
+      <p>我没有用业务上线进度压力来让业务方签字验收，而是安排“离线多策略淘汰 + 线上跳过池盲选”的双重验收机制：</p>
+
+      <ol class="fd-mag-list">
+        <li>
+          <strong>四种策略横向淘汰（2,464 张独立测试集，约 80% 为医疗票据等需认字单据）</strong>
+          <ul class="fd-mag-list" style="margin-top:.55rem;">
+            <li><strong>淘汰方案</strong>：
+              <br/>① 激进提高跳过阈值（调用压得更低，但漏检突破红线，一票否决）；
+              <br/>② 原有 90 组业务名目（跨险种外观混淆严重）；
+              <br/>③ 全类别共用单一阈值（无法兼顾不同单据的拍摄模糊度差异）。
+            </li>
+            <li><strong>入选方案 ✓</strong>：采用「23 类物理外观识别 + 后台按类精细配置阈值」，测试集需识字召回率达 <strong>99.63%</strong>，整体准确率 <strong>99.07%</strong>，漏检压至 <strong>0.37%</strong>。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>线上「跳过池」1,650 张人工盲抽验收</strong>
+          <ul class="fd-mag-list" style="margin-top:.55rem;">
+            <li>灰度跑通后，专门从生产环境<strong>已被判定跳过</strong>的图片池中随机盲抽 <strong>1,650 张</strong>，交由理赔运营人工逐张复核。</li>
+            <li><strong>统计学背书</strong>：人工复核查出的误拦数为 <strong>0 张</strong>。按统计学「三分之一法则（<code>3/n</code>）」估算，<code>0 / 1,650</code> 意味着在 <strong>95% 置信度</strong>下，线上跳过池里漏掉需认字单据的真实比例上限不超过约 <strong>0.18%</strong>。拿着这份量化报告，四方顺利拍板全量上线。</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 05 · 数据边界与 V2 演进 ============ -->
+    <section class="fd-mag-chapter" id="retro">
+      <span class="fd-chap-eyebrow">05 · 数据边界与 V2 演进</span>
+      <h2>严守「调用量 ≠ 总算力账单」口径，并用前置质检闭环 0.37% 边缘样本。</h2>
+
+      <figure class="fd-mag-figure">
+        <div class="fd-fig-frame">
+          <img alt="V2 演进规划：治理 0.37% 边缘样本，打通全链路闭环" height="768" loading="lazy" src="../assets/img/image-routing-v2/05-v2-roadmap.webp" width="1376"/>
+        </div>
+      </figure>
+
+      <p>全量上线后，模块稳定运行在核心理赔流水线上：生产环境视觉大模型（VL）调用次数稳定下降约 <strong>25%</strong>；离线 2,464 张测试集召回 <strong>99.63%</strong>、总准确率 <strong>99.07%</strong>；线上 1,650 张跳过池，离线人工盲抽 结果<strong>0 漏检</strong>。</p>
+      <ul class="fd-mag-list">
+        <li><strong>数据口径边界：不混淆「调用次数」与「财务总账单」</strong> 在所有内部复盘与对外呈现中，我都明确标注 <code>-25%</code> 指的是<strong>视觉大模型请求调用次数</strong>，而非直接宣称“总算力费用省了 25%”。原因在于被拦下的无字现场照与留下的密集文字单据，在图像分辨率、输出 Token 消耗以及固定 GPU 算力底座成本上并非等比例关系。</li>
+        <li><strong>V2 演进方向：治理 0.37% 极限边缘样本，打通前置采集质检</strong> 复盘离线测试中剩余的 0.37% 漏检样本，主要集中在<strong>极度模糊、远距离斜拍、且仅在画面角落带几行小字</strong>的非标照片。下一阶段规划将跳过池抽检常态化，并把门控层与<strong>移动端前置采集质检</strong>打通——对极度模糊的低质照片在上传环节直接触发重拍提示，或路由进人工兜底队列，完成从“单点分流”到“全链路影像治理”的演进闭环。</li>
+      </ul>
+    </section>
   </div>
 </div>
 
