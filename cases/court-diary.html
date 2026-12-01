@@ -195,16 +195,16 @@
       <p>自己写端侧模型最直观的体验，就是看它在真实环境和光照下怎么失灵，然后一项项去补。上架 TestFlight 给球友真机试用的过程中，主要修过三个现场问题。</p>
       <ul class="fd-mag-list">
         <li><strong>现场坑 01 · 喘息与串音 — 隔壁场喊「好球」也误触发</strong><br/>在安静房间录好的声纹模型上了球场就失效：跑喘了认不出自己，隔壁场喊一声反而触发记录。后来录了球场回音、风声和跑动喘息声混音重训，通过录制滑动窗口（如窗长 <code>0.5s</code>，步长 <code>0.1s</code>）对音频提取梅尔频谱（Mel-Spectrogram），送入轻量级分类网络判断当前帧是否为 <code>hit</code>（击球）和叫好。</li>
-        <li><strong>现场坑 02 · 白鞋灯光当成网球 — 轨迹往球友脚上瞬移</strong><br/>平视机位下，对面球友的白球鞋和顶棚灯光经常被当成球。我把这些误判画面截出来当困难负样本喂给模型重训，又加了一层物理速度校验（网球不可能一帧瞬移出 200 公里时速），剔掉假点并用抛物线平滑连顺。</li>
+        <li><strong>现场坑 02 · 白鞋灯光当成网球 — 轨迹往球友脚上瞬移</strong><br/>平视机位下，对面球友的白球鞋和顶棚灯光经常被当成球。我把这些误判画面截出来当困难负样本喂给模型重训，又加了一层物理速度校验（网球不可能一帧瞬移出 200 公里时速），剔掉假点并用抛物线平滑连顺。
+          <figure class="fd-mag-figure" style="margin-top:14px;">
+            <div class="fd-fig-frame">
+              <img alt="视觉模型训练组对比（自训练-室内白墙和灯光干扰）：原始组、后训练组与高性能组实测对比" height="893" loading="lazy" src="../assets/img/court-diary-v2/06-model-training-compare.webp" width="1498"/>
+            </div>
+            <figcaption>视觉模型训练组对比（室内白墙与顶棚灯光干扰）：原始组 / 后训练组 / 高性能组实测帧对比。</figcaption>
+          </figure>
+        </li>
         <li><strong>现场坑 03 · 日光发烫与断录 — 打到一半来电或过热</strong><br/>录制全程不做任何视觉计算，只写声音和时间戳；收工后第一秒先按时间戳出粗剪卡片给用户左滑右滑挑球，挑定哪几段后台再对哪几段画轨迹。来电打断由于不跑模型（iphone来电事件高于用户事件，会杀掉模型进程），自动续存也可以正常执行。</li>
       </ul>
-
-      <figure class="fd-mag-figure">
-        <div class="fd-fig-frame">
-          <img alt="视觉模型训练组对比（自训练-室内白墙和灯光干扰）：原始组、后训练组与高性能组实测对比" height="893" loading="lazy" src="../assets/img/court-diary-v2/06-model-training-compare.webp" width="1498"/>
-        </div>
-        <figcaption>视觉模型训练组对比（室内白墙与顶棚灯光干扰）：原始组 / 后训练组 / 高性能组实测帧对比。</figcaption>
-      </figure>
 
       <blockquote class="fd-mag-quote"><strong>配图说明</strong>：赛后挑球与轨迹视图：顶部显示微信朋友圈 60 秒容量条，左滑丢弃、右滑保留，后台为保留片段叠加平滑球路。</blockquote>
     </section>
