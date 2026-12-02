@@ -255,7 +255,23 @@
     });
   });
 
-  // 8. 通用高清图表 Lightbox
+  // 8. 通用高清图表 Lightbox（自动兼容所有案例页图框）
+  document.querySelectorAll('.fd-mag .fd-fig-frame, .m2n-arch-card').forEach(function (el) {
+    if (el.classList.contains('fig-zoom') || el.closest('.fig-zoom')) return;
+    var img = el.querySelector('img');
+    if (!img) return;
+    el.classList.add('fig-zoom');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', '点击放大查看：' + (img.alt || '图片'));
+    if (!el.querySelector('.zoom-pill')) {
+      var pill = document.createElement('span');
+      pill.className = 'zoom-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      pill.textContent = '点击放大';
+      el.appendChild(pill);
+    }
+  });
   var zoomFrames = document.querySelectorAll('.fig-zoom');
   if (zoomFrames.length) {
     var lb = document.getElementById('lightbox');
@@ -357,7 +373,7 @@
   var redirect = document.querySelector('[data-redirect]');
   if (redirect && !reduceMotion) {
     var timer = setTimeout(function () {
-      location.href = redirect.getAttribute('data-redirect') + '?from=finsearch-x#evolution';
+      location.href = redirect.getAttribute('data-redirect') + '?from=finsearch-x#architecture';
     }, 5000);
     var stayBtn = document.getElementById('stay');
     if (stayBtn) {

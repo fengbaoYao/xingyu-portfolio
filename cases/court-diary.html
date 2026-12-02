@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Court Diary — 面向业余网球的AI 快剪APP | 星宇</title>
+<title>Court Diary — 面向业余网球的 AI 快剪 App | 星宇</title>
 <meta content="给自己和球友写的 iOS + Apple Watch 网球录球剪辑 App：先在场上盲按手表或识别好球语音，下场后用声音模型几秒筛掉绝大部分非回合片段（留下约 12%–15% 的待选回合），再只对挑出来的回合通过微调模型绘制球路。" name="description"/>
 <link href="../assets/img/favicon.png" rel="icon"/>
 <link href="../assets/styles.css" rel="stylesheet"/>
@@ -92,7 +92,7 @@
   <!-- ============ HERO ============ -->
   <header class="fd-mag-hero">
     <span class="fd-mag-kicker">05 / EDGE AI &amp; MOBILE · 个人独立全栈 · TestFlight 真机球友实测中</span>
-    <h1>Court Diary — 面向业余网球的AI 快剪APP</h1>
+    <h1>Court Diary — 面向业余网球的 AI 快剪 App</h1>
     <blockquote class="fd-mag-quote" style="margin:18px 0 0;">
       给自己和球友写的 iOS + Apple Watch 网球录球剪辑 App。平时打一场球录两小时，85% 以上的时间都在走动、擦汗和捡球；场上满手汗没法跑到底线看手机，回家对着十几 G 的原片拖进度条找十几个好球又很耗精力。我做了一套先在场上盲按手表或识别好球语音、下场后用声音模型几秒筛掉绝大部分非回合片段（留下约 12%–15% 的待选回合）、再只对挑出来的回合通过微调模型绘制球路的工具，方便发朋友圈分享。
     </blockquote>
@@ -203,7 +203,7 @@
             <figcaption>视觉模型训练组对比（室内白墙与顶棚灯光干扰）：原始组 / 后训练组 / 高性能组实测帧对比。</figcaption>
           </figure>
         </li>
-        <li><strong>现场坑 03 · 日光发烫与断录 — 打到一半来电或过热</strong><br/>录制全程不做任何视觉计算，只写声音和时间戳；收工后第一秒先按时间戳出粗剪卡片给用户左滑右滑挑球，挑定哪几段后台再对哪几段画轨迹。来电打断由于不跑模型（iphone来电事件高于用户事件，会杀掉模型进程），自动续存也可以正常执行。</li>
+        <li><strong>现场坑 03 · 日光发烫与断录 — 打到一半来电或过热</strong><br/>录制全程不做任何视觉计算，只写声音和时间戳；收工后第一秒先按时间戳出粗剪卡片给用户左滑右滑挑球，挑定哪几段后台再对哪几段画轨迹。来电打断由于不跑模型（iPhone 来电事件高于用户事件，会杀掉模型进程），自动续存也可以正常执行。</li>
       </ul>
 
       <blockquote class="fd-mag-quote"><strong>配图说明</strong>：赛后挑球与轨迹视图：顶部显示微信朋友圈 60 秒容量条，左滑丢弃、右滑保留，后台为保留片段叠加平滑球路。</blockquote>
@@ -232,7 +232,7 @@
       <h3 class="fd-mag-subhead">目前的局限与后续</h3>
       <ul class="fd-mag-list">
         <li><strong>实测范围说明</strong>：约 12%–15% 的候选保留率与 ≤ 3 次点击来自我和球友团的 TestFlight 实测记录，尚未经过大规模公网冷启动用户验证。</li>
-        <li><strong>双打与花色场地短板</strong>：双打时，由于遮挡太多，识别精度不是很好，另外在红土场、室内深蓝地胶和傍晚强逆光下，远端小球追踪偶尔会断线，还在继续攒实拍样本。</li>
+        <li><strong>双打与花色场地短板</strong>：双打时多人交叉走位遮挡较多，远端识别准确率仍有明显下降；另外在红土场、室内深蓝地胶和傍晚强逆光下，远端小球追踪偶尔会断线，还在继续攒实拍样本。</li>
       </ul>
     </section>
 

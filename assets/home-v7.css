@@ -706,7 +706,11 @@ html.dark .hero-portrait img {
   position: relative;
   width: 100%;
   min-width: 0;
-  height: clamp(620px, 86vh, 800px);
+  height: clamp(440px, 58vh, 540px);
+}
+.ys-deck[data-mode="grid"] .ys-deck-stage {
+  height: auto;
+  min-height: clamp(540px, 68vh, 660px);
 }
 .ys-deck {
   position: relative;
@@ -917,39 +921,46 @@ html.dark .hero-portrait img {
 
 /* GRID MODE: centered single active showcase + up/down crossfade + vertical right dots */
 .ys-deck[data-mode="grid"] .ys-deck-track {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.ys-deck[data-mode="grid"] .ys-deck-viewport {
+  aspect-ratio: 2.25 / 1;
+  max-height: 360px;
 }
 .ys-deck[data-mode="grid"] .ys-deck-card {
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
   margin: auto;
   width: 100%;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   z-index: 1;
-  transform: translateY(48px) scale(0.975);
+  transform: translateY(28px) scale(0.98);
   filter: blur(4px);
   transition:
-    opacity 620ms cubic-bezier(.4, 0, .2, 1) 40ms,
-    transform 760ms cubic-bezier(.32, .72, .15, 1) 30ms,
-    filter 520ms cubic-bezier(.4, 0, .2, 1) 40ms,
+    opacity 420ms cubic-bezier(.4, 0, .2, 1) 40ms,
+    transform 540ms cubic-bezier(.32, .72, .15, 1) 30ms,
+    filter 420ms cubic-bezier(.4, 0, .2, 1) 40ms,
+    visibility 0s linear 460ms,
     border-color 220ms var(--ease),
     box-shadow 280ms var(--ease);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
-  transform: translateY(-48px) scale(0.975);
+  transform: translateY(-28px) scale(0.98);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:hover {
   border-color: var(--hairline-strong);
   box-shadow: 0 26px 50px -28px color-mix(in oklch, var(--fg) 30%, transparent);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card.is-active {
+  position: relative;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   z-index: 5;
   transform: translateY(0) scale(1);
@@ -1395,6 +1406,7 @@ html.dark .ys-deck-dots {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  padding-right: 112px;
 }
 .site-foot a { text-decoration: none; }
 .site-foot a:hover { color: var(--fg); }
@@ -1504,6 +1516,7 @@ html.dark .ys-deck-dots {
 
 @media (max-width: 860px) {
   .ys-top-util {
+    position: absolute;
     top: 20px;
     right: 20px;
   }

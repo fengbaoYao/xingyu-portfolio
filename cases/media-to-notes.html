@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Media to Notes — 本地音视频图文笔记方案 | 星宇</title>
-<meta content="一套跑在自己设备上的音视频整理方案：轻量版是开源在 GitHub 上的 8KB 本地插件，完整版可挂在本地 NAS 上夜间离线批量转写、自动排版配图并同步到手机。" name="description"/>
+<meta content="一套跑在自己设备上的音视频整理方案：轻量版是开源在 GitHub 上的 13KB 本地插件，完整版可挂在本地 NAS 上夜间离线批量转写、自动排版配图并同步到手机。" name="description"/>
 <link href="../assets/img/favicon.png" rel="icon"/>
 <link href="../assets/styles.css" rel="stylesheet"/>
 <script defer="" src="../assets/site.js"></script>
@@ -377,6 +377,11 @@
     border-radius: 14px 14px 0 0;
   }
   .m2n-drawer-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: .88rem;
     font-weight: 600;
     color: var(--ink);
@@ -389,6 +394,8 @@
     border: 1px solid var(--line);
     border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .m2n-drawer-body {
     flex: 1;
@@ -572,7 +579,7 @@
         <article class="fd-quad-card">
           <span class="fd-quad-num">问题 02</span>
           <h3>太短没读到（公式推导变空话）</h3>
-          <p>看 agent 和算法网课时，最有价值的是<span class="fd-hl">老师一步步怎么推导</span>；经常有总结功能直接压缩成<span class="fd-hl">「本节介绍了“注意力机制的作用”」</span>，<span class="fd-hl">看完还是不会</span>。</p>
+          <p>看 Agent 和算法网课时，最有价值的是<span class="fd-hl">老师一步步怎么推导</span>；经常有总结功能直接压缩成<span class="fd-hl">「本节介绍了“注意力机制的作用”」</span>，<span class="fd-hl">看完还是不会</span>。</p>
         </article>
         <article class="fd-quad-card">
           <span class="fd-quad-num">问题 03</span>
@@ -767,7 +774,7 @@
           <ul>
             <li>开工前多问一句模式选择，省掉绝大多数返工，彻底杜绝 AI 擅自把逐字稿浓缩成摘要。</li>
             <li><code>〔未明确〕</code> 留白与外部资料隔离两条底线，把“防幻觉”变成了可核查、可跟进的清单，比事后核查 AI 编造的假负责人省心得多。</li>
-            <li>13KB 轻量规则包，零云端服务依赖，隐私录音不出本机；大合集还能扔 NAS 夜间白嫖离线跑完，生成的 Markdown 直接进 Obsidian 并同步手机长期复用。</li>
+            <li>13KB 轻量规则包，音频本地离线转写、零云端转写依赖，隐私录音不出本机；文字整理可交由本地 Agent 或可选云端文本模型，大合集还能扔 NAS 夜间免云端计费离线跑完，生成的 Markdown 直接进 Obsidian 并同步手机长期复用。</li>
           </ul>
         </div>
         <div class="retro-col is-limit">
@@ -851,55 +858,55 @@
     <ol class="m2n-drawer-list"><li>【00:00】初始化只管训练起点</li><li>【02:00】标准化与归一化术语</li><li>【04:03】表示尺度与 BN 基本形式</li><li>【06:05】BatchNorm 训练和推理行为</li><li>【08:06】BatchNorm 作用与边界</li><li>【10:06】LayerNorm：每个样本独立归一化</li><li>【12:08】Transformer 的 Add &amp; Norm</li><li>【14:09】GroupNorm、RMSNorm 与适用场景</li><li>【16:09】总结：归一化是工具之一</li></ol>
     <h4>1. 初始化只管训练起点</h4>
     <p>参数初始化决定网络在训练开始时各层的尺度。随着梯度更新，参数以及中间激活会继续变化。归一化层在网络内部重新计算某些维度上的统计量并重缩放表示，可帮助一部分模型更稳定或更容易优化；它不是对初始化的替代，也不能保证模型一定没有梯度消失、爆炸或过拟合。</p>
-    <img alt="原视频画面：初始化只设定起点，参数训练中还会持续变化。" loading="lazy" src="attachments/12_0009.jpg"/>
+    <img alt="原视频画面：初始化只设定起点，参数训练中还会持续变化。" loading="eager" src="attachments/12_0009.jpg"/>
     <span class="m2n-drawer-cap">图1：归一化关注训练过程中流经网络的中间表示。</span>
     <h4>2. 标准化与归一化术语</h4>
     <p>统计学中，“标准化”通常指减去均值再除以标准差：</p>
     <div class="m2n-drawer-iso" style="text-align:center;font-family:var(--mono);">x̂ = (x − μ) / √(σ² + ε)</div>
     <p>Min-max 缩放则常把数值变到指定区间，例如 <code>[0, 1]</code>。深度学习里，BatchNorm、LayerNorm 等层名沿用英文 normalization，实际通常是按某些维度计算统计量并标准化，再进行可学习的缩放和平移。不同语境使用“归一化”这个中文词时需看具体公式。</p>
-    <img alt="原视频画面：Normalization 在深度学习语境中常指标准化式变换。" loading="lazy" src="attachments/12_0207.jpg"/>
+    <img alt="原视频画面：Normalization 在深度学习语境中常指标准化式变换。" loading="eager" src="attachments/12_0207.jpg"/>
     <span class="m2n-drawer-cap">图2：先按均值和标准差改变量纲，再让网络学习是否重新缩放。</span>
-    <img alt="原视频画面：一组数据减均值、除标准差后的分布。" loading="lazy" src="attachments/12_0259.jpg"/>
+    <img alt="原视频画面：一组数据减均值、除标准差后的分布。" loading="eager" src="attachments/12_0259.jpg"/>
     <span class="m2n-drawer-cap">图3：标准化改变位置与尺度，不会把分布形状自动变成正态分布。</span>
     <h4>3. 表示尺度与 BatchNorm 基本形式</h4>
     <p>BatchNorm 对指定特征计算批次统计量，再标准化并用可学习参数重新缩放、平移：</p>
     <div class="m2n-drawer-iso" style="text-align:center;font-family:var(--mono);">BN(x) = γ · (x − μ<sub>B</sub>) / √(σ<sub>B</sub><sup>2</sup> + ε) + β</div>
     <p>其中 <code>μ<sub>B</sub></code>、<code>σ<sub>B</sub><sup>2</sup></code> 是该批次对应维度的均值和方差；<code>ε</code> 防止除数过小；<code>γ</code>、<code>β</code> 是训练参数。先标准化再允许学习缩放和平移，避免把中间层输出永久限制为固定均值和方差。</p>
-    <img alt="原视频画面：加入均值、方差、缩放和平移的归一化公式。" loading="lazy" src="attachments/12_0419.jpg"/>
+    <img alt="原视频画面：加入均值、方差、缩放和平移的归一化公式。" loading="eager" src="attachments/12_0419.jpg"/>
     <span class="m2n-drawer-cap">图4：BatchNorm 标准化后还有可学习的缩放 γ 和偏移 β。</span>
-    <img alt="原视频画面：尺度改变不必然改变网络可学习的整体函数关系。" loading="lazy" src="attachments/12_0432.jpg"/>
+    <img alt="原视频画面：尺度改变不必然改变网络可学习的整体函数关系。" loading="eager" src="attachments/12_0432.jpg"/>
     <span class="m2n-drawer-cap">图5：中间表示尺度可变，后续层也会参与学习其组合变换。</span>
     <h4>4. BatchNorm 训练和推理行为</h4>
     <p>对于二维 MLP 输入 <code>[N,C]</code>，<code>BatchNorm1d(C)</code> 通常对 batch 维 <code>N</code> 计算每个特征通道的统计量。对 CNN 输入 <code>[N,C,H,W]</code>，BatchNorm2d 对每个通道跨 batch 和空间维度计算统计量。</p>
     <p>训练时使用当前 mini-batch 统计量，并更新运行均值和运行方差。推理时通常切到 <code>eval()</code>，使用训练期间记录的运行统计量；因此推理阶段可以一次处理单个样本。若 batch 特别小，训练统计可能噪声较大；数据很少或分布与训练差异较大时，运行统计也可能不合适。</p>
     <p>视频把 BN 插在线性层之后、激活之前作为示范之一。实际放置顺序取决于架构设计，不是所有模型都必须以同一个顺序插层。</p>
     <p>BatchNorm 在训练时会用当前小批次估计均值和方差，并保存运行统计量；推理时通常改用保存的统计量，所以同一张图片不会因旁边凑了哪些样本而改变归一化结果。LayerNorm 则对每个样本自己的特征做归一化，不依赖 batch；这也是它更适合变长文本和 Transformer 的原因之一。</p>
-    <img alt="原视频画面：PyTorch 中在层之间使用 BatchNorm1d。" loading="lazy" src="attachments/12_0649.jpg"/>
+    <img alt="原视频画面：PyTorch 中在层之间使用 BatchNorm1d。" loading="eager" src="attachments/12_0649.jpg"/>
     <span class="m2n-drawer-cap">图6：MLP 的 BatchNorm1d 需要与线性层输出维度匹配。</span>
-    <img alt="原视频画面：加入 BN 后激活标准差变化的对照。" loading="lazy" src="attachments/12_0729.jpg"/>
+    <img alt="原视频画面：加入 BN 后激活标准差变化的对照。" loading="eager" src="attachments/12_0729.jpg"/>
     <span class="m2n-drawer-cap">图7：此实验显示该网络设置下 BN 让激活尺度更稳定。</span>
     <h4>5. BatchNorm 作用与边界</h4>
     <p>BN 原论文把层输入分布随参数变化称为“内部协变量偏移”，并以此说明设计动机；后续研究对这种解释提出了质疑。学习笔记更稳妥的表述是：BN 使用批次统计量重参数化中间激活，在不少网络中能改善优化和训练表现，但它的效果并不等于简单“消除内部协变量偏移”，也不是所有架构都需要 BN。</p>
     <p>BN 不能保证每一层的梯度都处在理想范围，更不能单独保证测试集表现。数据增强、优化器、架构、学习率和批次大小都会参与结果。</p>
-    <img alt="原视频画面：不同层激活尺度在训练中的比较。" loading="lazy" src="attachments/12_0818.jpg"/>
+    <img alt="原视频画面：不同层激活尺度在训练中的比较。" loading="eager" src="attachments/12_0818.jpg"/>
     <span class="m2n-drawer-cap">图8：归一化可稳定指定位置的统计量，但并非所有训练变量都会固定不变。</span>
     <h4>6. LayerNorm：每个样本独立归一化</h4>
     <p>LayerNorm 对单个样本指定的特征维计算统计量，不依赖其他样本组成的 batch。对于 Transformer 常见的张量形状 <code>[B,T,D]</code>，若 <code>normalized_shape=D</code>，则会对每个样本、每个 token 的最后 <code>D</code> 个特征分别计算均值和方差；它不会把不同 token 的向量混在一起求一个共同统计量。</p>
     <p>这使 LayerNorm 不需要维护 BN 那类运行均值和方差，也适合 batch 大小变化的训练。对变长序列，实际实现仍须正确处理 padding 和 mask，不能仅凭“不依赖 batch size”就认定长度处理问题自动解决。</p>
-    <img alt="原视频画面：对比 BN 与 LN 各自统计量的计算维度。" loading="lazy" src="attachments/12_0848.jpg"/>
+    <img alt="原视频画面：对比 BN 与 LN 各自统计量的计算维度。" loading="eager" src="attachments/12_0848.jpg"/>
     <span class="m2n-drawer-cap">图9：理解归一化层时，先确认它在哪些轴上计算统计量。</span>
-    <img alt="原视频画面：LayerNorm 在 PyTorch 网络中的用法。" loading="lazy" src="attachments/12_1117.jpg"/>
+    <img alt="原视频画面：LayerNorm 在 PyTorch 网络中的用法。" loading="eager" src="attachments/12_1117.jpg"/>
     <span class="m2n-drawer-cap">图10：<code>nn.LayerNorm(D)</code> 对每个位置最后的 D 维特征做归一化。</span>
     <h4>7. Transformer 的 Add &amp; Norm</h4>
     <p>Transformer 图中的 Add 通常表示残差相加，Norm 表示归一化；它们是不同操作。常见 PostNorm 形式先做子层，再把结果与输入相加后归一化；PreNorm 形式则可能先归一化再进入子层，最后做残差相加。具体模型必须看其真实结构，不能只依据图上“Add &amp; Norm”四个字假定顺序。</p>
-    <img alt="原视频画面：Transformer 子层周围的残差相加与归一化。" loading="lazy" src="attachments/12_1215.jpg"/>
+    <img alt="原视频画面：Transformer 子层周围的残差相加与归一化。" loading="eager" src="attachments/12_1215.jpg"/>
     <span class="m2n-drawer-cap">图11：Add 是残差相加，Norm 是归一化，次序随架构而异。</span>
-    <img alt="原视频画面：Transformer 编码器与解码器结构中的归一化位置。" loading="lazy" src="attachments/12_1254.jpg"/>
+    <img alt="原视频画面：Transformer 编码器与解码器结构中的归一化位置。" loading="eager" src="attachments/12_1254.jpg"/>
     <span class="m2n-drawer-cap">图12：网络图要结合实际采用的 PreNorm 或 PostNorm 结构阅读。</span>
     <h4>8. GroupNorm、RMSNorm 与适用场景</h4>
     <p><strong>GroupNorm</strong> 对每个样本独立地把通道划分为组，并在每组相关通道及空间位置上计算统计量；它不依赖 batch 维统计，因此常作为小 batch 视觉任务的选择。</p>
     <p><strong>RMSNorm</strong> 按特征向量的均方根缩放，不减去均值，通常保留可学习缩放参数。它的计算更简单，已用于部分 Transformer/语言模型架构；是否采用取决于具体模型与实验，不能概括成所有大语言模型都用 RMSNorm 或它总比 LayerNorm 好。</p>
-    <img alt="原视频画面：课程总结 BN、LN、GN 与 RMSNorm 的对比。" loading="lazy" src="attachments/12_1430.jpg"/>
+    <img alt="原视频画面：课程总结 BN、LN、GN 与 RMSNorm 的对比。" loading="eager" src="attachments/12_1430.jpg"/>
     <span class="m2n-drawer-cap">图13：方法间主要差异是统计维度、是否使用 batch 统计和是否中心化。</span>
     <h4>9. 总结：归一化是工具之一</h4>
     <p>记住每种方法“对谁求均值和方差”比死记适用场景表更可靠：</p>
@@ -910,7 +917,7 @@
     <h4>名词速查</h4>
     <ul class="m2n-drawer-list"><li><strong>标准化</strong>：减均值并除标准差，使一组值按所选统计量居中并缩放。</li><li><strong>BatchNorm</strong>：使用 batch 统计量进行标准化的层，推理时一般使用运行统计量。</li><li><strong>LayerNorm</strong>：按单样本指定特征维计算统计量的归一化层。</li><li><strong>GroupNorm</strong>：按单样本通道分组计算统计量的归一化层。</li><li><strong>RMSNorm</strong>：按均方根缩放、通常不减均值的归一化方式。</li><li><strong>running statistics</strong>：BatchNorm 在训练期间维护、推理时常用的均值和方差。</li><li><strong>γ、β</strong>：归一化后的可学习缩放和偏置参数。</li><li><strong>ε</strong>：加到方差或均方根中的小常数，帮助数值稳定。</li><li><strong>PreNorm/PostNorm</strong>：归一化在 Transformer 子层前或残差后等不同位置的结构变体。</li></ul>
     <h4>补充原视频画面</h4>
-    <img alt="原视频画面：归一化讲解补充画面。" loading="lazy" src="attachments/12_0000.jpg"/>
+    <img alt="原视频画面：归一化讲解补充画面。" loading="eager" src="attachments/12_0000.jpg"/>
     <span class="m2n-drawer-cap">图14：对应讲解时段的补充截图。</span>
     <p style="margin-top:16px;"><a class="text-link" href="media-to-notes-sample-12.md" rel="noopener" target="_blank">查看完整 148 行 Markdown 源文件 →</a></p>
   </div>

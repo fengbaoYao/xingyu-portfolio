@@ -179,8 +179,10 @@
     if (dir) deck.setAttribute('data-dir', dir);
     cards.forEach(function (card, i) {
       var on = i === activeIdx;
+      var hiddenInGrid = curMode === 'grid' && !on;
       card.classList.toggle('is-active', on);
-      card.setAttribute('aria-hidden', curMode === 'grid' && !on ? 'true' : 'false');
+      card.setAttribute('aria-hidden', hiddenInGrid ? 'true' : 'false');
+      if ('inert' in card) card.inert = hiddenInGrid;
     });
     dots.forEach(function (dot, i) {
       var on = i === activeIdx;
@@ -233,100 +235,22 @@
     });
   });
 
-  var isStageLocked = function () {
-    if (!stageEl || isMobile()) return false;
-    var r = stageEl.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var center = r.top + r.height / 2;
-    return Math.abs(center - vh / 2) < vh * 0.36;
-  };
-
-  // Global window wheel handler:
-  // - Small scroll inside #work -> lock page completely, switch cards only
-  // - Big/fast scroll -> bypass lock and scroll the page normally
-  window.addEventListener('wheel', function (e) {
-    if (!isStageLocked()) return;
-    if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-    var now = performance.now();
-    var absDy = Math.abs(e.deltaY);
-
-    if (now - burstStartTs > BURST_WINDOW) {
-      burstStartTs = now;
-      burstSum = 0;
+  var lastViewportMobile = isMobile();
+  window.addEventListener('resize', function () {
+    var nowMobile = isMobile();
+    if (nowMobile !== lastViewportMobile) {
+      lastViewportMobile = nowMobile;
+      if (nowMobile && curMode === 'stack') setMode('grid');
+      else setActive(activeIdx);
     }
-    burstSum += absDy;
-
-    // Large flick or rapid burst -> scroll the page (don't switch cards)
-    if (absDy >= BIG_DELTA || burstSum >= BURST_DELTA || now < bypassUntil) {
-      bypassUntil = now + 650;
-      return;
-    }
-
-    var goingDown = e.deltaY > 0;
-
-    if (curMode === 'stack') {
-      if (!goingDown) return; // scrolling up in stack releases naturally to Hero
-      e.preventDefault();
-      if (now - lastSwitchTs < COOLDOWN) return;
-      lastSwitchTs = now;
-      setActive(0, 'down');
-      setMode('grid');
-      return;
-    }
-
-    // curMode === 'grid'
-    if (goingDown && activeIdx >= cards.length - 1) {
-      return; // at last card scrolling down -> release to 02 / judgement
-    }
-
-    e.preventDefault();
-    if (now - lastSwitchTs < COOLDOWN) return;
-    lastSwitchTs = now;
-
-    if (!goingDown && activeIdx <= 0) {
-      setMode('stack'); // fold back to fan deck on upward scroll from card 01
-    } else {
-      setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
-    }
-  }, { passive: false });
-
-  window.addEventListener('touchstart', function (e) {
-    if (!isStageLocked() || !e.touches.length) { touchStartY = null; return; }
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  window.addEventListener('touchmove', function (e) {
-    if (touchStartY === null || !isStageLocked() || !e.touches.length) return;
-    var dy = touchStartY - e.touches[0].clientY;
-    var goingDown = dy > 0;
-    if (curMode === 'stack' && !goingDown) return;
-    if (curMode === 'grid' && goingDown && activeIdx >= cards.length - 1) return;
-    if (Math.abs(dy) < 36) {
-      e.preventDefault();
-      return;
-    }
-    e.preventDefault();
-    var now = performance.now();
-    if (now - lastSwitchTs < COOLDOWN) return;
-    lastSwitchTs = now;
-    touchStartY = e.touches[0].clientY;
-    if (curMode === 'stack') {
-      setActive(0, 'down');
-      setMode('grid');
-    } else if (!goingDown && activeIdx <= 0) {
-      setMode('stack');
-    } else {
-      setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
-    }
-  }, { passive: false });
+  });
 
   deck.addEventListener('keydown', function (e) {
     if (curMode !== 'grid') return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    if (e.key === 'ArrowRight') {
       e.preventDefault();
       setActive(activeIdx + 1, 'down');
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       setActive(activeIdx - 1, 'up');
     }
