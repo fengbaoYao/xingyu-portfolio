@@ -514,20 +514,45 @@ h1, h2, h3, h4 {
   cursor: pointer;
 }
 
-/* ---------- Hero Asymmetric Editorial Composition ---------- */
+/* ---------- YangSir-style 3-Column Editorial Hero Composition ---------- */
+.ys-hero-yang {
+  display: grid;
+  grid-template-columns: minmax(176px, 214px) minmax(0, 1fr) clamp(210px, 22vw, 276px);
+  gap: 28px clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 6.5vh, 64px) 0 clamp(24px, 5vh, 48px);
+}
+.ys-hero-rail {
+  align-self: start;
+  padding-top: 12px;
+}
+.ys-rail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 14px;
+}
+.ys-rail-head .idx {
+  color: var(--muted);
+}
 .ys-status-table {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 7px;
 }
 .ys-kv-row {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
+  grid-template-columns: 54px minmax(0, 1fr);
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  line-height: 1.55;
+  line-height: 1.5;
   align-items: baseline;
 }
 .ys-kv-k {
@@ -536,70 +561,65 @@ h1, h2, h3, h4 {
 .ys-kv-v {
   color: var(--fg);
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
 }
-.ys-kv-chips {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 12px;
-  border-top: 1px solid var(--hairline);
+
+.ys-hero-display {
+  min-width: 0;
 }
-.ys-kv-chips span {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
+.ys-hero-display h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(4.2rem, 2.2rem + 5.6vw, 7.25rem);
+  font-weight: 400;
+  line-height: 0.90;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+  margin-bottom: clamp(18px, 2.6vw, 28px);
+}
+.ys-hero-display h1 .hero-line-1 {
   display: block;
 }
-.ys-kv-chips strong {
+.ys-hero-display h1 .hero-line-2 {
+  display: block;
+  color: var(--muted);
+}
+.ys-hero-display h1 .hero-line-2 em {
+  font-style: italic;
+}
+
+.ys-hero-tagline {
+  margin: 0;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.7;
   color: var(--fg);
+}
+.ys-hero-hl {
+  color: var(--accent);
   font-weight: 500;
 }
-
-.ys-hero-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(210px, 23vw, 276px);
-  gap: 24px 48px;
-  align-items: center;
+.ys-sep {
+  color: var(--hairline-strong);
+  margin: 0 6px;
 }
-
-.hero-left h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.55rem, 1.8rem + 2.6vw, 4.35rem);
-  font-weight: 400;
-  line-height: 1.07;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-  margin-bottom: 22px;
-}
-.hero-left h1 .hero-line-1 {
-  display: block;
-}
-.hero-left h1 .hero-line-2 {
-  display: block;
-  color: var(--muted);
-}
-
-.hero-body {
-  font-size: clamp(15px, 1.05vw, 16.5px);
-  line-height: 1.85;
-  color: color-mix(in oklch, var(--fg) 84%, var(--bg));
-  margin-bottom: 24px;
-  max-width: 44em;
-}
-.hero-body p { margin: 0 0 6px; }
-.hero-body p:last-child { margin-bottom: 0; }
-.hero-body strong {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.hero-actions {
+.ys-hero-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px 22px;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.ys-hero-link-primary {
+  color: var(--fg);
+  font-weight: 500;
+}
+.ys-hero-link-muted {
+  color: var(--muted);
+}
+.ys-hero-link-muted:hover {
+  color: var(--accent);
 }
 
 .cta-primary {
@@ -1127,11 +1147,14 @@ html[data-motion="reduced"] .hero-portrait-stage {
   --img-max-h: clamp(270px, 62vh, 650px);
 }
 @media (max-height: 820px) and (min-width: 861px) {
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) { --img-max-h: clamp(240px, 45vh, 410px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) { --img-max-h: clamp(240px, 48vh, 435px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) { --img-max-h: clamp(250px, 52vh, 470px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) { --img-max-h: clamp(250px, 52vh, 470px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) { --img-max-h: clamp(250px, 53vh, 480px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) { --img-max-h: clamp(240px, 44vh, 390px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) { --img-max-h: clamp(240px, 46vh, 415px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) { --img-max-h: clamp(250px, 50vh, 450px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) { --img-max-h: clamp(250px, 50vh, 450px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) { --img-max-h: clamp(250px, 51vh, 460px); }
+  .ys-deck[data-mode="grid"] .ys-win-body { padding: 12px 20px 14px; }
+  .ys-deck[data-mode="grid"] .flagship-title { font-size: 1.12rem; margin-bottom: 10px; }
+  .ys-deck[data-mode="grid"] .triad-col dd { font-size: 13px; line-height: 1.52; }
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
   transform: translateY(-28px) scale(0.98);
@@ -1740,9 +1763,13 @@ html.dark .ys-deck-dots {
     width: 100%;
     justify-content: space-between;
   }
-  .ys-hero-main {
+  .ys-hero-yang {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
+    padding: 12px 0 20px;
+  }
+  .ys-hero-rail {
+    padding-top: 0;
   }
   .hero-portrait {
     width: min(220px, 62vw);
