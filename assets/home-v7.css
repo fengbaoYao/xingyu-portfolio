@@ -699,9 +699,11 @@ html.dark .hero-portrait img {
 }
 
 /* ---------- 01 / work · Unified Centered 5-Project Grid & Fanned Stack Deck ---------- */
+.ys-work-top,
 .ys-work-pin {
   max-width: 1140px;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 .ys-work-head {
   display: flex;
@@ -1077,6 +1079,13 @@ html.dark .hero-portrait img {
 .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) {
   --card-ar: 1.415929;
   --img-max-h: clamp(270px, 64vh, 650px);
+}
+@media (max-height: 820px) and (min-width: 861px) {
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) { --img-max-h: clamp(240px, 47vh, 420px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) { --img-max-h: clamp(240px, 50vh, 450px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) { --img-max-h: clamp(250px, 54vh, 480px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) { --img-max-h: clamp(250px, 54vh, 480px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) { --img-max-h: clamp(250px, 55vh, 490px); }
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
   transform: translateY(-28px) scale(0.98);
