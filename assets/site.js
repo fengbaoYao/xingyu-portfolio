@@ -326,7 +326,7 @@
     });
   }
 
-  // 9. 专有名词实时过滤（rstack）
+  // 9. 专有名词实时过滤（foremen）
   var gSearch = document.getElementById('glossary-search');
   var gItems = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
   var gCount = document.getElementById('glossary-count');

@@ -1084,7 +1084,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .note-sample figure { margin: 18px 0 0; }
 .note-sample figcaption { font-size: var(--fs-micro); color: var(--muted); margin-top: 6px; }
 
-/* Glossary (rstack) */
+/* Glossary (foremen) */
 .glossary-bar {
   display: flex; align-items: center; gap: 12px; margin: 16px 0;
 }
