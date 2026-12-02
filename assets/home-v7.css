@@ -33,24 +33,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.dark {
-  --bg: #121417;
-  --fg: #EFECE6;
-  --muted: #8E929B;
-  --surface: #1A1D22;
-  --warm: #24201A;
-  --hairline: rgba(239, 236, 230, 0.14);
-  --hairline-strong: rgba(239, 236, 230, 0.32);
-
-  --bg: oklch(0.13 0.01 250);
-  --fg: oklch(0.94 0.01 85);
-  --muted: oklch(0.62 0.01 250);
-  --surface: oklch(0.17 0.012 250);
-  --warm: oklch(0.18 0.018 60);
-  --hairline: color-mix(in oklch, var(--fg) 14%, transparent);
-  --hairline-strong: color-mix(in oklch, var(--fg) 32%, transparent);
-}
-
 html[data-accent="moss"] { --accent: oklch(0.62 0.13 145); }
 html[data-accent="brick"] { --accent: oklch(0.58 0.16 32); }
 html[data-accent="azure"] { --accent: oklch(0.58 0.14 248); }
@@ -88,10 +70,6 @@ body::before {
   opacity: 0.032;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-html.dark body::before {
-  opacity: 0.055;
-  mix-blend-mode: overlay;
 }
 
 ::selection {
@@ -383,16 +361,6 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-/* Fixed Top-Right Theme Button */
-.ys-top-util {
-  position: fixed;
-  top: 19px;
-  right: clamp(16px, 3vw, 24px);
-  z-index: 95;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 .ys-util-btn {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -425,7 +393,6 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   gap: 20px;
   min-height: 30px;
-  padding-right: 98px;
   margin-bottom: clamp(26px, 3.6vw, 44px);
   position: relative;
 }
@@ -514,55 +481,15 @@ h1, h2, h3, h4 {
   cursor: pointer;
 }
 
-/* ---------- YangSir-style 3-Column Editorial Hero Composition ---------- */
+/* ---------- YangSir-style Balanced 2-Column Editorial Hero Composition ---------- */
 .ys-hero-yang {
+  max-width: 980px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(168px, 196px) minmax(0, 1fr) clamp(210px, 22vw, 276px);
-  gap: 28px clamp(20px, 3.2vw, 44px);
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 26vw, 300px);
+  gap: 28px clamp(32px, 5.5vw, 76px);
   align-items: center;
   padding: clamp(24px, 6.5vh, 64px) 0 clamp(24px, 5vh, 48px);
-}
-.ys-hero-rail {
-  align-self: start;
-  padding-top: 12px;
-}
-.ys-rail-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: 14px;
-}
-.ys-rail-head .idx {
-  color: var(--muted);
-}
-.ys-status-table {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.ys-kv-row {
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.5;
-  align-items: baseline;
-}
-.ys-kv-k {
-  color: var(--muted);
-}
-.ys-kv-v {
-  color: var(--fg);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .ys-hero-display {
@@ -720,16 +647,6 @@ h1, h2, h3, h4 {
   letter-spacing: 0.04em;
   color: var(--muted);
   text-align: right;
-}
-html.dark .hero-portrait-stage {
-  background: oklch(0.89 0.012 85);
-  border: 1px solid var(--hairline-strong);
-  border-radius: 4px;
-  padding: 6px;
-}
-html.dark .hero-portrait img {
-  filter: contrast(1.06);
-  mix-blend-mode: multiply;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-portrait img,
@@ -1196,10 +1113,6 @@ html[data-motion="reduced"] .hero-portrait-stage {
   .ys-deck-dots {
     right: -36px;
   }
-}
-html.dark .ys-deck-dots {
-  background: rgba(24, 27, 32, 0.72);
-  border-color: rgba(239, 236, 230, 0.14);
 }
 .ys-deck-dot {
   --dot-accent: var(--accent);
@@ -1726,13 +1639,7 @@ html.dark .ys-deck-dots {
 }
 
 @media (max-width: 860px) {
-  .ys-top-util {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-  }
   .ys-topbar {
-    padding-right: 98px;
     margin-bottom: 28px;
   }
   .menu-btn { display: inline-flex; }

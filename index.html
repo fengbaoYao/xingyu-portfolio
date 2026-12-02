@@ -9,11 +9,9 @@
 (function () {
   try {
     var r = document.documentElement;
-    var t = localStorage.getItem('xy_theme') || 'light';
     var a = localStorage.getItem('xy_accent') || 'moss';
     var m = localStorage.getItem('xy_motion') || 'full';
-    var isDark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (isDark) r.classList.add('dark');
+    r.classList.remove('dark');
     r.setAttribute('data-accent', a);
     r.setAttribute('data-motion', m);
   } catch (e) {}
@@ -24,19 +22,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261202f" rel="stylesheet"/>
-<script defer="" src="assets/site.js?v=20261202f"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261202f"></script>
-<script defer="" src="assets/cursor-fx.js?v=20261202f"></script>
+<link href="assets/home-v7.css?v=20261202g" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=20261202g"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261202g"></script>
+<script defer="" src="assets/cursor-fx.js?v=20261202g"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <div aria-live="polite" class="sr-only" id="live-status"></div>
-
-<!-- Fixed Top-Right Theme Toggle (yangsir.net pattern) -->
-<div class="ys-top-util">
-  <button aria-label="切换浅色或深色主题" class="ys-util-btn" id="ys-theme-btn" type="button">[ light ]</button>
-</div>
 
 <main id="main">
 <span id="top" tabindex="-1"></span>
@@ -56,7 +49,7 @@
           <a href="#judgement">判断</a>
           <a href="#experience">经历</a>
           <a href="#contact">联系</a>
-          <a class="nav-accent" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 ↓</a>
+          <a class="nav-accent" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
         </nav>
         <span aria-hidden="true" class="ys-scroll-pct tabular" id="ys-scroll-pct">000%</span>
         <button aria-controls="primary-nav" aria-expanded="false" class="menu-btn" type="button">菜单</button>
@@ -64,28 +57,6 @@
     </header>
 
     <div class="ys-hero-yang">
-      <aside class="ys-hero-rail">
-        <div class="ys-rail-head">
-          <span class="idx">// status</span>
-          <span>v.2026</span>
-        </div>
-
-        <div class="ys-status-table">
-          <div class="ys-kv-row">
-            <span class="ys-kv-k">status</span>
-            <span class="ys-kv-v"><span aria-hidden="true" class="ys-pulse"></span>building</span>
-          </div>
-          <div class="ys-kv-row">
-            <span class="ys-kv-k">based</span>
-            <span class="ys-kv-v">shenzhen · cn</span>
-          </div>
-          <div class="ys-kv-row">
-            <span class="ys-kv-k">focus</span>
-            <span class="ys-kv-v">fin-ai &amp; agents</span>
-          </div>
-        </div>
-      </aside>
-
       <div class="ys-hero-display">
         <h1 id="hero-title">
           <span class="hero-line-1">Xing</span>
@@ -93,12 +64,12 @@
         </h1>
 
         <p class="ys-hero-tagline">
-          十年金融科技 <span class="ys-hero-hl">AI 产品经理</span> <span class="ys-sep">|</span> Agent &amp; Eval &amp; Fullstack <span class="ys-sep">|</span> FinDesk 作者
+          十年金融科技 <span class="ys-sep">|</span> <span class="ys-hero-hl">产品经理</span> <span class="ys-sep">|</span> 独立设计与开发
         </p>
 
         <div class="ys-hero-links">
           <a class="ul-link ys-hero-link-primary" href="#work">看作品 ↓</a>
-          <a class="ul-link ys-hero-link-muted" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
+          <a class="ul-link ys-hero-link-muted" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
         </div>
       </div>
 
@@ -412,7 +383,7 @@
       <h2 class="ys-contact-title">正在看金融 Agent 产品经理的机会（深圳）。</h2>
 
       <div class="ys-contact-cluster">
-        <a class="ys-contact-pill is-solid" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
+        <a class="ys-contact-pill is-solid" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
         <a class="ys-contact-pill" href="mailto:xingyujeff@gmail.com">邮箱：xingyujeff@gmail.com</a>
         <button class="ys-contact-pill" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
       </div>
@@ -424,7 +395,7 @@
         </div>
         <div>
           <span class="ys-dir-label">RESUME</span>
-          <a class="ys-dir-val ul-link" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
+          <a class="ys-dir-val ul-link" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
         </div>
         <div>
           <span class="ys-dir-label">GITHUB</span>
@@ -450,14 +421,6 @@
     <div class="ys-tweak-head">
       <span>TWEAKS</span>
       <button class="ys-util-btn" id="ys-tweak-close" style="padding:2px 6px;" type="button">×</button>
-    </div>
-    <div class="ys-tweak-group">
-      <span class="ys-tweak-lbl">MODE</span>
-      <div class="ys-seg" role="group">
-        <button aria-pressed="true" data-set-theme="light" type="button">light</button>
-        <button aria-pressed="false" data-set-theme="dark" type="button">dark</button>
-        <button aria-pressed="false" data-set-theme="auto" type="button">auto</button>
-      </div>
     </div>
     <div class="ys-tweak-group">
       <span class="ys-tweak-lbl">ACCENT</span>
