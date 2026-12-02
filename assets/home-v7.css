@@ -878,21 +878,24 @@ html.dark .hero-portrait img {
   background: var(--card-accent);
 }
 
-/* Full-bleed 2:1 edge-to-edge cover image */
+/* Edge-to-edge uncropped cover showcase */
 .ys-deck-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 16 / 10;
   padding: 0;
   margin: 0;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-bottom: 1px solid var(--hairline);
-  background: var(--bg);
+  background: color-mix(in oklch, var(--surface) 70%, var(--bg));
 }
 .ys-deck-viewport img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
 }
@@ -1007,17 +1010,25 @@ html.dark .hero-portrait img {
 }
 
 /* GRID MODE: centered single active showcase + up/down crossfade + vertical right dots */
+.ys-deck[data-mode="grid"] .ys-deck-stage {
+  max-width: 900px;
+}
 .ys-deck[data-mode="grid"] .ys-deck-track {
   position: relative;
   display: block;
   width: 100%;
 }
 .ys-deck[data-mode="grid"] .ys-deck-viewport {
-  height: clamp(220px, 34vh, 340px);
+  height: auto;
   aspect-ratio: auto;
+  max-height: clamp(240px, 43vh, 450px);
 }
 .ys-deck[data-mode="grid"] .ys-deck-viewport img {
-  object-position: center 18%;
+  width: 100%;
+  height: auto;
+  max-height: clamp(240px, 43vh, 450px);
+  object-fit: contain;
+  object-position: center;
 }
 .ys-deck[data-mode="grid"] .ys-win-body {
   padding: 18px 24px 20px;
@@ -1208,10 +1219,10 @@ html.dark .ys-deck-dots {
   display: none;
 }
 .ys-deck[data-mode="stack"] .ys-deck-viewport {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
 }
 .ys-deck[data-mode="stack"] .ys-deck-viewport img {
-  object-position: left center;
+  object-position: center;
 }
 .ys-deck[data-mode="stack"] .ys-win-body {
   padding: 14px 16px 16px;
@@ -1675,7 +1686,18 @@ html.dark .ys-deck-dots {
     position: relative;
   }
   .ys-deck-viewport {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 16 / 10;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-viewport {
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-viewport img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
   }
   .ys-deck-dots {
     display: none;
@@ -1696,7 +1718,7 @@ html.dark .ys-deck-dots {
     gap: 14px;
   }
   .ys-deck[data-mode="stack"] .ys-deck-viewport {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 16 / 10;
   }
   .ys-deck[data-mode="stack"] .ys-deck-card {
     flex: 0 0 82%;
