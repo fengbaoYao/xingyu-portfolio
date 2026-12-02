@@ -135,6 +135,42 @@
     }, { passive: true });
     updatePct();
   }
+
+  /* Hero Portrait Scroll Auto-Swap (suit by default at top -> work when scrolled) */
+  var portraitEl = document.querySelector('.hero-portrait');
+  if (portraitEl) {
+    var portraitTag = document.getElementById('ys-portrait-tag');
+    var SCROLL_THRESHOLD = 36;
+    var setPortraitMode = function (mode) {
+      var next = mode === 'work' ? 'work' : 'suit';
+      if (portraitEl.getAttribute('data-portrait-mode') === next) return;
+      portraitEl.setAttribute('data-portrait-mode', next);
+      if (portraitTag) {
+        portraitTag.textContent = next === 'work' ? '02 · 工作态 · 回顶切正装' : '01 · 正装 · 滚动切工作态';
+      }
+    };
+    var lastScrolledAbove = window.scrollY >= SCROLL_THRESHOLD;
+    setPortraitMode(lastScrolledAbove ? 'work' : 'suit');
+
+    var portraitRaf = false;
+    window.addEventListener('scroll', function () {
+      if (portraitRaf) return;
+      portraitRaf = true;
+      requestAnimationFrame(function () {
+        portraitRaf = false;
+        var scrolled = window.scrollY >= SCROLL_THRESHOLD;
+        if (scrolled !== lastScrolledAbove) {
+          lastScrolledAbove = scrolled;
+          setPortraitMode(scrolled ? 'work' : 'suit');
+        }
+      });
+    }, { passive: true });
+
+    portraitEl.addEventListener('click', function () {
+      var cur = portraitEl.getAttribute('data-portrait-mode') || 'suit';
+      setPortraitMode(cur === 'suit' ? 'work' : 'suit');
+    });
+  }
 })();
 
 /* #work unified 5-project Grid & Fanned Stack controller (global scroll-lock + auto stack↔grid) */

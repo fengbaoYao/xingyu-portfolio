@@ -22,12 +22,12 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="assets/img/favicon.png" rel="icon"/>
-<link as="image" href="assets/img/portrait-work-point-cloud-loose-v2.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261202c" rel="stylesheet"/>
-<script defer="" src="assets/site.js?v=20261202c"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261202c"></script>
-<script defer="" src="assets/cursor-fx.js?v=20261202c"></script>
+<link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
+<link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
+<link href="assets/home-v7.css?v=20261202d" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=20261202d"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261202d"></script>
+<script defer="" src="assets/cursor-fx.js?v=20261202d"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -88,8 +88,12 @@
           </div>
         </div>
 
-        <div class="hero-portrait">
-          <img alt="星宇的点云肖像" fetchpriority="high" height="960" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
+        <div class="hero-portrait" data-portrait-mode="suit">
+          <div class="hero-portrait-stage" title="正装 / 工作状态 · 随页面滚动自动切换">
+            <img alt="星宇的点云肖像（正装版本）" class="portrait-suit" fetchpriority="high" height="1200" src="assets/img/portrait-point-cloud-original-face-v6.webp" width="900"/>
+            <img alt="星宇的点云肖像（工作版本）" class="portrait-work" height="960" loading="eager" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
+          </div>
+          <span aria-live="polite" class="hero-portrait-tag" id="ys-portrait-tag">01 · 正装 · 滚动切工作态</span>
         </div>
       </div>
 

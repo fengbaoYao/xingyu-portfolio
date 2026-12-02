@@ -52,7 +52,7 @@
   --fs-micro: .75rem;
 
   /* Layout */
-  --maxw: 1160px;
+  --maxw: 1180px;
   --pad: clamp(20px, 4.5vw, 48px);
   --radius: 14px;
   --radius-sm: 10px;
@@ -866,7 +866,7 @@ code {
 }
 
 /* Prose column */
-.prose { min-width: 0; max-width: 780px; }
+.prose { min-width: 0; max-width: 960px; }
 .chapter {
   padding-top: clamp(32px, 4.5vw, 52px);
   margin-top: clamp(32px, 4.5vw, 52px);
@@ -2913,14 +2913,14 @@ html.case-entering main {
 }
 
 .fd-mag .fd-mag-hero {
-  max-width: 780px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: clamp(28px, 4vw, 44px) 0 18px;
 }
 .fd-hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr .75fr;
-  gap: 24px;
+  grid-template-columns: 1.32fr .68fr;
+  gap: clamp(24px, 3.5vw, 44px);
   align-items: center;
   margin-bottom: 18px;
 }
@@ -2970,7 +2970,7 @@ html.case-entering main {
   margin-right: 5px;
 }
 .fd-mag .fd-mag-wide {
-  max-width: 780px;
+  max-width: 1060px;
   margin: 28px auto 44px;
 }
 .fd-mag .fd-mag-wide .fig-zoom,
@@ -2991,7 +2991,7 @@ html.case-entering main {
   text-align: left;
 }
 .fd-mag .fd-mag-prose {
-  max-width: 780px;
+  max-width: 960px;
   margin: 0 auto;
 }
 .fd-mag .fd-mag-chapter {
@@ -3024,6 +3024,11 @@ html.case-entering main {
   color: var(--ink-2);
   margin-bottom: 1.2em;
 }
+.fd-mag .fd-mag-chapter > p,
+.fd-mag .fd-mag-chapter > .fd-mag-list,
+.fd-mag .fd-mag-chapter > .fd-mag-quote {
+  max-width: 56em;
+}
 .fd-mag .fd-mag-quote {
   margin: 20px 0;
   padding: 4px 0 4px 20px;
@@ -3034,8 +3039,8 @@ html.case-entering main {
   color: var(--ink);
 }
 .fd-mag .fd-mag-figure {
-  max-width: 780px;
-  margin: 14px auto 20px;
+  max-width: 100%;
+  margin: 18px auto 24px;
 }
 .fd-mag .fd-fig-frame {
   position: relative;
@@ -3107,7 +3112,7 @@ html:has(.case-bar) {
   margin-bottom: 0;
 }
 .fd-mag .fd-try-band {
-  max-width: 780px;
+  max-width: 1040px;
   margin: 40px auto 64px;
   background: transparent;
   border: 0;
@@ -3133,11 +3138,11 @@ html:has(.case-bar) {
   display: block;
 }
 .fd-shot-grid {
-  max-width: 780px;
-  margin: 14px auto 26px;
+  max-width: 1040px;
+  margin: 16px auto 28px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 22px;
 }
 .fd-shot-grid figure {
   margin: 0;
@@ -3265,8 +3270,8 @@ html:has(.case-bar) {
 }
 
 .fd-compare-block {
-  max-width: 780px;
-  margin: 14px auto 8px;
+  max-width: 1040px;
+  margin: 16px auto 10px;
   display: flex;
   flex-direction: column;
   gap: 18px;
