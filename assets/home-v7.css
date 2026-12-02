@@ -700,7 +700,7 @@ html.dark .hero-portrait img {
 
 /* ---------- 01 / work · Unified Centered 5-Project Grid & Fanned Stack Deck ---------- */
 .ys-work-pin {
-  max-width: 1080px;
+  max-width: 1140px;
   margin: 0 auto;
 }
 .ys-work-head {
@@ -1009,9 +1009,9 @@ html.dark .hero-portrait img {
   font-weight: 600;
 }
 
-/* GRID MODE: centered single active showcase + up/down crossfade + vertical right dots */
+/* GRID MODE: enlarged centered single active showcase + up/down crossfade + vertical right dots */
 .ys-deck[data-mode="grid"] .ys-deck-stage {
-  max-width: 900px;
+  max-width: 100%;
 }
 .ys-deck[data-mode="grid"] .ys-deck-track {
   position: relative;
@@ -1021,25 +1021,29 @@ html.dark .hero-portrait img {
 .ys-deck[data-mode="grid"] .ys-deck-viewport {
   height: auto;
   aspect-ratio: auto;
-  max-height: clamp(240px, 43vh, 450px);
+  max-height: none;
+  display: block;
 }
 .ys-deck[data-mode="grid"] .ys-deck-viewport img {
   width: 100%;
   height: auto;
-  max-height: clamp(240px, 43vh, 450px);
-  object-fit: contain;
+  max-height: none;
+  object-fit: cover;
   object-position: center;
+  display: block;
 }
 .ys-deck[data-mode="grid"] .ys-win-body {
-  padding: 18px 24px 20px;
+  padding: 16px 24px 18px;
 }
 .ys-deck[data-mode="grid"] .ys-deck-card {
+  --card-ar: 1.777778;
+  --img-max-h: clamp(260px, 58vh, 590px);
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  margin: auto;
-  width: 100%;
+  margin: 0 auto;
+  width: min(100%, calc(var(--img-max-h) * var(--card-ar)));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1053,6 +1057,26 @@ html.dark .hero-portrait img {
     visibility 0s linear 460ms,
     border-color 220ms var(--ease),
     box-shadow 280ms var(--ease);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) {
+  --card-ar: 2;
+  --img-max-h: clamp(260px, 56vh, 570px);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) {
+  --card-ar: 1.777778;
+  --img-max-h: clamp(260px, 59vh, 600px);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) {
+  --card-ar: 1.777778;
+  --img-max-h: clamp(270px, 63vh, 640px);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) {
+  --card-ar: 1.953177;
+  --img-max-h: clamp(270px, 62vh, 584px);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) {
+  --card-ar: 1.415929;
+  --img-max-h: clamp(270px, 64vh, 650px);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
   transform: translateY(-28px) scale(0.98);
@@ -1075,7 +1099,7 @@ html.dark .hero-portrait img {
 /* Right vertical capsule pagination dots (matches yangsir.net step_8/step_10) */
 .ys-deck-dots {
   position: absolute;
-  right: 16px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
@@ -1089,6 +1113,11 @@ html.dark .hero-portrait img {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(31, 36, 43, 0.10);
+}
+@media (min-width: 1260px) {
+  .ys-deck-dots {
+    right: -36px;
+  }
 }
 html.dark .ys-deck-dots {
   background: rgba(24, 27, 32, 0.72);
@@ -1675,6 +1704,9 @@ html.dark .ys-deck-dots {
   .ys-deck[data-mode="grid"] .ys-deck-track {
     position: relative;
     display: block;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-card {
+    width: 100%;
   }
   .ys-deck[data-mode="grid"] .ys-deck-card:not(.is-active) {
     position: absolute;

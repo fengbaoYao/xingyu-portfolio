@@ -204,7 +204,13 @@
 
   modeBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setMode(btn.getAttribute('data-work-mode') || 'grid');
+      var nextMode = btn.getAttribute('data-work-mode') || 'grid';
+      setMode(nextMode);
+      if (nextMode === 'grid') {
+        requestAnimationFrame(function () {
+          centerStageInViewport(true);
+        });
+      }
     });
   });
 
