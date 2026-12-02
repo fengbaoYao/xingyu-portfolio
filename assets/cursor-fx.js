@@ -31,7 +31,7 @@
 
   function isModalOpen() {
     var lb = document.getElementById('lightbox');
-    return document.documentElement.classList.contains('modal-open') || (lb && lb.classList.contains('open'));
+    return document.documentElement.getAttribute('data-motion') === 'reduced' || document.documentElement.classList.contains('modal-open') || (lb && lb.classList.contains('open'));
   }
 
   // 1. 鼠标拖尾（距离 + 时间双重节流）

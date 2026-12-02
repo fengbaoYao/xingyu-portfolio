@@ -152,17 +152,18 @@
   if (!cards.length) return;
 
   var isMobile = function () { return window.innerWidth <= 860; };
+  var pinEl = deck.closest('.ys-work-pin') || deck;
   var activeIdx = 0;
   var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'stack');
   var lastSwitchTs = 0;
-  var COOLDOWN = 580;
-  var BIG_DELTA = 100;       // single big wheel tick -> scroll page
-  var BURST_DELTA = 220;     // rapid cumulative scroll -> scroll page
+  var COOLDOWN = 540;
+  var BIG_DELTA = 92;        // single big wheel tick -> scroll page normally
+  var BURST_DELTA = 210;     // fast cumulative flick -> scroll page normally
   var BURST_WINDOW = 160;
   var burstSum = 0;
   var burstStartTs = 0;
-  var bypassUntil = 0;       // inertia guard after a big scroll
-  var touchStartY = null;
+  var bypassUntil = 0;       // inertia guard after big wheel flick
+  var centerTimer = 0;
 
   var pad2 = function (n) {
     return n < 10 ? '0' + n : String(n);
@@ -224,7 +225,26 @@
     });
   }
 
-  // Click card surface in stack mode to expand that card in grid mode
+  var centerStageInViewport = function (smooth) {
+    if (isMobile() || !pinEl) return;
+    var r = pinEl.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var pinCenter = r.top + r.height / 2;
+    var offset = pinCenter - vh / 2;
+    if (Math.abs(offset) < 8) return;
+    var targetY = Math.max(0, window.scrollY + offset);
+    window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+  };
+
+  var isStageLocked = function () {
+    if (!pinEl || isMobile()) return false;
+    var r = pinEl.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var center = r.top + r.height / 2;
+    return Math.abs(center - vh / 2) < vh * 0.40;
+  };
+
+  // Click card surface in stack mode to expand that card in grid mode and center it
   cards.forEach(function (card, i) {
     card.addEventListener('click', function (e) {
       if (curMode !== 'stack') return;
@@ -232,8 +252,64 @@
       e.preventDefault();
       setActive(i, 'down');
       setMode('grid');
+      requestAnimationFrame(function () {
+        centerStageInViewport(true);
+      });
     });
   });
+
+  // Gentle scroll inside #work locks viewport center while stepping cards;
+  // large wheel flicks bypass lock and scroll the page freely.
+  window.addEventListener('wheel', function (e) {
+    if (!isStageLocked()) return;
+    if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+    var now = performance.now();
+    var absDy = Math.abs(e.deltaY);
+
+    if (now - burstStartTs > BURST_WINDOW) {
+      burstStartTs = now;
+      burstSum = 0;
+    }
+    burstSum += absDy;
+
+    if (absDy >= BIG_DELTA || burstSum >= BURST_DELTA || now < bypassUntil) {
+      bypassUntil = now + 700;
+      return;
+    }
+
+    var goingDown = e.deltaY > 0;
+
+    if (curMode === 'stack') {
+      if (!goingDown) return; // scrolling up from stack releases to Hero
+      e.preventDefault();
+      if (now - lastSwitchTs < COOLDOWN) return;
+      lastSwitchTs = now;
+      setActive(0, 'down');
+      setMode('grid');
+      requestAnimationFrame(function () { centerStageInViewport(true); });
+      return;
+    }
+
+    // curMode === 'grid'
+    if (goingDown && activeIdx >= cards.length - 1) {
+      return; // after last card, gentle scroll down releases to 02 / judgement
+    }
+
+    e.preventDefault();
+    clearTimeout(centerTimer);
+    centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
+
+    if (now - lastSwitchTs < COOLDOWN) return;
+    lastSwitchTs = now;
+
+    if (!goingDown && activeIdx <= 0) {
+      setMode('stack');
+      requestAnimationFrame(function () { centerStageInViewport(true); });
+    } else {
+      setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
+    }
+  }, { passive: false });
 
   var lastViewportMobile = isMobile();
   window.addEventListener('resize', function () {

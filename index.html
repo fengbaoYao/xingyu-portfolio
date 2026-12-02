@@ -27,6 +27,7 @@
 <link href="assets/home-v7.css" rel="stylesheet"/>
 <script defer="" src="assets/site.js"></script>
 <script defer="" src="assets/home-yangsir.js"></script>
+<script defer="" src="assets/cursor-fx.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -62,86 +63,65 @@
       </div>
     </header>
 
-    <div class="ys-grid-12">
-      <!-- Left Rail: // status table -->
-      <aside class="ys-rail">
-        <div class="ys-rail-head">
-          <span class="idx">// status</span>
-          <span>v.2026</span>
-        </div>
+    <div class="ys-hero-centered">
+      <div class="ys-hero-status-bar">
+        <span class="idx">// status · v.2026</span>
+        <span class="ys-hero-status-item"><span aria-hidden="true" class="ys-pulse"></span>金融 Agent 产品经理 · 深圳 · 正在看机会</span>
+      </div>
 
-        <div class="ys-status-table">
-          <div class="ys-kv-row">
-            <span class="ys-kv-k">role</span>
-            <span class="ys-kv-v">金融 Agent 产品经理 · 深圳</span>
-          </div>
-          <div class="ys-kv-row">
-            <span class="ys-kv-k">status</span>
-            <span class="ys-kv-v"><span aria-hidden="true" class="ys-pulse"></span>正在看金融 Agent 产品经理的机会</span>
-          </div>
-        </div>
+      <div class="ys-hero-main">
+        <div class="hero-left">
+          <h1 id="hero-title">
+            <span class="hero-line-1">把大模型做成</span>
+            <span class="hero-line-2">算得清账的金融系统<span aria-hidden="true" class="ys-dot-accent">.</span></span>
+          </h1>
 
-        <div aria-label="关键成果摘要" class="ys-kv-chips">
-          <span><strong>10</strong> 年金融科技</span>
-          <span><strong>1</strong> 个生产全量上线</span>
-          <span><strong>1</strong> 个公开投研 Agent</span>
-          <span><strong>3</strong> 个日用 AI 工具</span>
-        </div>
-      </aside>
-
-      <!-- Right Stage: Oversized Editorial Title + Portrait + 3-Line Bio -->
-      <div class="ys-stage">
-        <div class="ys-hero-main">
-          <div class="hero-left">
-            <h1 id="hero-title">
-              <span class="hero-line-1">把大模型做成</span>
-              <span class="hero-line-2">算得清账的金融系统<span aria-hidden="true" class="ys-dot-accent">.</span></span>
-            </h1>
-
-            <div class="hero-body">
-              <p>我是星宇，在头部财险做了十年金融科技，从写代码做到带团队。</p>
-              <p>主导的理赔影像 AI 分流已全量上线：召回率 <strong>99.63%</strong>，盲抽 <strong>1,650</strong> 张零漏检。</p>
-              <p>业余做了一个能直接打开用的投研 Agent——FinDesk。</p>
-            </div>
-
-            <div class="hero-actions">
-              <a class="cta-primary" href="#work">看作品 ↓</a>
-              <a class="cta-secondary" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
-            </div>
+          <div class="hero-body">
+            <p>我是星宇，在头部财险做了十年金融科技，从写代码做到带团队。</p>
+            <p>主导的理赔影像 AI 分流已全量上线：召回率 <strong>99.63%</strong>，盲抽 <strong>1,650</strong> 张零漏检。</p>
+            <p>业余做了一个能直接打开用的投研 Agent——FinDesk。</p>
           </div>
 
-          <div class="hero-portrait">
-            <img alt="星宇的点云肖像" fetchpriority="high" height="960" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
+          <div class="hero-actions">
+            <a class="cta-primary" href="#work">看作品 ↓</a>
+            <a class="cta-secondary" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
           </div>
         </div>
+
+        <div class="hero-portrait">
+          <img alt="星宇的点云肖像" fetchpriority="high" height="960" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
+        </div>
+      </div>
+
+      <div aria-label="关键成果摘要" class="ys-kv-chips-row">
+        <span><strong>10</strong> 年金融科技一线经验</span>
+        <span><strong>1</strong> 个生产全量上线项目</span>
+        <span><strong>1</strong> 个公开可试用投研 Agent</span>
+        <span><strong>3</strong> 个日用 AI 工程工具</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 01 / WORK · UNIFIED 5-PROJECT GRID & FANNED STACK ============ -->
+<!-- ============ 01 / WORK · CENTERED 5-PROJECT GRID & FANNED STACK ============ -->
 <section class="ys-section" id="work">
   <div class="ys-wrap">
-    <div class="ys-grid-12">
-      <aside class="ys-rail">
-        <div class="ys-rail-head">
-          <span class="idx">01 / work</span>
-          <span>5 件</span>
-        </div>
-        <p class="ys-rail-copy">两个核心项目（公开可试用的投研 Agent 与公司生产全量上线的视觉分流），外加三个日常在跑的 AI 工程实验。</p>
-      </aside>
+    <div class="ys-work-pin">
+      <div class="ys-sec-top">
+        <span class="idx">01 / work · 5 件</span>
+        <span class="ys-sec-note">两个核心项目（公开可试用的投研 Agent 与公司生产全量上线的视觉分流），外加三个日常在跑的 AI 工程实验</span>
+      </div>
 
-      <div class="ys-stage">
-        <h2 class="ys-sec-h2">代表<span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
-
-        <div class="ys-deck" data-dir="down" data-mode="stack" tabindex="0">
+      <div class="ys-deck" data-dir="down" data-mode="stack" tabindex="0">
+        <div class="ys-work-head">
+          <h2 class="ys-sec-h2">代表<span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
           <div class="ys-work-modebar">
             <div class="ys-mode-controls">
               <span>mode ·</span>
               <button aria-pressed="false" class="ys-mode-btn" data-work-mode="grid" type="button">grid</button>
               <span>/</span>
               <button aria-pressed="true" class="ys-mode-btn" data-work-mode="stack" type="button">stack</button>
-              <span class="ys-mode-hint">· click to switch · or scroll ↑/↓</span>
+              <span class="ys-mode-hint">· 点击扇卡展开 · 轻拨滚轮居中切换 · 大步距滚轮直接翻页</span>
             </div>
             <div class="ys-grid-nav">
               <span class="ys-deck-counter tabular" id="ys-deck-counter">01 / 05</span>
@@ -149,8 +129,9 @@
               <button aria-label="下一个作品" class="ys-arrow-btn" data-deck-next="" type="button">→</button>
             </div>
           </div>
+        </div>
 
-          <div class="ys-deck-stage">
+        <div class="ys-deck-stage">
             <div class="ys-deck-track">
               <!-- Card 01: FinDesk -->
               <article class="ys-deck-card is-active" data-accent-tone="green">
@@ -310,8 +291,7 @@
             </div>
           </div>
 
-          <p class="ys-stack-note">点击任意扇形卡片展开该作品详情，或点击标题 / 链接直接进入复盘</p>
-        </div>
+        <p class="ys-stack-note">点击任意扇形卡片展开该作品详情，或点击标题 / 链接直接进入复盘</p>
       </div>
     </div>
   </div>
@@ -320,101 +300,92 @@
 <!-- ============ 02 / JUDGEMENT · WARM SURFACE BAND ============ -->
 <section class="ys-section ys-section-warm" id="judgement">
   <div class="ys-wrap">
-    <div class="ys-grid-12">
-      <aside class="ys-rail">
-        <div class="ys-rail-head">
-          <span class="idx">02 / judgement</span>
-          <span>5 条原则</span>
-        </div>
-      </aside>
+    <div class="ys-sec-top">
+      <span class="idx">02 / judgement · 5 条原则</span>
+      <span class="ys-sec-note">从金融科技生产系统与独立 AI 项目里沉淀下来的判断方法</span>
+    </div>
 
-      <div class="ys-stage">
-        <h2 class="ys-sec-h2">我怎么<span class="ys-muted">判断</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+    <div class="ys-center-block">
+      <h2 class="ys-sec-h2">我怎么<span class="ys-muted">判断</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
 
-        <ul class="judgement-list">
-          <li>
-            <span class="ys-j-idx">01</span>
-            <span class="judgement-claim">什么交给 Agent，什么留给代码和按钮</span>
-            <a class="judgement-link" href="cases/financial-bot.html#architecture">FinDesk →</a>
-          </li>
-          <li>
-            <span class="ys-j-idx">02</span>
-            <span class="judgement-claim">错误代价不对称，指标就要跟着改</span>
-            <a class="judgement-link" href="cases/image-routing.html#analysis">理赔影像分流 →</a>
-          </li>
-          <li>
-            <span class="ys-j-idx">03</span>
-            <span class="judgement-claim">数字交代码、缺失直说，用三层隔离集真测幻觉</span>
-            <a class="judgement-link" href="cases/financial-bot.html#eval">FinDesk 评测验证 →</a>
-          </li>
-          <li>
-            <span class="ys-j-idx">04</span>
-            <span class="judgement-claim">核心路径必须能脱离 AI 走通</span>
-            <a class="judgement-link" href="cases/court-diary.html#decisions">Court Diary →</a>
-          </li>
-          <li>
-            <span class="ys-j-idx">05</span>
-            <span class="judgement-claim">数字变差了也照实记账</span>
-            <a class="judgement-link" href="cases/foremen/index.html#results">foremen →</a>
-          </li>
-        </ul>
-      </div>
+      <ul class="judgement-list">
+        <li>
+          <span class="ys-j-idx">01</span>
+          <span class="judgement-claim">什么交给 Agent，什么留给代码和按钮</span>
+          <a class="judgement-link" href="cases/financial-bot.html#architecture">FinDesk →</a>
+        </li>
+        <li>
+          <span class="ys-j-idx">02</span>
+          <span class="judgement-claim">错误代价不对称，指标就要跟着改</span>
+          <a class="judgement-link" href="cases/image-routing.html#analysis">理赔影像分流 →</a>
+        </li>
+        <li>
+          <span class="ys-j-idx">03</span>
+          <span class="judgement-claim">数字交代码、缺失直说，用三层隔离集真测幻觉</span>
+          <a class="judgement-link" href="cases/financial-bot.html#eval">FinDesk 评测验证 →</a>
+        </li>
+        <li>
+          <span class="ys-j-idx">04</span>
+          <span class="judgement-claim">核心路径必须能脱离 AI 走通</span>
+          <a class="judgement-link" href="cases/court-diary.html#decisions">Court Diary →</a>
+        </li>
+        <li>
+          <span class="ys-j-idx">05</span>
+          <span class="judgement-claim">数字变差了也照实记账</span>
+          <a class="judgement-link" href="cases/foremen/index.html#results">foremen →</a>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ============ 03 / EXPERIENCE · 3-COLUMN CARDS (INVERTED CURRENT ROLE) ============ -->
+<!-- ============ 03 / EXPERIENCE · 3-COLUMN CARDS ============ -->
 <section class="ys-section" id="experience">
   <div class="ys-wrap">
-    <div class="ys-grid-12">
-      <aside class="ys-rail">
-        <div class="ys-rail-head">
-          <span class="idx">03 / experience</span>
-          <span>10 年</span>
+    <div class="ys-sec-top">
+      <span class="idx">03 / experience · 10 年</span>
+      <span class="ys-sec-note">头部财险深圳分公司 · 开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</span>
+    </div>
+
+    <div class="ys-center-block">
+      <h2 class="ys-sec-h2">工作<span class="ys-muted">经历</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+
+      <div class="ys-exp-head">
+        <div>
+          <h3>头部财险深圳分公司</h3>
+          <p class="career-track">开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</p>
         </div>
-        <p class="ys-rail-copy">头部财险深圳分公司<br/>开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</p>
-      </aside>
-
-      <div class="ys-stage">
-        <h2 class="ys-sec-h2">工作<span class="ys-muted">经历</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
-
-        <div class="ys-exp-head">
-          <div>
-            <h3>头部财险深圳分公司</h3>
-            <p class="career-track">开发负责人 → 管理类应用团队负责人 → 金融科技部二级主管</p>
-          </div>
-          <span class="company-span"><strong>2016.08</strong> 至今（<strong>10</strong> 年）</span>
-        </div>
-
-        <ol class="ys-exp-grid">
-          <li class="ys-exp-card is-current">
-            <div class="ys-exp-card-top">
-              <span>01</span>
-              <span>2024.01 至今</span>
-            </div>
-            <h4>金融科技部二级主管 / 运营条线负责人</h4>
-            <p>统筹运营核心系统与 AI 项目立项、评审与验收；主导理赔影像智能分流全量上线，并落地 RPA 自动派单，<strong>3</strong> 名调度员管住约 <strong>200</strong> 名一线查勘理赔人员，释放 <strong>2</strong> 名调度人力转岗。</p>
-          </li>
-
-          <li class="ys-exp-card">
-            <div class="ys-exp-card-top">
-              <span>02</span>
-              <span>2020.01 – 2024.01</span>
-            </div>
-            <h4>管理类应用团队负责人</h4>
-            <p>带队重构核心微信业务平台与理赔外派工单系统，平台年服务约 <strong>20 万</strong>人次、承载约 <strong>98%</strong> 线上出单链路。</p>
-          </li>
-
-          <li class="ys-exp-card">
-            <div class="ys-exp-card-top">
-              <span>03</span>
-              <span>2016.08 – 2020.01</span>
-            </div>
-            <h4>开发负责人 / 综合运维</h4>
-            <p>负责核心支付与开放对接平台研发运维，沉淀 <strong>8</strong> 类标准接口契约，年均支撑约 <strong>80</strong> 个合作项目、累计接入约 <strong>160</strong> 家机构。</p>
-          </li>
-        </ol>
+        <span class="company-span"><strong>2016.08</strong> 至今（<strong>10</strong> 年）</span>
       </div>
+
+      <ol class="ys-exp-grid">
+        <li class="ys-exp-card is-current">
+          <div class="ys-exp-card-top">
+            <span>01</span>
+            <span>2024.01 至今</span>
+          </div>
+          <h4>金融科技部二级主管 / 运营条线负责人</h4>
+          <p>统筹运营核心系统与 AI 项目立项、评审与验收；主导理赔影像智能分流全量上线，并落地 RPA 自动派单，<strong>3</strong> 名调度员管住约 <strong>200</strong> 名一线查勘理赔人员，释放 <strong>2</strong> 名调度人力转岗。</p>
+        </li>
+
+        <li class="ys-exp-card">
+          <div class="ys-exp-card-top">
+            <span>02</span>
+            <span>2020.01 – 2024.01</span>
+          </div>
+          <h4>管理类应用团队负责人</h4>
+          <p>带队重构核心微信业务平台与理赔外派工单系统，平台年服务约 <strong>20 万</strong>人次、承载约 <strong>98%</strong> 线上出单链路。</p>
+        </li>
+
+        <li class="ys-exp-card">
+          <div class="ys-exp-card-top">
+            <span>03</span>
+            <span>2016.08 – 2020.01</span>
+          </div>
+          <h4>开发负责人 / 综合运维</h4>
+          <p>负责核心支付与开放对接平台研发运维，沉淀 <strong>8</strong> 类标准接口契约，年均支撑约 <strong>80</strong> 个合作项目、累计接入约 <strong>160</strong> 家机构。</p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -422,36 +393,32 @@
 <!-- ============ 04 / CONTACT ============ -->
 <section class="ys-section" id="contact">
   <div class="ys-wrap">
-    <div class="ys-grid-12">
-      <aside class="ys-rail">
-        <div class="ys-rail-head">
-          <span class="idx">04 / contact</span>
-          <span>open</span>
+    <div class="ys-sec-top">
+      <span class="idx">04 / contact · open</span>
+      <span class="ys-sec-note">深圳 · 金融 Agent 产品经理</span>
+    </div>
+
+    <div class="ys-center-block ys-contact-center">
+      <h2 class="ys-contact-title">正在看金融 Agent 产品经理的机会（深圳）。</h2>
+
+      <div class="ys-contact-cluster">
+        <a class="ys-contact-pill is-solid" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
+        <a class="ys-contact-pill" href="mailto:xingyujeff@gmail.com">邮箱：xingyujeff@gmail.com</a>
+        <button class="ys-contact-pill" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
+      </div>
+
+      <div class="ys-dir-grid">
+        <div>
+          <span class="ys-dir-label">EMAIL</span>
+          <a class="ys-dir-val ul-link" href="mailto:xingyujeff@gmail.com">xingyujeff@gmail.com</a>
         </div>
-      </aside>
-
-      <div class="ys-stage">
-        <h2 class="ys-contact-title">正在看金融 Agent 产品经理的机会（深圳）。</h2>
-
-        <div class="ys-contact-cluster">
-          <a class="ys-contact-pill is-solid" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
-          <a class="ys-contact-pill" href="mailto:xingyujeff@gmail.com">邮箱：xingyujeff@gmail.com</a>
-          <button class="ys-contact-pill" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
+        <div>
+          <span class="ys-dir-label">RESUME</span>
+          <a class="ys-dir-val ul-link" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
         </div>
-
-        <div class="ys-dir-grid">
-          <div>
-            <span class="ys-dir-label">EMAIL</span>
-            <a class="ys-dir-val ul-link" href="mailto:xingyujeff@gmail.com">xingyujeff@gmail.com</a>
-          </div>
-          <div>
-            <span class="ys-dir-label">RESUME</span>
-            <a class="ys-dir-val ul-link" download="星宇-金融Agent产品经理-简历.pdf" href="assets/xingyu-resume.pdf">下载简历 PDF ↓</a>
-          </div>
-          <div>
-            <span class="ys-dir-label">GITHUB</span>
-            <a class="ys-dir-val ul-link" href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" target="_blank">GitHub：作品源码 ↗</a>
-          </div>
+        <div>
+          <span class="ys-dir-label">GITHUB</span>
+          <a class="ys-dir-val ul-link" href="https://github.com/fengbaoYao/xingyu-portfolio" rel="noopener" target="_blank">GitHub：作品源码 ↗</a>
         </div>
       </div>
     </div>
