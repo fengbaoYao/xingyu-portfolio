@@ -341,3 +341,24 @@
 
   setMode(curMode);
 })();
+
+/* #judgement expandable principle cards accordion */
+(function () {
+  var list = document.querySelector('[data-judgement-accordion]');
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll('.ys-j-item'));
+
+  items.forEach(function (item) {
+    var btn = item.querySelector('.ys-j-trigger');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var willOpen = !item.classList.contains('is-open');
+      items.forEach(function (other) {
+        var open = other === item && willOpen;
+        other.classList.toggle('is-open', open);
+        var ob = other.querySelector('.ys-j-trigger');
+        if (ob) ob.setAttribute('aria-expanded', String(open));
+      });
+    });
+  });
+})();

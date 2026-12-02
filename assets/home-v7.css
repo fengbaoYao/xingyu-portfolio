@@ -483,13 +483,41 @@ h1, h2, h3, h4 {
 
 /* ---------- YangSir-style Balanced 2-Column Editorial Hero Composition ---------- */
 .ys-hero-yang {
-  max-width: 980px;
+  max-width: 860px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(230px, 26vw, 300px);
-  gap: 28px clamp(32px, 5.5vw, 76px);
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 340px);
+  gap: 24px clamp(24px, 4vw, 52px);
   align-items: center;
-  padding: clamp(24px, 6.5vh, 64px) 0 clamp(24px, 5vh, 48px);
+  padding: clamp(22px, 5.5vh, 52px) 0 clamp(26px, 4.5vh, 44px);
+}
+.ys-hero-footbar {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.ys-hero-foot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.ys-hero-foot-item.is-strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+.ys-hero-foot-dot {
+  color: var(--hairline-strong);
 }
 
 .ys-hero-display {
@@ -1282,55 +1310,130 @@ html[data-motion="reduced"] .hero-portrait-stage {
   display: block;
 }
 
-/* ---------- 03 / judgement · Warm Band Ledger ---------- */
+/* ---------- 02 / judgement · Expandable Editorial Principle Cards ---------- */
 .judgement-list {
   list-style: none;
   margin: 26px 0 0;
   padding: 0;
   border-top: 1px solid var(--hairline);
 }
-.judgement-list li {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 10px 20px;
-  padding: 18px 0;
+.ys-j-item {
   border-bottom: 1px solid var(--hairline);
+  transition: background-color 260ms var(--ease), border-color 260ms var(--ease), margin 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.ys-j-item.is-open {
+  background: var(--bg);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  margin: 14px 0;
+  box-shadow: 0 18px 36px -24px color-mix(in oklch, var(--fg) 22%, transparent);
+}
+.ys-j-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 24px;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 20px 6px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: padding 280ms var(--ease);
+}
+.ys-j-item.is-open .ys-j-trigger {
+  padding: 22px 24px 12px;
+}
+.ys-j-trigger:hover .judgement-claim {
+  color: var(--accent);
 }
 .ys-j-idx {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
 }
+.ys-j-item.is-open .ys-j-idx {
+  color: var(--accent);
+  font-weight: 500;
+}
 .judgement-claim {
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 1rem + 0.65vw, 1.55rem);
+  font-size: clamp(1.18rem, 0.98rem + 0.62vw, 1.52rem);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--fg);
+  transition: color 180ms var(--ease);
 }
-.judgement-link {
-  position: relative;
+.ys-j-tag {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent);
-  text-decoration: none;
-  padding-bottom: 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
   white-space: nowrap;
 }
-.judgement-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 220ms var(--ease);
+.ys-j-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 280ms var(--ease), color 180ms var(--ease);
 }
-.judgement-link:hover::after { transform: scaleX(1); }
+.ys-j-item.is-open .ys-j-plus {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+.ys-j-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 340ms var(--ease), opacity 260ms var(--ease);
+}
+.ys-j-item.is-open .ys-j-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ys-j-panel-inner {
+  overflow: hidden;
+}
+.ys-j-card {
+  padding: 6px 28px 26px 82px;
+}
+.ys-j-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.ys-j-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: color-mix(in oklch, var(--fg) 84%, var(--bg));
+  max-width: 56em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ys-j-item,
+  .ys-j-panel,
+  .ys-j-plus,
+  .ys-j-trigger {
+    transition: none;
+  }
+}
+html[data-motion="reduced"] .ys-j-item,
+html[data-motion="reduced"] .ys-j-panel,
+html[data-motion="reduced"] .ys-j-plus,
+html[data-motion="reduced"] .ys-j-trigger {
+  transition: none;
+}
 
 /* ---------- 04 / experience · 3-Column Progression Cards (with inverted hero card) ---------- */
 .ys-exp-head {
@@ -1752,12 +1855,23 @@ html[data-motion="reduced"] .hero-portrait-stage {
   .ys-deck[data-mode="stack"] .ys-deck-card:not(:first-child) {
     margin-left: 0;
   }
-  .judgement-list li {
-    grid-template-columns: 32px minmax(0, 1fr);
+  .ys-hero-footbar {
+    justify-content: flex-start;
+    gap: 6px 10px;
   }
-  .judgement-link {
-    grid-column: 2;
-    justify-self: start;
+  .ys-j-trigger {
+    grid-template-columns: 30px minmax(0, 1fr) 22px;
+    gap: 8px 12px;
+    padding: 16px 4px;
+  }
+  .ys-j-item.is-open .ys-j-trigger {
+    padding: 18px 16px 10px;
+  }
+  .ys-j-tag {
+    display: none;
+  }
+  .ys-j-card {
+    padding: 4px 16px 20px 16px;
   }
 }
 

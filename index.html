@@ -22,10 +22,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261202g" rel="stylesheet"/>
-<script defer="" src="assets/site.js?v=20261202g"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261202g"></script>
-<script defer="" src="assets/cursor-fx.js?v=20261202g"></script>
+<link href="assets/home-v7.css?v=20261202h" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=20261202h"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261202h"></script>
+<script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -80,6 +80,16 @@
         </div>
         <span aria-live="polite" class="hero-portrait-tag" id="ys-portrait-tag">01 · 正装 · 滚动切工作态</span>
       </div>
+    </div>
+
+    <div aria-label="关键坐标" class="ys-hero-footbar">
+      <span class="ys-hero-foot-item is-strong"><span aria-hidden="true" class="ys-pulse"></span>深圳 · 金融 AI 产品经理</span>
+      <span aria-hidden="true" class="ys-hero-foot-dot">·</span>
+      <span class="ys-hero-foot-item">10 年金融科技</span>
+      <span aria-hidden="true" class="ys-hero-foot-dot">·</span>
+      <span class="ys-hero-foot-item">独立设计与开发</span>
+      <span aria-hidden="true" class="ys-hero-foot-dot">·</span>
+      <span class="ys-hero-foot-item">Agent 工具开发</span>
     </div>
   </div>
 </section>
@@ -283,37 +293,96 @@
   <div class="ys-wrap">
     <div class="ys-sec-top">
       <span class="idx">02 / judgement · 5 条原则</span>
-      <span class="ys-sec-note">从金融科技生产系统与独立 AI 项目里沉淀下来的判断方法</span>
+      <span class="ys-sec-note">面向概率型系统与严肃业务沉淀下来的 AI 产品思考，点击标题展开</span>
     </div>
 
     <div class="ys-center-block">
       <h2 class="ys-sec-h2">我怎么<span class="ys-muted">判断</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
 
-      <ul class="judgement-list">
-        <li>
-          <span class="ys-j-idx">01</span>
-          <span class="judgement-claim">什么交给 Agent，什么留给代码和按钮</span>
-          <a class="judgement-link" href="cases/financial-bot.html#architecture">FinDesk →</a>
+      <ul class="judgement-list" data-judgement-accordion="">
+        <li class="ys-j-item is-open">
+          <button aria-controls="j-panel-1" aria-expanded="true" class="ys-j-trigger" type="button">
+            <span class="ys-j-idx">01</span>
+            <span class="judgement-claim">设计的不是「全自动」，而是可随时拨动的「自治滑块」</span>
+            <span class="ys-j-tag">AUTONOMY SLIDER</span>
+            <span aria-hidden="true" class="ys-j-plus">+</span>
+          </button>
+          <div class="ys-j-panel" id="j-panel-1">
+            <div class="ys-j-panel-inner">
+              <div class="ys-j-card">
+                <span class="ys-j-eyebrow">AUTONOMY SLIDER · 渐进式信任与人机控制权</span>
+                <p>很多 AI 产品一上来就追求「一键全自动」，结果反而把用户推向最糟糕的二选一：要么完全不敢用，要么翻车后彻底失去信任。真正成熟的人机交互不是非黑即白的开关，而是一条连续的「自治滑块」——高频、低风险、可逆的环节让系统自动跑完；涉及核心判断、外部写入或不可逆成本的节点，必须把审批门禁、差异对比与中断权交回给人。用户不是一次性把信任交给 AI 的，而是在一次次「看得见过程、随时能接管」的协作里，自己把滑块往右推。</p>
+              </div>
+            </div>
+          </div>
         </li>
-        <li>
-          <span class="ys-j-idx">02</span>
-          <span class="judgement-claim">错误代价不对称，指标就要跟着改</span>
-          <a class="judgement-link" href="cases/image-routing.html#analysis">理赔影像分流 →</a>
+
+        <li class="ys-j-item">
+          <button aria-controls="j-panel-2" aria-expanded="false" class="ys-j-trigger" type="button">
+            <span class="ys-j-idx">02</span>
+            <span class="judgement-claim">生成变便宜之后，真正的产品壁垒在于「压缩核验成本」</span>
+            <span class="ys-j-tag">VERIFICATION</span>
+            <span aria-hidden="true" class="ys-j-plus">+</span>
+          </button>
+          <div class="ys-j-panel" id="j-panel-2">
+            <div class="ys-j-panel-inner">
+              <div class="ys-j-card">
+                <span class="ys-j-eyebrow">VERIFICATION COST · 信任工程与可追溯性</span>
+                <p>大模型让「生成一段看起来很专业的内容」几乎零成本，却把隐性成本悄悄转嫁给了用户——读完一千字总结，还要花十分钟去查它有没有编造数字、漏掉前提。尤其在金融与专业决策场景，如果用户核对结果的时间超过自己动手做的时间，再流畅的对话也是负效率。因此，AI 产品设计的核心不在于把答案写得多漂亮，而在于把核验路径做到最短：计算交给确定性代码、结论绑定原始出处、缺数时诚实留白，让用户一眼能判真伪，而不是被迫盲信一个黑盒。</p>
+              </div>
+            </div>
+          </div>
         </li>
-        <li>
-          <span class="ys-j-idx">03</span>
-          <span class="judgement-claim">数字交代码、缺失直说，用三层隔离集真测幻觉</span>
-          <a class="judgement-link" href="cases/financial-bot.html#eval">FinDesk 评测验证 →</a>
+
+        <li class="ys-j-item">
+          <button aria-controls="j-panel-3" aria-expanded="false" class="ys-j-trigger" type="button">
+            <span class="ys-j-idx">03</span>
+            <span class="judgement-claim">产品品味不是堆砌能力，而是有意识地「选择约束」</span>
+            <span class="ys-j-tag">PRODUCT TASTE</span>
+            <span aria-hidden="true" class="ys-j-plus">+</span>
+          </button>
+          <div class="ys-j-panel" id="j-panel-3">
+            <div class="ys-j-panel-inner">
+              <div class="ys-j-card">
+                <span class="ys-j-eyebrow">PRODUCT TASTE · 确定性外壳与概率内核的边界</span>
+                <p>当写代码和套壳变得极其廉价，AI 产品的差距不再取决于接了多少模型，而取决于产品品味——也就是克制与取舍的能力。大模型是概率性的，天然擅长开放理解与多步推理，却天生不适合精确算术、固定状态流转和高频重复点击。把万物都塞进聊天框，本质上是懒于思考交互边界。好的设计会主动给自己加约束：该用按钮、看板和代码锁死的地方绝不交给自由生成；该让用户少做一次选择的流程绝不丢出十个选项，用清晰的确定性外壳，去托住概率内核的锋芒。</p>
+              </div>
+            </div>
+          </div>
         </li>
-        <li>
-          <span class="ys-j-idx">04</span>
-          <span class="judgement-claim">核心路径必须能脱离 AI 走通</span>
-          <a class="judgement-link" href="cases/court-diary.html#decisions">Court Diary →</a>
+
+        <li class="ys-j-item">
+          <button aria-controls="j-panel-4" aria-expanded="false" class="ys-j-trigger" type="button">
+            <span class="ys-j-idx">04</span>
+            <span class="judgement-claim">评测不是上线前的质检，而是概率型产品的「活 PRD」</span>
+            <span class="ys-j-tag">EVAL-DRIVEN</span>
+            <span aria-hidden="true" class="ys-j-plus">+</span>
+          </button>
+          <div class="ys-j-panel" id="j-panel-4">
+            <div class="ys-j-panel-inner">
+              <div class="ys-j-card">
+                <span class="ys-j-eyebrow">EVAL-DRIVEN DEVELOPMENT · 错误分析与不对称代价</span>
+                <p>传统软件的 PRD 可以把所有分支写死，但面对概率型系统，靠静态文档和上线前「体感试几句」永远跑不出稳定质量。真正决定 AI 产品上限的，不是调出多华丽的提示词，而是先看真实失败日志、再把错题沉淀成评测集。业务里的漏检与误报代价从不对等，脱离成本结构的「整体准确率」毫无意义；只有先拆清错误代价、确立不可妥协的红线指标，再把每一次线上翻车和指标反弹都变成回归用例，产品才能从玄学碰运气变成可复现的持续爬坡。</p>
+              </div>
+            </div>
+          </div>
         </li>
-        <li>
-          <span class="ys-j-idx">05</span>
-          <span class="judgement-claim">数字变差了也照实记账</span>
-          <a class="judgement-link" href="cases/foremen/index.html#results">foremen →</a>
+
+        <li class="ys-j-item">
+          <button aria-controls="j-panel-5" aria-expanded="false" class="ys-j-trigger" type="button">
+            <span class="ys-j-idx">05</span>
+            <span class="judgement-claim">上下文即架构，且系统必须为「模型失灵」留好退路</span>
+            <span class="ys-j-tag">RESILIENCE</span>
+            <span aria-hidden="true" class="ys-j-plus">+</span>
+          </button>
+          <div class="ys-j-panel" id="j-panel-5">
+            <div class="ys-j-panel-inner">
+              <div class="ys-j-card">
+                <span class="ys-j-eyebrow">CONTEXT &amp; RESILIENCE · 信息隔离与无 AI 降级</span>
+                <p>复杂任务一旦拉长，真正拖垮 Agent 的往往不是底层模型不够聪明，而是上下文信噪比失控——无效日志和历史试错不断滚雪球，注意力被迅速稀释。设计长链路 AI 系统，本质上是在做信息与权限的组织架构：脏探索与主决策隔离，不同风险的操作分权管控；同时永远假设模型在真实环境里会超时、看错、受噪声干扰。AI 应该被设计成效率放大器而不是单点故障源——顺风时它把十步压成一步，逆风失灵时，系统依然能靠确定性兜底体面走完主流程。</p>
+              </div>
+            </div>
+          </div>
         </li>
       </ul>
     </div>
