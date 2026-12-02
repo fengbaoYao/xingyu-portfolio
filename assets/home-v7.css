@@ -1062,30 +1062,30 @@ html.dark .hero-portrait img {
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) {
   --card-ar: 2;
-  --img-max-h: clamp(260px, 56vh, 570px);
+  --img-max-h: clamp(260px, 54vh, 570px);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) {
   --card-ar: 1.777778;
-  --img-max-h: clamp(260px, 59vh, 600px);
+  --img-max-h: clamp(260px, 57vh, 600px);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) {
   --card-ar: 1.777778;
-  --img-max-h: clamp(270px, 63vh, 640px);
+  --img-max-h: clamp(270px, 61vh, 640px);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) {
   --card-ar: 1.953177;
-  --img-max-h: clamp(270px, 62vh, 584px);
+  --img-max-h: clamp(270px, 60vh, 584px);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) {
   --card-ar: 1.415929;
-  --img-max-h: clamp(270px, 64vh, 650px);
+  --img-max-h: clamp(270px, 62vh, 650px);
 }
 @media (max-height: 820px) and (min-width: 861px) {
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) { --img-max-h: clamp(240px, 47vh, 420px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) { --img-max-h: clamp(240px, 50vh, 450px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) { --img-max-h: clamp(250px, 54vh, 480px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) { --img-max-h: clamp(250px, 54vh, 480px); }
-  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) { --img-max-h: clamp(250px, 55vh, 490px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(1) { --img-max-h: clamp(240px, 45vh, 410px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(2) { --img-max-h: clamp(240px, 48vh, 435px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(3) { --img-max-h: clamp(250px, 52vh, 470px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(4) { --img-max-h: clamp(250px, 52vh, 470px); }
+  .ys-deck[data-mode="grid"] .ys-deck-card:nth-child(5) { --img-max-h: clamp(250px, 53vh, 480px); }
 }
 .ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
   transform: translateY(-28px) scale(0.98);
