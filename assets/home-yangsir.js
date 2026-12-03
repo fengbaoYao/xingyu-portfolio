@@ -439,3 +439,131 @@
 
   activate(0);
 })();
+
+/* SplitText & Reveal-on-scroll controller (yangsir.net pattern) */
+(function () {
+  var root = document.documentElement;
+  var reduce = function () {
+    return root.getAttribute('data-motion') === 'reduced' ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  var splitGroups = Array.prototype.slice.call(document.querySelectorAll('[data-split-group]'));
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.ys-reveal'));
+
+  var revealSplit = function (group) {
+    if (group.dataset.splitDone === '1') return;
+    group.dataset.splitDone = '1';
+    var lines = group.querySelectorAll('.split-line');
+    lines.forEach(function (line, i) {
+      setTimeout(function () {
+        line.classList.add('in');
+        setTimeout(function () {
+          line.classList.add('is-settled');
+        }, 950);
+      }, i * 110);
+    });
+  };
+
+  var revealBox = function (el) {
+    if (el.dataset.revealDone === '1') return;
+    el.dataset.revealDone = '1';
+    var delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+    setTimeout(function () {
+      el.classList.add('in');
+    }, delay);
+  };
+
+  var revealAllImmediate = function () {
+    splitGroups.forEach(function (g) {
+      g.dataset.splitDone = '1';
+      g.querySelectorAll('.split-line').forEach(function (l) {
+        l.classList.add('in', 'is-settled');
+      });
+    });
+    reveals.forEach(function (el) {
+      el.dataset.revealDone = '1';
+      el.classList.add('in');
+    });
+  };
+
+  if (reduce() || !('IntersectionObserver' in window)) {
+    revealAllImmediate();
+    return;
+  }
+
+  var checkVisibleOrPassed = function () {
+    var vh = window.innerHeight || 900;
+    var remaining = 0;
+    splitGroups.forEach(function (g) {
+      if (g.dataset.splitDone === '1') return;
+      var r = g.getBoundingClientRect();
+      if (r.top < vh * 0.95) {
+        revealSplit(g);
+        ioSplit.unobserve(g);
+      } else {
+        remaining++;
+      }
+    });
+    reveals.forEach(function (el) {
+      if (el.dataset.revealDone === '1') return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.95) {
+        revealBox(el);
+        ioRev.unobserve(el);
+      } else {
+        remaining++;
+      }
+    });
+    if (remaining === 0) {
+      window.removeEventListener('scroll', onScrollReveal);
+    }
+  };
+
+  var ioSplit = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        revealSplit(en.target);
+        ioSplit.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.06 });
+
+  splitGroups.forEach(function (g) {
+    ioSplit.observe(g);
+  });
+
+  var ioRev = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        revealBox(en.target);
+        ioRev.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.04 });
+
+  reveals.forEach(function (el) {
+    ioRev.observe(el);
+  });
+
+  var scrollRaf = false;
+  var onScrollReveal = function () {
+    if (scrollRaf) return;
+    scrollRaf = true;
+    requestAnimationFrame(function () {
+      scrollRaf = false;
+      checkVisibleOrPassed();
+    });
+  };
+  window.addEventListener('scroll', onScrollReveal, { passive: true });
+  checkVisibleOrPassed();
+
+  // If user toggles motion=reduced via [ tweak ], ensure everything is visible
+  document.querySelectorAll('[data-set-motion]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('data-set-motion') === 'reduced') {
+        revealAllImmediate();
+      }
+    });
+  });
+})();

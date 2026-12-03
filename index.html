@@ -27,6 +27,9 @@
     r.classList.remove('dark');
     r.setAttribute('data-accent', a);
     r.setAttribute('data-motion', m);
+    if (m !== 'reduced' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      r.classList.add('ys-anim');
+    }
   } catch (e) {}
 })();
 </script>
@@ -35,9 +38,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261203e" rel="stylesheet"/>
+<link href="assets/home-v7.css?v=20261203f" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=20261202h"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261203d"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261203e"></script>
 <script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
@@ -71,9 +74,9 @@
 
     <div class="ys-hero-yang">
       <div class="ys-hero-display">
-        <h1 aria-label="Xing yu." id="hero-title">
-          <span class="hero-line-1 hov-name"><span class="hov-letter" style="transition-delay:0ms">X</span><span class="hov-letter" style="transition-delay:8ms">i</span><span class="hov-letter" style="transition-delay:16ms">n</span><span class="hov-letter" style="transition-delay:24ms">g</span></span>
-          <span class="hero-line-2 hov-name"><em><span class="hov-letter" style="transition-delay:32ms">y</span><span class="hov-letter" style="transition-delay:40ms">u</span></em><span aria-hidden="true" class="ys-dot-accent hov-letter" style="transition-delay:48ms">.</span></span>
+        <h1 aria-label="Xing yu." data-split-group="" id="hero-title">
+          <span class="hero-line-1 hov-name"><span class="split-line"><span><span class="hov-letter" style="transition-delay:0ms">X</span><span class="hov-letter" style="transition-delay:8ms">i</span><span class="hov-letter" style="transition-delay:16ms">n</span><span class="hov-letter" style="transition-delay:24ms">g</span></span></span></span>
+          <span class="hero-line-2 hov-name"><span class="split-line"><span><em><span class="hov-letter" style="transition-delay:32ms">y</span><span class="hov-letter" style="transition-delay:40ms">u</span></em><span aria-hidden="true" class="ys-dot-accent hov-letter" style="transition-delay:48ms">.</span></span></span></span>
         </h1>
 
         <p class="ys-hero-tagline">
@@ -110,7 +113,7 @@
 <!-- ============ 01 / WORK · CENTERED 5-PROJECT GRID & FANNED STACK ============ -->
 <section class="ys-section" id="work">
   <div class="ys-wrap">
-    <div class="ys-sec-top ys-work-top">
+    <div class="ys-sec-top ys-work-top ys-reveal">
       <span class="idx">01 / work · 5 件</span>
       <span class="ys-sec-note">两个核心项目（公开可试用的投研 Agent 与公司生产全量上线的视觉分流），外加三个日常在跑的 AI 工程实验</span>
     </div>
@@ -118,7 +121,7 @@
     <div class="ys-work-pin">
       <div class="ys-deck" data-dir="down" data-mode="stack" tabindex="0">
         <div class="ys-work-head">
-          <h2 class="ys-sec-h2">代表<span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+          <h2 class="ys-sec-h2" data-split-group=""><span class="split-line"><span>代表</span></span><span class="split-line"><span><span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></span></span></h2>
           <div class="ys-work-modebar">
             <div class="ys-mode-controls">
               <span>mode ·</span>
@@ -320,7 +323,7 @@
       </div>
     </div>
 
-    <a aria-label="2026 AI 工具年度回顾：追新，试用，留下" class="ys-annual-entry" href="cases/agent-year.html">
+    <a aria-label="2026 AI 工具年度回顾：追新，试用，留下" class="ys-annual-entry ys-reveal" data-reveal-delay="80" href="cases/agent-year.html">
       <div>
         <div class="ys-annual-meta">
           <span class="ys-annual-badge">ANNUAL LEDGER · 2026</span>
@@ -359,16 +362,16 @@
 <!-- ============ 02 / JUDGEMENT · WARM SURFACE BAND ============ -->
 <section class="ys-section ys-section-warm" id="judgement">
   <div class="ys-wrap">
-    <div class="ys-sec-top">
+    <div class="ys-sec-top ys-reveal">
       <span class="idx">02 / judgement · 5 条原则</span>
       <span class="ys-sec-note">面向概率型系统与严肃业务沉淀下来的 AI 产品思考，点击标题展开</span>
     </div>
 
     <div class="ys-center-block">
-      <h2 class="ys-sec-h2">我怎么<span class="ys-muted">判断</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+      <h2 class="ys-sec-h2" data-split-group=""><span class="split-line"><span>我怎么</span></span><span class="split-line"><span><span class="ys-muted">判断</span><span aria-hidden="true" class="ys-dot-accent">.</span></span></span></h2>
 
       <ul class="judgement-list" data-judgement-accordion="">
-        <li class="ys-j-item is-open">
+        <li class="ys-j-item is-open ys-reveal" data-reveal-delay="0">
           <button aria-controls="j-panel-1" aria-expanded="true" class="ys-j-trigger" type="button">
             <span class="ys-j-idx">01</span>
             <span class="judgement-claim">设计的不是「全自动」，而是可随时拨动的「自治滑块」</span>
@@ -386,7 +389,7 @@
           </div>
         </li>
 
-        <li class="ys-j-item">
+        <li class="ys-j-item ys-reveal" data-reveal-delay="70">
           <button aria-controls="j-panel-2" aria-expanded="false" class="ys-j-trigger" type="button">
             <span class="ys-j-idx">02</span>
             <span class="judgement-claim">生成变便宜之后，真正的产品壁垒在于「压缩核验成本」</span>
@@ -404,7 +407,7 @@
           </div>
         </li>
 
-        <li class="ys-j-item">
+        <li class="ys-j-item ys-reveal" data-reveal-delay="140">
           <button aria-controls="j-panel-3" aria-expanded="false" class="ys-j-trigger" type="button">
             <span class="ys-j-idx">03</span>
             <span class="judgement-claim">产品品味不是堆砌能力，而是有意识地「选择约束」</span>
@@ -422,7 +425,7 @@
           </div>
         </li>
 
-        <li class="ys-j-item">
+        <li class="ys-j-item ys-reveal" data-reveal-delay="210">
           <button aria-controls="j-panel-4" aria-expanded="false" class="ys-j-trigger" type="button">
             <span class="ys-j-idx">04</span>
             <span class="judgement-claim">评测不是上线前的质检，而是概率型产品的「活 PRD」</span>
@@ -440,7 +443,7 @@
           </div>
         </li>
 
-        <li class="ys-j-item">
+        <li class="ys-j-item ys-reveal" data-reveal-delay="280">
           <button aria-controls="j-panel-5" aria-expanded="false" class="ys-j-trigger" type="button">
             <span class="ys-j-idx">05</span>
             <span class="judgement-claim">上下文即架构，且系统必须为「模型失灵」留好退路</span>
@@ -465,15 +468,15 @@
 <!-- ============ 03 / EXPERIENCE · 3-COLUMN CARDS ============ -->
 <section class="ys-section" id="experience">
   <div class="ys-wrap">
-    <div class="ys-sec-top">
+    <div class="ys-sec-top ys-reveal">
       <span class="idx">03 / experience · 10 年</span>
       <span class="ys-sec-note">头部财险深圳分公司 · 开发 / 综合运维 → 管理类应用团队负责人 → 金融科技部主管</span>
     </div>
 
     <div class="ys-center-block">
-      <h2 class="ys-sec-h2">工作<span class="ys-muted">经历</span><span aria-hidden="true" class="ys-dot-accent">.</span></h2>
+      <h2 class="ys-sec-h2" data-split-group=""><span class="split-line"><span>工作</span></span><span class="split-line"><span><span class="ys-muted">经历</span><span aria-hidden="true" class="ys-dot-accent">.</span></span></span></h2>
 
-      <div class="ys-exp-head">
+      <div class="ys-exp-head ys-reveal" data-reveal-delay="60">
         <div>
           <h3>头部财险深圳分公司</h3>
           <p class="career-track">开发 / 综合运维 → 管理类应用团队负责人 → 金融科技部主管</p>
@@ -482,7 +485,7 @@
       </div>
 
       <ol class="ys-exp-grid">
-        <li class="ys-exp-card is-current">
+        <li class="ys-exp-card is-current ys-reveal" data-reveal-delay="0">
           <div class="ys-exp-card-top">
             <span>01</span>
             <span>2024.01 至今</span>
@@ -491,7 +494,7 @@
           <p>统筹运营核心系统与 AI 项目立项、评审与验收；主导理赔影像智能分流全量上线，并落地 RPA 自动派单，支撑 <strong>1</strong> 名调度坐席服务约 <strong>200</strong> 名一线查勘理赔人员。</p>
         </li>
 
-        <li class="ys-exp-card">
+        <li class="ys-exp-card ys-reveal" data-reveal-delay="90">
           <div class="ys-exp-card-top">
             <span>02</span>
             <span>2020.01 – 2024.01</span>
@@ -500,7 +503,7 @@
           <p>带队重构核心微信业务平台与理赔外派工单系统，平台年服务约 <strong>20 万</strong>人次、承载约 <strong>98%</strong> 线上出单链路。</p>
         </li>
 
-        <li class="ys-exp-card">
+        <li class="ys-exp-card ys-reveal" data-reveal-delay="180">
           <div class="ys-exp-card-top">
             <span>03</span>
             <span>2016.08 – 2020.01</span>
@@ -510,7 +513,7 @@
         </li>
       </ol>
 
-      <div aria-label="能力边界与技术栈" class="ys-cap-strip">
+      <div aria-label="能力边界与技术栈" class="ys-cap-strip ys-reveal" data-reveal-delay="140">
         <div class="ys-cap-col">
           <span class="ys-cap-label">01 · 金融业务与管理</span>
           <p class="ys-cap-text">10 年头部财险运营与核心系统 · 跨条线 AI 立项 / 评审 / 验收 · 研发与运营团队带队</p>
@@ -531,21 +534,21 @@
 <!-- ============ 04 / CONTACT ============ -->
 <section class="ys-section" id="contact">
   <div class="ys-wrap">
-    <div class="ys-sec-top">
+    <div class="ys-sec-top ys-reveal">
       <span class="idx">04 / contact · open</span>
       <span class="ys-sec-note">深圳 · 金融 Agent 产品经理</span>
     </div>
 
     <div class="ys-center-block ys-contact-center">
-      <h2 class="ys-contact-title">正在看金融 Agent 产品经理的机会（深圳）。</h2>
+      <h2 class="ys-contact-title" data-split-group=""><span class="split-line"><span>正在看金融 Agent </span></span><span class="split-line"><span>产品经理的机会（深圳）。</span></span></h2>
 
-      <div class="ys-contact-cluster">
+      <div class="ys-contact-cluster ys-reveal" data-reveal-delay="80">
         <a class="ys-contact-pill is-solid" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
         <a class="ys-contact-pill" href="mailto:xingyujeff@gmail.com">邮箱：xingyujeff@gmail.com</a>
         <button class="ys-contact-pill" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
       </div>
 
-      <div class="ys-dir-grid">
+      <div class="ys-dir-grid ys-reveal" data-reveal-delay="140">
         <div>
           <span class="ys-dir-label">EMAIL</span>
           <a class="ys-dir-val ul-link" href="mailto:xingyujeff@gmail.com">xingyujeff@gmail.com</a>
