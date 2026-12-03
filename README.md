@@ -12,7 +12,7 @@
 | 02 | **理赔影像智能分流** | 头部财险理赔影像自动化分流生产系统（核心算法闭环与质检兜底） | [image-routing.html](https://fengbaoyao.github.io/xingyu-portfolio/cases/image-routing.html) | 内部生产系统（非开源） |
 | 03 | **foremen** | 双 AI 研发协同与每周错题沉淀工具链（Claude + Codex + Hooks/Lint + 回归验收） | [foremen/index.html](https://fengbaoyao.github.io/xingyu-portfolio/cases/foremen/index.html) | [fengbaoYao/foremen](https://github.com/fengbaoYao/foremen) |
 | 04 | **Media to Notes** | 播客 / 长视频转结构化笔记工作流与可读性评测 | [media-to-notes.html](https://fengbaoyao.github.io/xingyu-portfolio/cases/media-to-notes.html) | [fengbaoYao/media-to-notes](https://github.com/fengbaoYao/media-to-notes) |
-| 05 | **Court Diary（羽毛球搭子 / 球局手账）** | 面向业余球友的微信小程序产品与现场体验打磨 | [court-diary.html](https://fengbaoyao.github.io/xingyu-portfolio/cases/court-diary.html) | 独立小程序产品 |
+| 05 | **Court Diary（网球 AI 快剪 App）** | 面向业余网球的 iOS + Apple Watch 端侧 AI 剪辑工具（TestFlight 实测中） | [court-diary.html](https://fengbaoyao.github.io/xingyu-portfolio/cases/court-diary.html) | 独立 iOS + Watch App |
 
 ## 目录结构
 
@@ -23,6 +23,5 @@
 ├── assets/             # 全站样式、交互脚本、头像点云图及可在线预览的 PDF 简历
 ├── cases/              # 各项目深度复盘页面及配图附件（attachments / foremen）
 ├── portfolio-assets/   # 静态展示素材
-├── skills/             # 本地展示用的示例技能文件
-└── v2/                 # 早期版本留档
+└── skills/             # 本地展示用的示例技能文件
 ```

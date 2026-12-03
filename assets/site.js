@@ -943,4 +943,65 @@
       }
     });
   });
+
+  // 16. 详情页章节目录 (Sticky Chapter TOC)
+  var heroEl = document.querySelector('.fd-mag-hero');
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('section.fd-mag-chapter[id]'));
+  if (heroEl && chapters.length >= 3) {
+    var tocNav = document.createElement('nav');
+    tocNav.className = 'fd-mag-toc';
+    tocNav.setAttribute('aria-label', '章节目录');
+    var tocInner = document.createElement('div');
+    tocInner.className = 'fd-mag-toc-inner';
+    tocNav.appendChild(tocInner);
+
+    var tocLinks = [];
+    chapters.forEach(function (sec) {
+      var id = sec.getAttribute('id');
+      var eyebrow = sec.querySelector('.fd-chap-eyebrow');
+      var h2 = sec.querySelector('h2');
+      var raw = (eyebrow ? eyebrow.textContent : (h2 ? h2.textContent : id)) || '';
+      var label = raw.replace(/\s+/g, ' ').trim();
+      if (label.length > 22) label = label.slice(0, 21) + '…';
+
+      var a = document.createElement('a');
+      a.className = 'fd-toc-link';
+      a.href = '#' + id;
+      a.textContent = label;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (history && history.replaceState) {
+          history.replaceState(null, '', '#' + id);
+        }
+      });
+      tocInner.appendChild(a);
+      tocLinks.push({ id: id, sec: sec, el: a });
+    });
+
+    heroEl.insertAdjacentElement('afterend', tocNav);
+
+    var setTocActive = function (activeId) {
+      tocLinks.forEach(function (item) {
+        var on = item.id === activeId;
+        item.el.classList.toggle('is-active', on);
+        if (on && tocInner.scrollWidth > tocInner.clientWidth) {
+          item.el.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      });
+    };
+
+    if (tocLinks.length) setTocActive(tocLinks[0].id);
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setTocActive(entry.target.getAttribute('id'));
+          }
+        });
+      }, { rootMargin: '-20% 0px -66% 0px', threshold: 0 });
+      tocLinks.forEach(function (item) { io.observe(item.sec); });
+    }
+  }
 })();

@@ -3058,7 +3058,7 @@ html.case-entering main {
   opacity: 1;
 }
 html:has(.case-bar) {
-  scroll-padding-top: 64px;
+  scroll-padding-top: 108px;
 }
 .fd-mag section[id],
 .fd-mag .fd-tradeoff-block[id] {
@@ -3574,4 +3574,97 @@ html:has(.case-bar) {
   .fd-roadmap-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Sticky Horizontal Chapter TOC for Case Study Pages */
+.fd-mag-toc {
+  position: sticky;
+  top: 48px;
+  z-index: 70;
+  max-width: 960px;
+  margin: 0 auto 24px;
+  background: rgba(246, 244, 239, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.fd-mag-toc-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.fd-mag-toc-inner::-webkit-scrollbar {
+  display: none;
+}
+.fd-toc-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+.fd-toc-link:hover {
+  color: var(--ink);
+  background: rgba(21, 23, 20, 0.045);
+}
+.fd-toc-link.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+@media (max-width: 720px) {
+  .fd-mag-toc {
+    top: 44px;
+  }
+}
+
+/* FinDesk Silent Walkthrough Video Card */
+.fd-walkthrough-card {
+  max-width: 1060px;
+  margin: 18px auto 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px -18px rgba(21, 23, 20, 0.16);
+}
+.fd-walkthrough-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #f6f4ef;
+}
+.fd-walkthrough-cap {
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: var(--bg);
+}
+.fd-walkthrough-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-right: 8px;
+  vertical-align: 1px;
 }

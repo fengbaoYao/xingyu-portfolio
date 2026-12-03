@@ -1790,6 +1790,7 @@ html[data-motion="reduced"] .ys-j-trigger {
   }
   .triad-grid,
   .ys-exp-grid,
+  .ys-cap-strip,
   .ys-dir-grid {
     grid-template-columns: 1fr;
   }
@@ -2161,4 +2162,52 @@ html[data-motion="reduced"] .cur-burst {
 }
 .ys-deck[data-mode="stack"] .fd-triptych-tabs {
   display: none;
+}
+
+/* P2-1: Judgement principle card case reference link */
+.ys-j-ref {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklch, var(--accent) 32%, transparent);
+  padding-bottom: 2px;
+  transition: border-color 180ms ease, opacity 180ms ease;
+}
+.ys-j-ref:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* P2-2: 3-column capability boundary strip under Experience */
+.ys-cap-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+.ys-cap-col {
+  background: color-mix(in oklch, var(--surface) 60%, var(--bg));
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.ys-cap-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.ys-cap-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.68;
+  color: color-mix(in oklch, var(--fg) 84%, var(--bg));
 }
