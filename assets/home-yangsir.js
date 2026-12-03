@@ -267,7 +267,9 @@
         return;
       }
       if (curMode === 'grid' && card.classList.contains('is-active')) {
-        if (e.target.closest('.fd-triptych')) return;
+        if (e.target.closest('.fd-triptych-tabs')) return;
+        var stackCard = e.target.closest('.fd-stack-card');
+        if (stackCard && stackCard.getAttribute('data-slot') !== '0') return;
         var sel = window.getSelection ? window.getSelection().toString() : '';
         if (sel && sel.trim().length > 0) return;
         var primaryLink = card.querySelector('.flagship-title a, .flagship-links a.text-link');
@@ -411,11 +413,13 @@
     var idx = parseInt(card.getAttribute('data-idx') || '0', 10);
     card.addEventListener('click', function (e) {
       if (!isGridOrMobile()) return;
+      if (card.getAttribute('data-slot') === '0') return;
       e.stopPropagation();
       activate(idx);
     });
     card.addEventListener('keydown', function (e) {
       if (!isGridOrMobile()) return;
+      if (card.getAttribute('data-slot') === '0') return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         e.stopPropagation();
