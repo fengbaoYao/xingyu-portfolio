@@ -1,7 +1,7 @@
 /* YangSir-style lightweight accent, scroll % & tweak panel controller */
 (function () {
   var root = document.documentElement;
-  var ACCENT_KEY = 'xy_accent';
+  var ACCENT_KEY = 'xy_accent_v2';
   var MOTION_KEY = 'xy_motion';
 
   var getSaved = function (k, fallback) {

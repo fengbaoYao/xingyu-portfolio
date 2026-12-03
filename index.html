@@ -21,7 +21,8 @@
 (function () {
   try {
     var r = document.documentElement;
-    var a = localStorage.getItem('xy_accent') || 'moss';
+    localStorage.removeItem('xy_accent');
+    var a = localStorage.getItem('xy_accent_v2') || 'moss';
     var m = localStorage.getItem('xy_motion') || 'full';
     r.classList.remove('dark');
     r.setAttribute('data-accent', a);
@@ -36,7 +37,7 @@
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
 <link href="assets/home-v7.css?v=20261203e" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=20261202h"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261203c"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261203d"></script>
 <script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
