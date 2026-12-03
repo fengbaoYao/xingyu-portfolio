@@ -251,17 +251,30 @@
     return Math.abs(center - vh / 2) < vh * 0.40;
   };
 
-  // Click card surface in stack mode to expand that card in grid mode and center it
+  // Click card surface:
+  // - in stack mode: expand that card in grid mode and center it
+  // - in grid mode: navigate to the active card's primary case link (unless clicking links, buttons, triptych switcher, or selecting text)
   cards.forEach(function (card, i) {
     card.addEventListener('click', function (e) {
-      if (curMode !== 'stack') return;
       if (e.target.closest('a, button')) return;
-      e.preventDefault();
-      setActive(i, 'down');
-      setMode('grid');
-      requestAnimationFrame(function () {
-        centerStageInViewport(true);
-      });
+      if (curMode === 'stack') {
+        e.preventDefault();
+        setActive(i, 'down');
+        setMode('grid');
+        requestAnimationFrame(function () {
+          centerStageInViewport(true);
+        });
+        return;
+      }
+      if (curMode === 'grid' && card.classList.contains('is-active')) {
+        if (e.target.closest('.fd-triptych')) return;
+        var sel = window.getSelection ? window.getSelection().toString() : '';
+        if (sel && sel.trim().length > 0) return;
+        var primaryLink = card.querySelector('.flagship-title a, .flagship-links a.text-link');
+        if (primaryLink && primaryLink.getAttribute('href')) {
+          window.location.href = primaryLink.getAttribute('href');
+        }
+      }
     });
   });
 

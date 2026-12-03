@@ -911,6 +911,7 @@ html[data-motion="reduced"] .hero-portrait-stage {
   object-fit: contain;
   object-position: center;
   display: block;
+  transition: transform 420ms var(--ease);
 }
 
 .ys-win-body {
@@ -1104,10 +1105,6 @@ html[data-motion="reduced"] .hero-portrait-stage {
 .ys-deck[data-mode="grid"] .ys-deck-card:has(~ .is-active) {
   transform: translateY(-28px) scale(0.98);
 }
-.ys-deck[data-mode="grid"] .ys-deck-card:hover {
-  border-color: var(--hairline-strong);
-  box-shadow: 0 26px 50px -28px color-mix(in oklch, var(--fg) 30%, transparent);
-}
 .ys-deck[data-mode="grid"] .ys-deck-card.is-active {
   position: relative;
   opacity: 1;
@@ -1117,6 +1114,29 @@ html[data-motion="reduced"] .hero-portrait-stage {
   transform: translateY(0) scale(1);
   filter: blur(0);
   transition-delay: 0s;
+  cursor: pointer;
+}
+.ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover {
+  transform: translateY(-3px) scale(1);
+  border-color: color-mix(in oklch, var(--card-accent) 52%, var(--hairline-strong));
+  box-shadow:
+    0 28px 56px -26px color-mix(in oklch, var(--fg) 30%, transparent),
+    inset 0 2px 0 var(--card-accent);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover .ys-deck-viewport:not(.is-triptych) img {
+  transform: scale(1.016);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover .flagship-title a {
+  color: var(--card-accent);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover .flagship-links .text-link:first-child::after {
+  transform: scaleX(1);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover .ys-win-live {
+  color: var(--fg);
+}
+.ys-deck[data-mode="grid"] .ys-deck-card.is-active .fd-triptych {
+  cursor: default;
 }
 
 /* Right vertical capsule pagination dots (matches yangsir.net step_8/step_10) */
@@ -1204,10 +1224,13 @@ html[data-motion="reduced"] .hero-portrait-stage {
 .ys-deck[data-mode="stack"] .ys-deck-card:hover,
 .ys-deck[data-mode="stack"] .ys-deck-card:focus-within {
   z-index: 100;
-  border-color: var(--hairline-strong);
+  border-color: color-mix(in oklch, var(--card-accent) 60%, var(--hairline-strong));
   box-shadow:
     0 24px 48px -18px color-mix(in oklch, var(--fg) 36%, transparent),
     0 6px 14px -4px color-mix(in oklch, var(--fg) 16%, transparent);
+}
+.ys-deck[data-mode="stack"] .ys-deck-card:hover .flagship-title a {
+  color: var(--card-accent);
 }
 .ys-deck[data-mode="stack"] .ys-deck-card:hover ~ .ys-deck-card {
   transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px)) translateX(26px);
@@ -2210,4 +2233,131 @@ html[data-motion="reduced"] .cur-burst {
   font-size: 13px;
   line-height: 1.68;
   color: color-mix(in oklch, var(--fg) 84%, var(--bg));
+}
+
+/* 2026 Annual Ledger Full-Card Link & Hover Effects */
+.ys-annual-entry {
+  max-width: 1140px;
+  margin: 28px auto 0;
+  padding: 22px 26px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 240ms var(--ease),
+    border-color 220ms var(--ease),
+    box-shadow 260ms var(--ease),
+    background-color 220ms var(--ease);
+}
+.ys-annual-entry:hover,
+.ys-annual-entry:focus-visible {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklch, var(--accent) 55%, var(--hairline-strong));
+  box-shadow:
+    0 22px 44px -26px color-mix(in oklch, var(--fg) 26%, transparent),
+    inset 3px 0 0 var(--accent);
+}
+.ys-annual-entry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.ys-annual-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.ys-annual-badge {
+  color: var(--accent);
+  font-weight: 500;
+}
+.ys-annual-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.02rem + 0.55vw, 1.52rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--fg);
+  margin: 0 0 8px;
+  transition: color 200ms var(--ease);
+}
+.ys-annual-entry:hover .ys-annual-title,
+.ys-annual-entry:focus-visible .ys-annual-title {
+  color: var(--accent);
+}
+.ys-annual-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ys-annual-cta .ys-cta-arrow {
+  display: inline-block;
+  transition: transform 220ms var(--ease);
+}
+.ys-annual-entry:hover .ys-annual-cta::after,
+.ys-annual-entry:focus-visible .ys-annual-cta::after {
+  transform: scaleX(1);
+}
+.ys-annual-entry:hover .ys-annual-cta .ys-cta-arrow,
+.ys-annual-entry:focus-visible .ys-annual-cta .ys-cta-arrow {
+  transform: translateX(4px);
+}
+.ys-annual-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ys-annual-stat {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  transition: border-color 220ms var(--ease), background-color 220ms var(--ease);
+}
+.ys-annual-entry:hover .ys-annual-stat,
+.ys-annual-entry:focus-visible .ys-annual-stat {
+  border-color: color-mix(in oklch, var(--accent) 30%, var(--hairline));
+  background: color-mix(in oklch, var(--bg) 92%, var(--accent));
+}
+.ys-annual-stat strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.ys-annual-stat span {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .ys-annual-entry {
+    grid-template-columns: 1fr;
+    padding: 18px 18px;
+    gap: 16px;
+  }
+}
+html[data-motion="reduced"] .ys-annual-entry:hover,
+html[data-motion="reduced"] .ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover {
+  transform: none;
+}
+html[data-motion="reduced"] .ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover .ys-deck-viewport:not(.is-triptych) img {
+  transform: none;
 }
