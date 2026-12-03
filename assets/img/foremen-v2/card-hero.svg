@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Microsoft YaHei&#x27;, &#x27;Noto Sans CJK SC&#x27;, &#x27;Source Han Sans SC&#x27;, sans-serif" role="img">
+<title>foremen · 双 AI 研发分工与自进化架构</title>
+<defs>
+  <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#141413" fill-opacity="0.06"/>
+  </pattern>
+  <filter id="cardshadow" x="-4%" y="-6%" width="108%" height="116%">
+    <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#141413" flood-opacity="0.05"/>
+  </filter>
+  <marker id="arr-clay" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="#C9603F"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="#1F6F54"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="#8D887E"/>
+  </marker>
+</defs>
+<rect width="1600" height="900" fill="#FAF8F3"/>
+<rect width="1600" height="900" fill="url(#dotgrid)"/>
+<ellipse cx="240" cy="180" rx="340" ry="200" fill="#C9603F" fill-opacity="0.045"/>
+<ellipse cx="1360" cy="240" rx="360" ry="220" fill="#1F6F54" fill-opacity="0.045"/>
+<rect x="28" y="24" width="1544" height="852" rx="18" fill="none" stroke="#E7E1D6" stroke-width="1.2"/>
+<text x="800" y="66" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="2.4" fill="#6F6B62" font-weight="500">FOREMEN · DUAL-AI ENGINEERING ARCHITECTURE</text>
+<text x="800" y="120" text-anchor="middle" font-size="44" font-weight="700" fill="#141413" letter-spacing="-0.5">foremen · 双 AI 研发分工与自进化架构</text>
+<rect x="525" y="138" width="550" height="36" rx="18" fill="#F2EDE2" stroke="#E3DDD1" stroke-width="1"/>
+<circle cx="551" cy="156" r="4.5" fill="#1F6F54"/>
+<text x="566" y="161" font-size="15.5" font-weight="500" fill="#4D4A43">隔离 80% 脏上下文  ·  用代码护栏替代长篇提示词</text>
+<rect x="96" y="206" width="472" height="350" rx="16" fill="#FFFFFF" stroke="#E3DDD1" stroke-width="1.5" filter="url(#cardshadow)"/>
+<path d="M112,206 h440 a16,16 0 0 1 16,16 v6 h-472 v-6 a16,16 0 0 1 16,-16 z" fill="#C9603F"/>
+<rect x="124" y="234" width="136" height="26" rx="13" fill="#FBEAE3"/>
+<text x="192" y="251" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#C9603F">01 · 主管 / LEAD</text>
+<text x="124" y="296" font-size="25" font-weight="700" fill="#141413">Claude 主管（保清醒）</text>
+<line x1="124" y1="314" x2="540" y2="314" stroke="#EFECE4" stroke-width="1.2"/>
+<rect x="124" y="336" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
+<rect x="136" y="348" width="112" height="28" rx="6" fill="#FBEAE3"/>
+<text x="192" y="367" text-anchor="middle" font-size="13.5" font-weight="700" fill="#C9603F">定方案</text>
+<text x="262" y="367" font-size="14" font-weight="500" fill="#4D4A43">对齐架构与业务边界，只保留全局红线</text>
+<rect x="124" y="404" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
+<rect x="136" y="416" width="112" height="28" rx="6" fill="#FBEAE3"/>
+<text x="192" y="435" text-anchor="middle" font-size="13.5" font-weight="700" fill="#C9603F">派工契约</text>
+<text x="262" y="435" font-size="14" font-weight="500" fill="#4D4A43">十几行写死范围、禁区与验收标准</text>
+<rect x="124" y="472" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
+<rect x="136" y="484" width="112" height="28" rx="6" fill="#FBEAE3"/>
+<text x="192" y="503" text-anchor="middle" font-size="13.5" font-weight="700" fill="#C9603F">验证据 &amp; 交付</text>
+<text x="262" y="503" font-size="14" font-weight="500" fill="#4D4A43">复核摘要与测试，掌控高危写操作</text>
+<path d="M568,286 L646,286" fill="none" stroke="#C9603F" stroke-width="2.4" marker-end="url(#arr-clay)"/>
+<path d="M948,286 L1026,286" fill="none" stroke="#C9603F" stroke-width="2.4" marker-end="url(#arr-clay)"/>
+<rect x="576" y="252" width="68" height="22" rx="6" fill="#FAF8F3"/>
+<text x="610" y="267" text-anchor="middle" font-size="12" font-weight="600" fill="#C9603F">派工契约</text>
+<rect x="652" y="236" width="296" height="102" rx="14" fill="#FFFFFF" stroke="#C9603F" stroke-width="2" filter="url(#cardshadow)"/>
+<rect x="670" y="250" width="54" height="22" rx="6" fill="#C9603F"/>
+<text x="697" y="265" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">HOOK</text>
+<text x="734" y="267" font-size="19" font-weight="700" fill="#141413">Hook 前置拦截</text>
+<text x="670" y="297" font-size="13.5" fill="#4D4A43">执行前当场拦下越界命令</text>
+<text x="670" y="319" font-size="13" fill="#6F6B62">+ 限制连续只读 · 附修复提示</text>
+<rect x="642" y="362" width="316" height="72" rx="14" fill="#FBEAE3" stroke="#C9603F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="800" y="391" text-anchor="middle" font-size="18" font-weight="700" fill="#C9603F">2 轮熔断机制</text>
+<text x="800" y="416" text-anchor="middle" font-size="13" font-weight="500" fill="#4D4A43">连续返工 2 次停手，交回人工改方案</text>
+<path d="M1032,486 L574,486" fill="none" stroke="#1F6F54" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<rect x="672" y="466" width="256" height="38" rx="19" fill="#E8F3EE" stroke="#1F6F54" stroke-width="1.4"/>
+<text x="800" y="490" text-anchor="middle" font-size="14" font-weight="700" fill="#1F6F54">← 只交回精简摘要 + 测试证据</text>
+<rect x="1032" y="206" width="472" height="350" rx="16" fill="#FFFFFF" stroke="#E3DDD1" stroke-width="1.5" filter="url(#cardshadow)"/>
+<path d="M1048,206 h440 a16,16 0 0 1 16,16 v6 h-472 v-6 a16,16 0 0 1 16,-16 z" fill="#2A5B7C"/>
+<rect x="1060" y="234" width="144" height="26" rx="13" fill="#EAF1F6"/>
+<text x="1132" y="251" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2A5B7C">02 · 施工队 / EXEC</text>
+<text x="1060" y="296" font-size="25" font-weight="700" fill="#141413">Codex 施工队（扛脏活）</text>
+<line x1="1060" y1="314" x2="1476" y2="314" stroke="#EFECE4" stroke-width="1.2"/>
+<rect x="1060" y="336" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
+<rect x="1072" y="348" width="118" height="28" rx="6" fill="#EAF1F6"/>
+<text x="1131" y="367" text-anchor="middle" font-size="13" font-weight="700" fill="#2A5B7C">翻代码</text>
+<text x="1202" y="367" font-size="14" font-weight="500" fill="#4D4A43">后台全量检索源码、排查上下游依赖</text>
+<rect x="1060" y="404" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
+<rect x="1072" y="416" width="118" height="28" rx="6" fill="#EAF1F6"/>
+<text x="1131" y="435" text-anchor="middle" font-size="13" font-weight="700" fill="#2A5B7C">改文件 / 跑测试</text>
+<text x="1202" y="435" font-size="14" font-weight="500" fill="#4D4A43">高频试错与长日志全在后台隔离</text>
+<rect x="1060" y="472" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
+<rect x="1072" y="484" width="118" height="28" rx="6" fill="#EAF1F6"/>
+<text x="1131" y="503" text-anchor="middle" font-size="13" font-weight="700" fill="#2A5B7C">脏日志即弃</text>
+<text x="1202" y="503" font-size="14" font-weight="500" fill="#4D4A43">用完即丢，绝不污染主决策窗口</text>
+<path d="M332,556 L332,630" fill="none" stroke="#8D887E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+<path d="M1268,556 L1268,630" fill="none" stroke="#8D887E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+<rect x="272" y="578" width="120" height="24" rx="12" fill="#FAF8F3" stroke="#DFD9CC" stroke-width="1"/>
+<text x="332" y="594" text-anchor="middle" font-size="12" font-weight="600" fill="#6F6B62">每周会话留痕</text>
+<rect x="1208" y="578" width="120" height="24" rx="12" fill="#FAF8F3" stroke="#DFD9CC" stroke-width="1"/>
+<text x="1268" y="594" text-anchor="middle" font-size="12" font-weight="600" fill="#6F6B62">工具报错 / 轨迹</text>
+<path d="M190,742 L138,742 Q122,742 122,726 L122,576 Q122,562 138,562 L148,562" fill="none" stroke="#1F6F54" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<rect x="92" y="632" width="60" height="28" rx="14" fill="#E8F3EE" stroke="#1F6F54" stroke-width="1.2"/>
+<text x="122" y="650" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F6F54">自进化</text>
+<path d="M1410,742 L1462,742 Q1478,742 1478,726 L1478,576 Q1478,562 1462,562 L1452,562" fill="none" stroke="#1F6F54" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<rect x="1448" y="632" width="60" height="28" rx="14" fill="#E8F3EE" stroke="#1F6F54" stroke-width="1.2"/>
+<text x="1478" y="650" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F6F54">自进化</text>
+<rect x="190" y="636" width="1220" height="206" rx="18" fill="#1B1E1D" filter="url(#cardshadow)"/>
+<text x="220" y="678" font-size="21" font-weight="700" fill="#FAF9F5">03 · 每周错题自进化闭环</text>
+<text x="482" y="677" font-size="13.5" fill="#9EA8A3">不堆长文档，把高频翻车直接固化进脚本与 Hook</text>
+<rect x="976" y="656" width="134" height="28" rx="14" fill="#27332E" stroke="#3D6E59" stroke-width="1"/>
+<text x="1043.0" y="674" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6FD4A8">查 --help ↓ 55%</text>
+<rect x="1122" y="656" width="130" height="28" rx="14" fill="#27332E" stroke="#3D6E59" stroke-width="1"/>
+<text x="1187.0" y="674" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6FD4A8">越界被拦 ↓ 78%</text>
+<rect x="1264" y="656" width="118" height="28" rx="14" fill="#27332E" stroke="#3D6E59" stroke-width="1"/>
+<text x="1323.0" y="674" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6FD4A8">原题重跑全过</text>
+<line x1="220" y1="698" x2="1380" y2="698" stroke="#2D3330" stroke-width="1"/>
+<rect x="220" y="718" width="362" height="100" rx="12" fill="#252927" stroke="#363C39" stroke-width="1.2"/>
+<rect x="236" y="736" width="32" height="22" rx="11" fill="#1F4D3B"/>
+<text x="252" y="751" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6FD4A8">01</text>
+<text x="278" y="753" font-size="17" font-weight="700" fill="#FAF9F5">扫全周日志</text>
+<text x="236" y="786" font-size="13" fill="#B6BFB9">自动体检 + 人工判读高频卡点与介入信号</text>
+<path d="M586,768 L613,768" fill="none" stroke="#6FD4A8" stroke-width="2" marker-end="url(#arr-green)"/>
+<rect x="619" y="718" width="362" height="100" rx="12" fill="#252927" stroke="#363C39" stroke-width="1.2"/>
+<rect x="635" y="736" width="32" height="22" rx="11" fill="#1F4D3B"/>
+<text x="651" y="751" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6FD4A8">02</text>
+<text x="677" y="753" font-size="17" font-weight="700" fill="#FAF9F5">三层分诊封工具</text>
+<text x="635" y="786" font-size="13" fill="#B6BFB9">短脚本封装 · Hook 拦截 · 两句话速查（≤5 条/周）</text>
+<path d="M985,768 L1012,768" fill="none" stroke="#6FD4A8" stroke-width="2" marker-end="url(#arr-green)"/>
+<rect x="1018" y="718" width="362" height="100" rx="12" fill="#252927" stroke="#363C39" stroke-width="1.2"/>
+<rect x="1034" y="736" width="32" height="22" rx="11" fill="#1F4D3B"/>
+<text x="1050" y="751" text-anchor="middle" font-family="&#x27;Geist Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6FD4A8">03</text>
+<text x="1076" y="753" font-size="17" font-weight="700" fill="#FAF9F5">沙箱原题重跑验收</text>
+<text x="1034" y="786" font-size="13" fill="#B6BFB9">无头反事实对照：补丁前 0/3 → 补丁后 3/3 全过</text>
+</svg>

@@ -362,3 +362,63 @@
     });
   });
 })();
+
+/* FinDesk Card 01 cascading 3-module triptych controller */
+(function () {
+  var root = document.querySelector('.fd-triptych');
+  if (!root) return;
+
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.fd-stack-card'));
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.fd-triptych-tab'));
+  var deck = root.closest('.ys-deck');
+  if (!cards.length) return;
+
+  var isGridOrMobile = function () {
+    return !deck || deck.getAttribute('data-mode') === 'grid' || window.innerWidth <= 860;
+  };
+
+  var activate = function (idx) {
+    var total = cards.length;
+    var active = ((idx % total) + total) % total;
+    root.setAttribute('data-active', String(active));
+    cards.forEach(function (card) {
+      var cardIdx = parseInt(card.getAttribute('data-idx') || '0', 10);
+      var slot = (cardIdx - active + total) % total;
+      card.setAttribute('data-slot', String(slot));
+    });
+    tabs.forEach(function (tab) {
+      var tabIdx = parseInt(tab.getAttribute('data-triptych-idx') || '0', 10);
+      var on = tabIdx === active;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-pressed', String(on));
+    });
+  };
+
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute('data-idx') || '0', 10);
+    card.addEventListener('click', function (e) {
+      if (!isGridOrMobile()) return;
+      e.stopPropagation();
+      activate(idx);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (!isGridOrMobile()) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        activate(idx);
+      }
+    });
+  });
+
+  tabs.forEach(function (tab) {
+    var idx = parseInt(tab.getAttribute('data-triptych-idx') || '0', 10);
+    tab.addEventListener('click', function (e) {
+      if (!isGridOrMobile()) return;
+      e.stopPropagation();
+      activate(idx);
+    });
+  });
+
+  activate(0);
+})();

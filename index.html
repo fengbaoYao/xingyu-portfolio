@@ -22,9 +22,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261202h" rel="stylesheet"/>
+<link href="assets/home-v7.css?v=20261203b" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=20261202h"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261202h"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261203a"></script>
 <script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
@@ -132,8 +132,26 @@
                   <span class="ys-win-url">47.243.118.32.nip.io/landing</span>
                   <span class="ys-win-live">LIVE</span>
                 </div>
-                <div class="ys-deck-viewport">
-                  <img alt="FinDesk 个人投研 AI 工作台全幅预览：Chat-bot 实时问答与核验、深度研报白盒取证、Personal-Agent 沙箱盯盘" height="900" src="assets/img/home-v7/cover-findesk.webp" width="1800"/>
+                <div class="ys-deck-viewport is-triptych">
+                  <div class="fd-triptych" data-active="0" aria-label="FinDesk 三大核心功能模块预览">
+                    <div class="fd-stack-card" data-idx="0" data-slot="0" data-tone="green" role="button" tabindex="0" aria-label="切换预览：01 Chat-Bot 即时核验">
+                      <div class="fd-stack-chrome"><span aria-hidden="true" class="fd-stack-dot"></span><span>01 · Chat-Bot 即时核验</span></div>
+                      <img alt="FinDesk Chat-Bot 实时问答与右侧原文对照界面" height="1000" src="assets/img/findesk-v8/hero-chat-live.webp" width="1600"/>
+                    </div>
+                    <div class="fd-stack-card" data-idx="1" data-slot="1" data-tone="amber" role="button" tabindex="0" aria-label="切换预览：02 深度研报 白盒取证">
+                      <div class="fd-stack-chrome"><span aria-hidden="true" class="fd-stack-dot"></span><span>02 · 深度研报 白盒取证</span></div>
+                      <img alt="FinDesk 深度研报界面：四阶段白盒研报流程与自选持仓联动" height="1000" loading="lazy" src="assets/img/findesk-v8/module-research.webp" width="1600"/>
+                    </div>
+                    <div class="fd-stack-card" data-idx="2" data-slot="2" data-tone="indigo" role="button" tabindex="0" aria-label="切换预览：03 Personal-Agent 沙箱">
+                      <div class="fd-stack-chrome"><span aria-hidden="true" class="fd-stack-dot"></span><span>03 · Personal-Agent 沙箱</span></div>
+                      <img alt="FinDesk Personal-Agent 隔离沙箱执行与产物预览界面" height="1000" loading="lazy" src="assets/img/findesk-v8/module-agent.webp" width="1600"/>
+                    </div>
+                    <div aria-label="模块切换" class="fd-triptych-tabs" role="tablist">
+                      <button aria-pressed="true" class="fd-triptych-tab is-active" data-triptych-idx="0" type="button">01 Chat-Bot</button>
+                      <button aria-pressed="false" class="fd-triptych-tab" data-triptych-idx="1" type="button">02 深度研报</button>
+                      <button aria-pressed="false" class="fd-triptych-tab" data-triptych-idx="2" type="button">03 Agent 沙箱</button>
+                    </div>
+                  </div>
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
@@ -209,7 +227,7 @@
                   <span class="ys-win-live">WORKFLOW</span>
                 </div>
                 <div class="ys-deck-viewport">
-                  <img alt="Agent 分工与进化方案：包工头 Claude 主管 + 施工队 Codex 团队，Hook 拦截与 2 轮熔断，每周错题进化" height="576" src="assets/img/foremen-v2/card-hero.webp" width="1024"/>
+                  <img alt="foremen 双 AI 主从架构图：Claude 主管派工契约、Hook 拦截与 2 轮熔断、Codex 施工队隔离脏日志、每周错题自进化闭环" height="900" src="assets/img/foremen-v2/card-hero.svg?v=20261203b" width="1600"/>
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
