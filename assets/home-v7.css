@@ -907,11 +907,11 @@ html[data-motion="reduced"] .hero-portrait-stage {
     border-color 220ms var(--ease),
     box-shadow 280ms var(--ease);
 }
-.ys-deck-card[data-accent-tone="green"] { --card-accent: oklch(0.60 0.14 148); }
-.ys-deck-card[data-accent-tone="blue"]  { --card-accent: oklch(0.56 0.15 245); }
-.ys-deck-card[data-accent-tone="teal"]  { --card-accent: oklch(0.55 0.12 200); }
-.ys-deck-card[data-accent-tone="amber"] { --card-accent: oklch(0.64 0.15 55); }
-.ys-deck-card[data-accent-tone="coral"] { --card-accent: oklch(0.58 0.17 25); }
+.ys-deck-card[data-accent-tone="green"]  { --card-accent: oklch(0.52 0.14 155); }
+.ys-deck-card[data-accent-tone="blue"]   { --card-accent: oklch(0.50 0.18 258); }
+.ys-deck-card[data-accent-tone="violet"] { --card-accent: oklch(0.52 0.18 302); }
+.ys-deck-card[data-accent-tone="amber"]  { --card-accent: oklch(0.59 0.16 68); }
+.ys-deck-card[data-accent-tone="coral"]  { --card-accent: oklch(0.54 0.19 20); }
 
 .ys-win-bar {
   display: grid;
@@ -1040,6 +1040,15 @@ html[data-motion="reduced"] .hero-portrait-stage {
 .text-link:hover::after { transform: scaleX(1); }
 .text-link-muted { color: var(--muted); }
 .text-link-muted:hover { color: var(--fg); }
+.ys-deck-card .text-link {
+  color: var(--card-accent);
+}
+.ys-deck-card .text-link-muted {
+  color: var(--muted);
+}
+.ys-deck-card .text-link-muted:hover {
+  color: var(--card-accent);
+}
 
 .ys-deck-tag {
   display: block;
@@ -1215,7 +1224,7 @@ html[data-motion="reduced"] .hero-portrait-stage {
   transform: scaleX(1);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover .ys-win-live {
-  color: var(--fg);
+  color: var(--card-accent);
 }
 .ys-deck[data-mode="grid"] .ys-deck-card.is-active .fd-triptych,
 .ys-deck[data-mode="grid"] .ys-deck-card.is-active .fd-stack-card[data-slot="0"] {
@@ -1259,11 +1268,11 @@ html[data-motion="reduced"] .hero-portrait-stage {
   cursor: pointer;
   transition: height 260ms var(--ease), background-color 220ms var(--ease), transform 180ms var(--ease);
 }
-.ys-deck-dot[data-accent-tone="green"] { --dot-accent: oklch(0.60 0.14 148); }
-.ys-deck-dot[data-accent-tone="blue"]  { --dot-accent: oklch(0.56 0.15 245); }
-.ys-deck-dot[data-accent-tone="teal"]  { --dot-accent: oklch(0.55 0.12 200); }
-.ys-deck-dot[data-accent-tone="amber"] { --dot-accent: oklch(0.64 0.15 55); }
-.ys-deck-dot[data-accent-tone="coral"] { --dot-accent: oklch(0.58 0.17 25); }
+.ys-deck-dot[data-accent-tone="green"]  { --dot-accent: oklch(0.52 0.14 155); }
+.ys-deck-dot[data-accent-tone="blue"]   { --dot-accent: oklch(0.50 0.18 258); }
+.ys-deck-dot[data-accent-tone="violet"] { --dot-accent: oklch(0.52 0.18 302); }
+.ys-deck-dot[data-accent-tone="amber"]  { --dot-accent: oklch(0.59 0.16 68); }
+.ys-deck-dot[data-accent-tone="coral"]  { --dot-accent: oklch(0.54 0.19 20); }
 .ys-deck-dot:hover {
   background: color-mix(in oklch, var(--fg) 60%, transparent);
   transform: scale(1.2);
@@ -1362,6 +1371,7 @@ html[data-motion="reduced"] .hero-portrait-stage {
 }
 .ys-deck[data-mode="stack"] .ys-deck-card:hover .ys-hover-tip {
   opacity: 1;
+  border-color: color-mix(in oklch, var(--card-accent) 45%, var(--hairline-strong));
   transform: translate(-50%, -50%) translateY(0) rotate(calc(-1 * var(--rot, 0deg)));
 }
 
