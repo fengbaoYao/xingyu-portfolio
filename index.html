@@ -38,14 +38,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261203f" rel="stylesheet"/>
-<script defer="" src="assets/site.js?v=20261202h"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261203e"></script>
+<link href="assets/home-v7.css?v=20261208b" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=20261208a"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261208a"></script>
 <script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <div aria-live="polite" class="sr-only" id="live-status"></div>
+
+<header class="ys-topbar" id="ys-topbar">
+  <div class="ys-wrap ys-topbar-inner">
+    <a class="brand" href="#top">
+      <span aria-hidden="true" class="ys-pulse"></span>
+      <span>xingyu</span><span class="brand-sub">.pm</span>
+    </a>
+
+    <div class="ys-topbar-right">
+      <nav aria-label="主导航" class="nav" id="primary-nav">
+        <a href="#work">作品</a>
+        <a href="#judgement">判断</a>
+        <a href="#experience">经历</a>
+        <a href="#contact">联系</a>
+        <a class="nav-accent" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
+      </nav>
+      <span aria-hidden="true" class="ys-scroll-pct tabular" id="ys-scroll-pct">000%</span>
+      <button aria-controls="primary-nav" aria-expanded="false" class="menu-btn" type="button">菜单</button>
+    </div>
+  </div>
+</header>
 
 <main id="main">
 <span id="top" tabindex="-1"></span>
@@ -53,24 +74,6 @@
 <!-- ============ HERO ============ -->
 <section aria-labelledby="hero-title" class="ys-hero">
   <div class="ys-wrap">
-    <header class="ys-topbar">
-      <a class="brand" href="#top">
-        <span aria-hidden="true" class="ys-pulse"></span>
-        <span>xingyu</span><span class="brand-sub">.pm</span>
-      </a>
-
-      <div class="ys-topbar-right">
-        <nav aria-label="主导航" class="nav" id="primary-nav">
-          <a href="#work">作品</a>
-          <a href="#judgement">判断</a>
-          <a href="#experience">经历</a>
-          <a href="#contact">联系</a>
-          <a class="nav-accent" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
-        </nav>
-        <span aria-hidden="true" class="ys-scroll-pct tabular" id="ys-scroll-pct">000%</span>
-        <button aria-controls="primary-nav" aria-expanded="false" class="menu-btn" type="button">菜单</button>
-      </div>
-    </header>
 
     <div class="ys-hero-yang">
       <div class="ys-hero-display">
@@ -80,7 +83,7 @@
         </h1>
 
         <p class="ys-hero-tagline">
-          十年金融科技 <span class="ys-sep">|</span> <span class="ys-hero-hl">产品经理</span> <span class="ys-sep">|</span> 独立设计与开发
+          十年金融科技 <span class="ys-sep">|</span> <span class="ys-hero-hl ys-hl-wrap">产品经理<svg aria-hidden="true" class="ys-hl-underline" preserveAspectRatio="none" viewBox="0 0 120 12"><path d="M2 9 C 34 2, 86 2, 118 7" fill="none" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></svg></span> <span class="ys-sep">|</span> 独立设计与开发
         </p>
 
         <div class="ys-hero-links">
@@ -323,7 +326,7 @@
       </div>
     </div>
 
-    <a aria-label="2026 AI 工具年度回顾：追新，试用，留下" class="ys-annual-entry ys-reveal" data-reveal-delay="80" href="cases/agent-year.html">
+    <a aria-label="2026 AI 工具年度回顾：追新，试用，留下" class="ys-annual-entry ys-reveal" data-reveal-delay="80" data-spot="" href="cases/agent-year.html">
       <div>
         <div class="ys-annual-meta">
           <span class="ys-annual-badge">ANNUAL LEDGER · 2026</span>
@@ -333,25 +336,25 @@
         <h3 class="ys-annual-title">追新，试用，留下：我的 2026 AI 工具年度回顾</h3>
         <p class="ys-annual-desc">2026 年我用了 17 个 AI 工具。追新，试用，留下——这是留下来的那些。按各工具独立日志与平台口径整理成 GitHub 风格年度热力图墙。</p>
         <div class="flagship-links">
-          <span class="text-link ys-annual-cta">查看 2026 年度热力图墙 <span aria-hidden="true" class="ys-cta-arrow">→</span></span>
+          <span class="text-link ys-annual-cta">查看 2026 年度热力图墙 <span aria-hidden="true" class="xy-arrow-swap"><span>→</span><span>→</span></span></span>
         </div>
       </div>
 
       <div class="ys-annual-stats">
         <div class="ys-annual-stat">
-          <strong>480.5 亿</strong>
+          <strong data-countup="" data-decimals="1" data-duration="1100" data-from="0" data-suffix=" 亿" data-to="480.5">480.5 亿</strong>
           <span>总计 token · 各口径并列</span>
         </div>
         <div class="ys-annual-stat">
-          <strong>11.15 亿</strong>
+          <strong data-countup="" data-decimals="2" data-duration="1100" data-from="0" data-suffix=" 亿" data-to="11.15">11.15 亿</strong>
           <span>最高单日 · Codex 11-04</span>
         </div>
         <div class="ys-annual-stat">
-          <strong>17 个工具</strong>
+          <strong data-countup="" data-decimals="0" data-duration="900" data-from="0" data-suffix=" 个工具" data-to="17">17 个工具</strong>
           <span>在册 · 13 个有记录</span>
         </div>
         <div class="ys-annual-stat">
-          <strong>276 天</strong>
+          <strong data-countup="" data-decimals="0" data-duration="1000" data-from="0" data-suffix=" 天" data-to="276">276 天</strong>
           <span>有使用记录 · 占 82.6%</span>
         </div>
       </div>
@@ -383,6 +386,34 @@
               <div class="ys-j-card">
                 <span class="ys-j-eyebrow">AUTONOMY SLIDER · 渐进式信任与人机控制权</span>
                 <p>很多 AI 产品一上来就追求「一键全自动」，结果反而把用户推向最糟糕的二选一：要么完全不敢用，要么翻车后彻底失去信任。真正成熟的人机交互不是非黑即白的开关，而是一条连续的「自治滑块」——高频、低风险、可逆的环节让系统自动跑完；涉及核心判断、外部写入或不可逆成本的节点，必须把审批门禁、差异对比与中断权交回给人。用户不是一次性把信任交给 AI 的，而是在一次次「看得见过程、随时能接管」的协作里，自己把滑块往右推。</p>
+                <div class="ys-autonomy-widget" data-autonomy-widget="" data-level="1">
+                  <div class="ys-auto-head">
+                    <span class="ys-auto-kicker">INTERACTIVE DEMO · 拨动自治滑块预览权限变化</span>
+                    <span aria-live="polite" class="ys-auto-badge" data-auto-badge="">L2 · 门禁协同（默认推荐）</span>
+                  </div>
+                  <div class="ys-auto-track-wrap">
+                    <input aria-label="AI 自治程度滑块" class="ys-auto-range" data-auto-range="" max="2" min="0" step="1" type="range" value="1"/>
+                    <div class="ys-auto-stops" role="group" aria-label="预设自治档位">
+                      <button aria-pressed="false" class="ys-auto-stop" data-auto-stop="0" type="button"><span>L1</span> 辅助建议</button>
+                      <button aria-pressed="true" class="ys-auto-stop" data-auto-stop="1" type="button"><span>L2</span> 门禁协同</button>
+                      <button aria-pressed="false" class="ys-auto-stop" data-auto-stop="2" type="button"><span>L3</span> 低风险自跑</button>
+                    </div>
+                  </div>
+                  <div class="ys-auto-rows">
+                    <div class="ys-auto-row">
+                      <span>只读检索 &amp; 沙箱算术</span>
+                      <b class="ys-auto-pill" data-auto-perm="read" data-tone="run">自动跑完</b>
+                    </div>
+                    <div class="ys-auto-row">
+                      <span>改写配置 &amp; 外部写入</span>
+                      <b class="ys-auto-pill" data-auto-perm="write" data-tone="confirm">二次审批门禁</b>
+                    </div>
+                    <div class="ys-auto-row">
+                      <span>交易下单 &amp; 不可逆删除</span>
+                      <b class="ys-auto-pill" data-auto-perm="deny" data-tone="deny">红线强拦截（锁定）</b>
+                    </div>
+                  </div>
+                </div>
                 <a class="ys-j-ref" href="cases/foremen/index.html">↳ 对应实践：foremen 主从分权、Hook 拦截与 2 轮熔断 →</a>
               </div>
             </div>
@@ -481,48 +512,48 @@
           <h3>头部财险深圳分公司</h3>
           <p class="career-track">开发 / 综合运维 → 管理类应用团队负责人 → 金融科技部主管</p>
         </div>
-        <span class="company-span"><strong>2016.08</strong> 至今（<strong>10</strong> 年）</span>
+        <span class="company-span"><strong>2016.08</strong> 至今（<strong data-countup="" data-duration="900" data-from="0" data-to="10">10</strong> 年）</span>
       </div>
 
       <ol class="ys-exp-grid">
-        <li class="ys-exp-card is-current ys-reveal" data-reveal-delay="0">
+        <li class="ys-exp-card is-current ys-reveal" data-reveal-delay="0" data-spot="">
           <div class="ys-exp-card-top">
             <span>01</span>
             <span>2024.01 至今</span>
           </div>
           <h4>金融科技部主管 / 运营条线负责人</h4>
-          <p>统筹运营核心系统与 AI 项目立项、评审与验收；主导理赔影像智能分流全量上线，并落地 RPA 自动派单，支撑 <strong>1</strong> 名调度坐席服务约 <strong>200</strong> 名一线查勘理赔人员。</p>
+          <p>统筹运营核心系统与 AI 项目立项、评审与验收；主导理赔影像智能分流全量上线，并落地 RPA 自动派单，支撑 <strong>1</strong> 名调度坐席服务约 <strong data-countup="" data-duration="1000" data-from="0" data-to="200">200</strong> 名一线查勘理赔人员。</p>
         </li>
 
-        <li class="ys-exp-card ys-reveal" data-reveal-delay="90">
+        <li class="ys-exp-card ys-reveal" data-reveal-delay="90" data-spot="">
           <div class="ys-exp-card-top">
             <span>02</span>
             <span>2020.01 – 2024.01</span>
           </div>
           <h4>管理类应用团队负责人</h4>
-          <p>带队重构核心微信业务平台与理赔外派工单系统，平台年服务约 <strong>20 万</strong>人次、承载约 <strong>98%</strong> 线上出单链路。</p>
+          <p>带队重构核心微信业务平台与理赔外派工单系统，平台年服务约 <strong data-countup="" data-duration="1000" data-from="0" data-suffix=" 万" data-to="20">20 万</strong>人次、承载约 <strong data-countup="" data-duration="1000" data-from="0" data-suffix="%" data-to="98">98%</strong> 线上出单链路。</p>
         </li>
 
-        <li class="ys-exp-card ys-reveal" data-reveal-delay="180">
+        <li class="ys-exp-card ys-reveal" data-reveal-delay="180" data-spot="">
           <div class="ys-exp-card-top">
             <span>03</span>
             <span>2016.08 – 2020.01</span>
           </div>
           <h4>开发 / 综合运维</h4>
-          <p>负责核心支付与开放对接平台研发运维，沉淀 <strong>8</strong> 类标准接口契约，年均支撑约 <strong>80</strong> 个合作项目、累计接入约 <strong>160</strong> 家机构。</p>
+          <p>负责核心支付与开放对接平台研发运维，沉淀 <strong>8</strong> 类标准接口契约，年均支撑约 <strong data-countup="" data-duration="950" data-from="0" data-to="80">80</strong> 个合作项目、累计接入约 <strong data-countup="" data-duration="1000" data-from="0" data-to="160">160</strong> 家机构。</p>
         </li>
       </ol>
 
       <div aria-label="能力边界与技术栈" class="ys-cap-strip ys-reveal" data-reveal-delay="140">
-        <div class="ys-cap-col">
+        <div class="ys-cap-col" data-spot="">
           <span class="ys-cap-label">01 · 金融业务与管理</span>
           <p class="ys-cap-text">10 年头部财险运营与核心系统 · 跨条线 AI 立项 / 评审 / 验收 · 研发与运营团队带队</p>
         </div>
-        <div class="ys-cap-col">
+        <div class="ys-cap-col" data-spot="">
           <span class="ys-cap-label">02 · AI 产品与评测</span>
           <p class="ys-cap-text">Agent 任务拆解与人机控制权 · 三层隔离 Eval / 盲抽验收 · 算力账与无 AI 降级兜底</p>
         </div>
-        <div class="ys-cap-col">
+        <div class="ys-cap-col" data-spot="">
           <span class="ys-cap-label">03 · 独立全栈与工程</span>
           <p class="ys-cap-text">Next.js / FastAPI / Python 沙箱 · 多 Agent Hooks &amp; 日志复盘 · iOS + Watch 端侧原型</p>
         </div>
@@ -543,7 +574,7 @@
       <h2 class="ys-contact-title" data-split-group=""><span class="split-line"><span>正在看金融 Agent </span></span><span class="split-line"><span>产品经理的机会（深圳）。</span></span></h2>
 
       <div class="ys-contact-cluster ys-reveal" data-reveal-delay="80">
-        <a class="ys-contact-pill is-solid" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF ↗</a>
+        <a class="ys-contact-pill is-solid" href="assets/xingyu-resume.pdf?v=20261202g" rel="noopener" target="_blank">简历 PDF <span aria-hidden="true" class="xy-arrow-swap"><span>↗</span><span>↗</span></span></a>
         <a class="ys-contact-pill" href="mailto:xingyujeff@gmail.com">邮箱：xingyujeff@gmail.com</a>
         <button class="ys-contact-pill" data-copy-email="xingyujeff@gmail.com" type="button">复制邮箱</button>
       </div>

@@ -101,6 +101,37 @@
     updatePct();
   }
 
+  /* Smart Sticky Topbar (FinDesk SiteHeader pattern: frosted on scroll, hide down, reveal up) */
+  var topbar = document.getElementById('ys-topbar');
+  if (topbar) {
+    var navEl = document.getElementById('primary-nav');
+    var lastScrollY = window.scrollY;
+    var topbarRaf = false;
+    var syncTopbar = function () {
+      topbarRaf = false;
+      var y = window.scrollY;
+      var navOpen = navEl && navEl.classList.contains('open');
+      if (y > 24 || navOpen) topbar.setAttribute('data-scrolled', 'true');
+      else topbar.removeAttribute('data-scrolled');
+
+      if (navOpen || y <= 420) {
+        topbar.removeAttribute('data-hidden');
+        lastScrollY = y;
+      } else if (Math.abs(y - lastScrollY) > 6) {
+        if (y > lastScrollY) topbar.setAttribute('data-hidden', 'true');
+        else topbar.removeAttribute('data-hidden');
+        lastScrollY = y;
+      }
+    };
+    syncTopbar();
+    window.addEventListener('scroll', function () {
+      if (!topbarRaf) {
+        topbarRaf = true;
+        requestAnimationFrame(syncTopbar);
+      }
+    }, { passive: true });
+  }
+
   /* Hero Portrait Scroll Auto-Swap (suit by default at top -> work when scrolled) */
   var portraitEl = document.querySelector('.hero-portrait');
   if (portraitEl) {
@@ -274,7 +305,9 @@
         if (sel && sel.trim().length > 0) return;
         var primaryLink = card.querySelector('.flagship-title a, .flagship-links a.text-link');
         if (primaryLink && primaryLink.getAttribute('href')) {
-          window.location.href = primaryLink.getAttribute('href');
+          var targetHref = primaryLink.getAttribute('href');
+          if (window.__xyNavigateFade) window.__xyNavigateFade(targetHref);
+          else window.location.href = targetHref;
         }
       }
     });
@@ -376,6 +409,76 @@
       });
     });
   });
+
+  /* L3-A: Interactive Autonomy Slider inside #judgement #01 */
+  var widget = document.querySelector('[data-autonomy-widget]');
+  if (widget) {
+    var range = widget.querySelector('[data-auto-range]');
+    var stops = Array.prototype.slice.call(widget.querySelectorAll('[data-auto-stop]'));
+    var badge = widget.querySelector('[data-auto-badge]');
+    var readPill = widget.querySelector('[data-auto-perm="read"]');
+    var writePill = widget.querySelector('[data-auto-perm="write"]');
+    var denyPill = widget.querySelector('[data-auto-perm="deny"]');
+
+    var STATES = [
+      {
+        badge: 'L1 · 辅助建议（人工触发为主）',
+        read: { text: '人工触发后执行', tone: 'manual' },
+        write: { text: '完全人工操作', tone: 'manual' },
+        deny: { text: '红线强拦截（锁定）', tone: 'deny' }
+      },
+      {
+        badge: 'L2 · 门禁协同（默认推荐）',
+        read: { text: '自动跑完', tone: 'run' },
+        write: { text: '二次审批门禁', tone: 'confirm' },
+        deny: { text: '红线强拦截（锁定）', tone: 'deny' }
+      },
+      {
+        badge: 'L3 · 低风险自跑（可中断可回溯）',
+        read: { text: '自动跑完 + 定时巡检', tone: 'run' },
+        write: { text: '二次审批 + 差异对比', tone: 'confirm' },
+        deny: { text: '红线强拦截（锁定）', tone: 'deny' }
+      }
+    ];
+
+    var applyLevel = function (lv) {
+      var idx = Math.max(0, Math.min(2, Number(lv) || 0));
+      var cfg = STATES[idx];
+      widget.setAttribute('data-level', String(idx));
+      if (range) {
+        range.value = String(idx);
+        range.style.setProperty('--auto-pct', (idx * 50) + '%');
+      }
+      if (badge) badge.textContent = cfg.badge;
+      stops.forEach(function (btn) {
+        var on = Number(btn.getAttribute('data-auto-stop')) === idx;
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      if (readPill) {
+        readPill.textContent = cfg.read.text;
+        readPill.setAttribute('data-tone', cfg.read.tone);
+      }
+      if (writePill) {
+        writePill.textContent = cfg.write.text;
+        writePill.setAttribute('data-tone', cfg.write.tone);
+      }
+      if (denyPill) {
+        denyPill.textContent = cfg.deny.text;
+        denyPill.setAttribute('data-tone', cfg.deny.tone);
+      }
+    };
+
+    if (range) {
+      range.addEventListener('input', function () { applyLevel(range.value); });
+      range.addEventListener('change', function () { applyLevel(range.value); });
+    }
+    stops.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLevel(btn.getAttribute('data-auto-stop'));
+      });
+    });
+    applyLevel(widget.getAttribute('data-level') || 1);
+  }
 })();
 
 /* FinDesk Card 01 cascading 3-module triptych controller */

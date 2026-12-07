@@ -18,8 +18,8 @@
 <meta content="保司理赔流水线前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 25%；上线后针对「被跳过通道」人工盲抽 1,650 张，均无漏检。" property="og:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" name="twitter:image"/>
 <link href="../assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
-<link href="../assets/styles.css?v=20261203c" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=20261203c"></script>
+<link href="../assets/styles.css?v=20261208a" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=20261208a"></script>
 <style>
   .fd-mag .fd-mag-list {
     margin: 0 0 1.25em 1.25rem;
@@ -124,17 +124,79 @@
       </figure>
 
       <p>为了让轻量模型扛住高并发、同时保证业务规则随时可调，我们将整条理赔影像流水线拆解为三路分流架构：</p>
-      <pre class="fd-arch-pre">[ 1. 车主 / 查勘员上传理赔照片 ]（混杂医疗维修单据、标准证件、事故现场与物损照）
-       │
-       ├──► 标准证件（身份证 / 银行卡 / 标准发票） ──► 原有专用高速 OCR 通道
-       │
-       └──► 非标长尾照片 ──► [ 2. 前置轻量门控：23 类物理外观识别 + 查独立路由配置表 ]
-                                    │
-                                    ├──► 命中 17 类带字视觉类 / 或置信度低于阈值
-                                    │         ──► 全部放行送入视觉大模型（测试集召回 99.63%）
-                                    │
-                                    └──► 高置信度命中 6 类无字现场/物损照
-                                              ──► 直接跳过归档（生产 VLM 调用次数减少约 25%）</pre>
+      <div class="ir-router-card" data-observe="" data-spot="">
+        <div class="ir-router-head">
+          <span class="ir-router-tag">LIVE ROUTING · 影像三路分流与双层门控</span>
+          <div aria-hidden="true" class="ir-router-legend">
+            <span><i style="background:#1f8a5b"></i>高速 OCR 通道</span>
+            <span><i style="background:#2f3beb"></i>视觉大模型 VLM</span>
+            <span><i style="background:#64748b"></i>直接跳过省算力</span>
+          </div>
+        </div>
+        <svg aria-label="理赔影像三路分流动态流程图" class="ir-router-svg" viewBox="0 0 960 320">
+          <defs>
+            <marker id="ir-arr-g" markerHeight="6" markerWidth="6" orient="auto" refX="5" refY="3"><path d="M0,0 L6,3 L0,6 Z" fill="#1f8a5b"/></marker>
+            <marker id="ir-arr-b" markerHeight="6" markerWidth="6" orient="auto" refX="5" refY="3"><path d="M0,0 L6,3 L0,6 Z" fill="#2f3beb"/></marker>
+            <marker id="ir-arr-s" markerHeight="6" markerWidth="6" orient="auto" refX="5" refY="3"><path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/></marker>
+          </defs>
+          <!-- Paths -->
+          <path d="M188 156 C 245 156, 255 68, 340 68" fill="none" id="ir-lane-in-fast" stroke="rgba(31,138,91,.34)" stroke-width="2.2"/>
+          <path d="M510 68 L642 68" fill="none" id="ir-lane-fast-out" marker-end="url(#ir-arr-g)" stroke="#1f8a5b" stroke-width="2.2"/>
+          <path d="M188 164 C 245 164, 255 210, 340 210" fill="none" id="ir-lane-in-gate" stroke="rgba(21,23,20,.25)" stroke-width="2.2"/>
+          <path d="M540 202 C 590 202, 595 160, 642 160" fill="none" id="ir-lane-vlm" marker-end="url(#ir-arr-b)" stroke="#2f3beb" stroke-width="2.2"/>
+          <path d="M540 218 C 590 218, 595 262, 642 262" fill="none" id="ir-lane-skip" marker-end="url(#ir-arr-s)" stroke="#64748b" stroke-dasharray="5 4" stroke-width="2"/>
+
+          <!-- Animated signal dots (hidden if reduced motion) -->
+          <circle class="ir-flow-dot" fill="#1f8a5b" r="4.5">
+            <animateMotion calcMode="spline" dur="1.7s" keySplines="0.65 0 0.35 1" keyTimes="0;1" repeatCount="indefinite"><mpath href="#ir-lane-in-fast"/></animateMotion>
+          </circle>
+          <circle class="ir-flow-dot" fill="#1f8a5b" r="4.5">
+            <animateMotion begin="0.85s" calcMode="spline" dur="1.3s" keySplines="0.65 0 0.35 1" keyTimes="0;1" repeatCount="indefinite"><mpath href="#ir-lane-fast-out"/></animateMotion>
+          </circle>
+          <circle class="ir-flow-dot" fill="#151714" r="4.5">
+            <animateMotion calcMode="spline" dur="1.8s" keySplines="0.65 0 0.35 1" keyTimes="0;1" repeatCount="indefinite"><mpath href="#ir-lane-in-gate"/></animateMotion>
+          </circle>
+          <circle class="ir-flow-dot" fill="#2f3beb" r="4.5">
+            <animateMotion begin="0.7s" calcMode="spline" dur="1.9s" keySplines="0.65 0 0.35 1" keyTimes="0;1" repeatCount="indefinite"><mpath href="#ir-lane-vlm"/></animateMotion>
+          </circle>
+          <circle class="ir-flow-dot" fill="#64748b" r="4">
+            <animateMotion begin="1.0s" calcMode="spline" dur="2.1s" keySplines="0.65 0 0.35 1" keyTimes="0;1" repeatCount="indefinite"><mpath href="#ir-lane-skip"/></animateMotion>
+          </circle>
+
+          <!-- Node 1: Upload -->
+          <rect fill="#fbfaf7" height="74" rx="10" stroke="rgba(21,23,20,.16)" width="170" x="18" y="123"/>
+          <text fill="#1f6f54" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="32" y="146">01 · INPUT</text>
+          <text fill="#151714" font-size="14" font-weight="600" x="32" y="167">上传理赔照片</text>
+          <text fill="#656b67" font-size="11.5" x="32" y="185">车主 / 查勘员混拍</text>
+
+          <!-- Node 2A: Standard Docs -->
+          <rect fill="#f2f7f4" height="62" rx="10" stroke="rgba(31,138,91,.38)" width="170" x="340" y="37"/>
+          <text fill="#1f6f54" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="354" y="59">标准证件</text>
+          <text fill="#151714" font-size="12.5" font-weight="600" x="354" y="80">身份证 / 银行卡 / 发票</text>
+
+          <!-- Node 2B: 23-class Gate -->
+          <rect fill="#fbfaf7" height="80" rx="10" stroke="rgba(21,23,20,.26)" stroke-width="1.4" width="200" x="340" y="170"/>
+          <text fill="#1f6f54" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="354" y="193">02 · PRE-GATE</text>
+          <text fill="#151714" font-size="13.5" font-weight="600" x="354" y="214">23 类物理外观门控</text>
+          <text fill="#656b67" font-size="11.5" x="354" y="234">+ 后台独立路由阈值表</text>
+
+          <!-- Output A: Fast OCR -->
+          <rect fill="#fbfaf7" height="62" rx="10" stroke="rgba(31,138,91,.42)" width="294" x="648" y="37"/>
+          <text fill="#1f6f54" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="59">FAST LANE · OCR</text>
+          <text fill="#151714" font-size="13.5" font-weight="600" x="664" y="81">专用高速 OCR 流水线</text>
+
+          <!-- Output B: VLM -->
+          <rect fill="#f5f6ff" height="66" rx="10" stroke="rgba(47,59,235,.4)" width="294" x="648" y="127"/>
+          <text fill="#2f3beb" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="149">17 类带字 / 低置信度</text>
+          <text fill="#151714" font-size="13.5" font-weight="600" x="664" y="170">送入视觉大模型 VLM（召回 99.63%）</text>
+
+          <!-- Output C: Skip -->
+          <rect fill="#f8fafc" height="64" rx="10" stroke="rgba(100,116,139,.35)" width="294" x="648" y="229"/>
+          <text fill="#475569" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="251">6 类无字现场 / 物损照</text>
+          <text fill="#151714" font-size="13.5" font-weight="600" x="664" y="272">高置信跳过归档（调用量 -25%）</text>
+        </svg>
+        <p class="ir-router-cap">视觉感知（23 类外观 + 置信度）与业务放行阈值完全解耦：存疑样本全部放行 VLM 兜底，仅高置信无字现场照直接跳过。</p>
+      </div>
     </section>
 
     <!-- ============ 03 · 产品权衡 ============ -->
@@ -267,6 +329,26 @@
     <!-- ============ 核心成果汇总 ============ -->
     <section class="fd-mag-chapter" id="outcomes">
       <span class="fd-chap-eyebrow">核心成果</span>
+      <div class="fd-proof-strip" data-observe="">
+        <div class="fd-proof-cell" data-spot="">
+          <span class="fd-proof-kicker">RECALL REDLINE</span>
+          <span class="fd-proof-num" data-countup="" data-decimals="2" data-duration="1200" data-from="85" data-suffix="%" data-to="99.63">99.63%</span>
+          <p class="fd-proof-desc">2,464 张独立测试集需识字单据召回率</p>
+          <span aria-hidden="true" class="fd-bar-track" data-tone="good"><i style="--w:99.6%;--bd:120ms"></i></span>
+        </div>
+        <div class="fd-proof-cell" data-spot="">
+          <span class="fd-proof-kicker">VLM CALL VOLUME</span>
+          <span class="fd-proof-num" data-countup="" data-decimals="0" data-duration="1100" data-from="0" data-prefix="-" data-suffix="%" data-to="25">-25%</span>
+          <p class="fd-proof-desc">生产环境视觉大模型请求调用次数压降</p>
+          <span aria-hidden="true" class="fd-bar-track" data-tone="blue"><i style="--w:25%;--bd:220ms"></i></span>
+        </div>
+        <div class="fd-proof-cell" data-spot="">
+          <span class="fd-proof-kicker">BLIND CHECK · 95% CI</span>
+          <span class="fd-proof-num"><span data-countup="" data-decimals="0" data-duration="700" data-from="0" data-to="0">0</span> / <span data-comma="1" data-countup="" data-decimals="0" data-duration="1200" data-from="0" data-to="1650">1,650</span></span>
+          <p class="fd-proof-desc">线上「跳过池」人工盲抽零漏检</p>
+          <span aria-hidden="true" class="fd-bar-track" data-tone="good"><i style="--w:100%;--bd:320ms"></i></span>
+        </div>
+      </div>
       <div class="fd-table-wrap" style="margin-top:8px;">
         <table>
           <thead>

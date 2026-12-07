@@ -18,8 +18,8 @@
 <meta content="FinDesk：面向个人与轻量级投研场景的 AI 研究工作台。通过确定性代码计算、事实分级溯源、快慢分离调度与持仓上下文贯通，解决通用大模型在严肃金融场景中不敢信、不好用、与决策脱节的核心痛点。" name="twitter:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" name="twitter:image"/>
 <link href="../assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
-<link href="../assets/styles.css?v=20261203c" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=20261203c"></script>
+<link href="../assets/styles.css?v=20261208a" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=20261208a"></script>
 </head>
 <body class="fd-mag">
 <a class="skip" href="#main">跳到正文</a>
@@ -375,10 +375,14 @@
       </p>
 
       <div class="fd-metric-strip">
-        <div class="fd-metric-card">
-          <span class="fd-m-num">26.67% → 4.3%</span>
+        <div class="fd-metric-card" data-observe="">
+          <span class="fd-m-num">26.67% → <span data-countup="" data-decimals="1" data-duration="1400" data-from="26.67" data-suffix="%" data-to="4.3">4.3%</span></span>
           <h4>幻觉显著压降</h4>
           <p>构建 <strong>120</strong> 条三层隔离评测集，通过「数字交代码 + 缺失显式声明」工程护栏，将开发集「编造财务数字」错误率从 <strong>26.67%</strong> 降至 <strong>4.3%</strong>。剩余主要来自发稿时间与数据实际产生时间不一致，已在后处理流程通过实时数据兜底解决。</p>
+          <div aria-hidden="true" class="fd-bar-list">
+            <div class="fd-bar-row"><span>Before</span><span class="fd-bar-track"><i style="--w:100%;--bd:120ms"></i></span><b>26.67%</b></div>
+            <div class="fd-bar-row"><span>FinDesk</span><span class="fd-bar-track" data-tone="good"><i style="--w:16.1%;--bd:260ms"></i></span><b>4.3%</b></div>
+          </div>
         </div>
         <div class="fd-metric-card">
           <span class="fd-m-num">几秒 / 分钟级 / 3–5 分钟</span>

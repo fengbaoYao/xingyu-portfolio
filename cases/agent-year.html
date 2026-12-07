@@ -133,18 +133,63 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;b
   .led .tag{display:none}
   .led .fig{min-width:0}
 }
+
+/* Dark Editorial Motion Layer (Topbar + Cross-fade + Spotlight + Reveal) */
+html.xy-page-leaving{opacity:0;transition:opacity 170ms cubic-bezier(.22,1,.36,1);pointer-events:none}
+@keyframes ayFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html.xy-page-entering body>main,html.xy-page-entering .wrap{animation:ayFadeIn 220ms cubic-bezier(.22,1,.36,1) both}
+
+.ay-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:110;pointer-events:none}
+.ay-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#4d6bfe);transition:width 80ms linear}
+
+.ay-topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;border-bottom:1px solid transparent;
+  transition:transform 320ms cubic-bezier(.22,1,.36,1),background-color 240ms ease,border-color 240ms ease,padding 240ms ease}
+.ay-topbar[data-scrolled="true"]{padding:10px 0;background:rgba(13,17,23,.86);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.ay-topbar[data-hidden="true"]{transform:translateY(-108%)}
+.ay-topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ay-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:var(--mono);font-size:12px;color:var(--ink2);
+  padding:5px 11px;border:1px solid var(--line);border-radius:999px;transition:color .18s ease,border-color .18s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+.ay-back:hover{color:var(--ink);border-color:#484f58;transform:translateY(-1px)}
+.ay-title-chip{font-family:var(--mono);font-size:11.5px;color:var(--mut);letter-spacing:.04em;white-space:nowrap}
+.hero{padding-top:106px}
+
+.stat,.hm-card{position:relative;overflow:hidden;transition:transform 240ms cubic-bezier(.22,1,.36,1),border-color 220ms ease}
+.stat:hover,.hm-card:hover{transform:translateY(-2px);border-color:#3d444d}
+.stat[data-spot]::before,.hm-card[data-spot]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,123,84,.10),transparent 68%);
+  transition:opacity 260ms ease;z-index:0}
+.stat[data-spot-active="true"]::before,.hm-card[data-spot-active="true"]::before{opacity:1}
+.stat>*,.hm-card>*{position:relative;z-index:1}
+
+:where(html.ay-anim) .ay-reveal{opacity:0;transform:translateY(14px);
+  transition:opacity 560ms cubic-bezier(.22,1,.36,1) var(--rd,0s),transform 560ms cubic-bezier(.22,1,.36,1) var(--rd,0s)}
+:where(html.ay-anim) .ay-reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html.xy-page-leaving,html.xy-page-entering .wrap,.ay-topbar,:where(html.ay-anim) .ay-reveal,.stat,.hm-card{
+    transition:none !important;animation:none !important;transform:none !important;opacity:1 !important}
+  .stat[data-spot]::before,.hm-card[data-spot]::before{display:none !important}
+}
 </style>
 </head>
 <body>
+<div aria-hidden="true" class="ay-progress"><i id="ayProgressFill"></i></div>
+<header class="ay-topbar" id="ayTopbar">
+  <div class="wrap ay-topbar-inner">
+    <a class="ay-back" href="../index.html#work" id="ayBackLink">← 返回主页</a>
+    <span class="ay-title-chip">2026 AI 工具年度回顾 · ANNUAL LEDGER</span>
+  </div>
+</header>
 <div class="tip" id="tip"></div>
 <div class="wrap">
   <div class="hero">
     <h1><span class="grad">追新，试用，留下。</span></h1>
     <div class="stats">
-      <div class="stat"><div class="v">480.5<em>亿</em></div><div class="k">总计 token · 各口径并列展示</div></div>
-      <div class="stat"><div class="v">11.15<em>亿</em></div><div class="k">最高单日 · Codex 11-04</div></div>
-      <div class="stat"><div class="v">17</div><div class="k">工具在册 · 13 个有记录</div></div>
-      <div class="stat"><div class="v">276<em>天</em></div><div class="k">有使用记录 · 占 82.6%</div></div>
+      <div class="stat ay-reveal" data-spot="" style="--rd:0s"><div class="v"><span data-ay-count="" data-decimals="1" data-from="0" data-to="480.5">480.5</span><em>亿</em></div><div class="k">总计 token · 各口径并列展示</div></div>
+      <div class="stat ay-reveal" data-spot="" style="--rd:0.06s"><div class="v"><span data-ay-count="" data-decimals="2" data-from="0" data-to="11.15">11.15</span><em>亿</em></div><div class="k">最高单日 · Codex 11-04</div></div>
+      <div class="stat ay-reveal" data-spot="" style="--rd:0.12s"><div class="v"><span data-ay-count="" data-decimals="0" data-from="0" data-to="17">17</span></div><div class="k">工具在册 · 13 个有记录</div></div>
+      <div class="stat ay-reveal" data-spot="" style="--rd:0.18s"><div class="v"><span data-ay-count="" data-decimals="0" data-from="0" data-to="276">276</span><em>天</em></div><div class="k">有使用记录 · 占 82.6%</div></div>
     </div>
   </div>
 
@@ -294,35 +339,75 @@ function paintHeat(canvas, tool, opts){
       lastM = m;
     }
   }
-  // cells
+  // cells (supports instant paint or animated Jan->Nov left-to-right wave)
   const positions = [];
+  const drawEmptyCell = (x, y) => {
+    ctx.fillStyle = "rgba(30,35,42,.5)";
+    ctx.beginPath();
+    ctx.roundRect(x, y, cell, cell, r);
+    ctx.fill();
+  };
+  const drawDataCell = (x, y, lv) => {
+    ctx.fillStyle = cellColor(tool.color, lv);
+    ctx.beginPath();
+    ctx.roundRect(x, y, cell, cell, r);
+    ctx.fill();
+    if(lv===5){
+      ctx.save();
+      ctx.shadowColor = tool.color;
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.restore();
+    }
+  };
+  const cellsMeta = [];
   for(let i=0;i<nDays;i++){
     const slot = dow0 + i;
     const wk = Math.floor(slot/7), row = slot%7;
     const x = gx + wk*(cell+gap), y = labelH + row*(cell+gap);
     const lv = levelOf(vals, vals[i]);
-    if(lv>=0){
-      ctx.fillStyle = cellColor(tool.color, lv);
-      ctx.beginPath();
-      ctx.roundRect(x, y, cell, cell, r);
-      ctx.fill();
-      // subtle glow for hottest
-      if(lv===5){
-        ctx.save();
-        ctx.shadowColor = tool.color;
-        ctx.shadowBlur = 6;
-        ctx.fill();
-        ctx.restore();
-      }
-    } else {
-      ctx.fillStyle = "rgba(30,35,42,.5)";
-      ctx.beginPath();
-      ctx.roundRect(x, y, cell, cell, r);
-      ctx.fill();
-    }
+    drawEmptyCell(x, y);
+    cellsMeta.push({x, y, wk, lv});
     positions.push({x,y,i:i+dayStart,v:vals[i]});
   }
-  return {positions, cell};
+  const paintImmediate = () => {
+    for(const c of cellsMeta){
+      if(c.lv>=0) drawDataCell(c.x, c.y, c.lv);
+    }
+  };
+  let played = false;
+  const playWave = () => {
+    if(played) return;
+    played = true;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      paintImmediate();
+      return;
+    }
+    let lastWk = -1;
+    const t0 = performance.now();
+    const dur = 680;
+    const frame = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const targetWk = Math.floor(eased * (weeks - 1));
+      if(targetWk > lastWk){
+        for(const c of cellsMeta){
+          if(c.lv>=0 && c.wk > lastWk && c.wk <= targetWk){
+            drawDataCell(c.x, c.y, c.lv);
+          }
+        }
+        lastWk = targetWk;
+      }
+      if(p < 1) requestAnimationFrame(frame);
+      else {
+        for(const c of cellsMeta){
+          if(c.lv>=0 && c.wk > lastWk) drawDataCell(c.x, c.y, c.lv);
+        }
+      }
+    };
+    requestAnimationFrame(frame);
+  };
+  return {positions, cell, playWave, paintImmediate};
 }
 
 // ── multi-color panorama painter ──
@@ -358,33 +443,66 @@ function paintHeatMulti(canvas, vals, colors, opts){
       lastM = m;
     }
   }
-  // levels from merged values
+  // levels from merged values (animated Jan->Nov wave)
   const positions = [];
+  const cellsMeta = [];
+  const drawEmpty = (x, y) => {
+    ctx.fillStyle = "rgba(30,35,42,.5)";
+    ctx.beginPath(); ctx.roundRect(x,y,cell,cell,r); ctx.fill();
+  };
+  const drawColored = (c) => {
+    if(c.v===0){
+      ctx.fillStyle = `rgb(${BG_CELL.join(',')})`;
+      ctx.beginPath(); ctx.roundRect(c.x,c.y,cell,cell,r); ctx.fill();
+    } else {
+      const lv = levelOf(vals, c.v);
+      const rgb = hex2rgb(c.color||"#888");
+      const t = [.3,.48,.66,.85,1][lv-1];
+      const col = mix(BG_CELL, rgb, t);
+      ctx.fillStyle = `rgb(${col.join(',')})`;
+      ctx.beginPath(); ctx.roundRect(c.x,c.y,cell,cell,r); ctx.fill();
+      if(lv===5){
+        ctx.save(); ctx.shadowColor = c.color; ctx.shadowBlur = 6; ctx.fill(); ctx.restore();
+      }
+    }
+  };
   for(let i=0;i<nDays;i++){
     const slot = dow0 + i;
     const wk = Math.floor(slot/7), row = slot%7;
     const x = gx + wk*(cell+gap), y = labelH + row*(cell+gap);
     const v = vals[i];
-    if(v==null){
-      ctx.fillStyle = "rgba(30,35,42,.5)";
-      ctx.beginPath(); ctx.roundRect(x,y,cell,cell,r); ctx.fill();
-    } else if(v===0){
-      ctx.fillStyle = `rgb(${BG_CELL.join(',')})`;
-      ctx.beginPath(); ctx.roundRect(x,y,cell,cell,r); ctx.fill();
-    } else {
-      const lv = levelOf(vals, v);
-      const rgb = hex2rgb(colors[i]||"#888");
-      const t = [.3,.48,.66,.85,1][lv-1];
-      const c = mix(BG_CELL, rgb, t);
-      ctx.fillStyle = `rgb(${c.join(',')})`;
-      ctx.beginPath(); ctx.roundRect(x,y,cell,cell,r); ctx.fill();
-      if(lv===5){
-        ctx.save(); ctx.shadowColor = colors[i]; ctx.shadowBlur = 6; ctx.fill(); ctx.restore();
-      }
-    }
+    drawEmpty(x, y);
+    if(v!=null) cellsMeta.push({x, y, wk, v, color: colors[i]});
     positions.push({x,y,i,v,c:colors[i]});
   }
-  return {positions, cell};
+  const paintImmediate = () => { for(const c of cellsMeta) drawColored(c); };
+  let played = false;
+  const playWave = () => {
+    if(played) return;
+    played = true;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      paintImmediate();
+      return;
+    }
+    let lastWk = -1;
+    const t0 = performance.now();
+    const dur = 680;
+    const frame = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const targetWk = Math.floor(eased * (weeks - 1));
+      if(targetWk > lastWk){
+        for(const c of cellsMeta){
+          if(c.wk > lastWk && c.wk <= targetWk) drawColored(c);
+        }
+        lastWk = targetWk;
+      }
+      if(p < 1) requestAnimationFrame(frame);
+      else for(const c of cellsMeta) if(c.wk > lastWk) drawColored(c);
+    };
+    requestAnimationFrame(frame);
+  };
+  return {positions, cell, playWave, paintImmediate};
 }
 function bindTipMulti(canvas, meta, trials){
   canvas.addEventListener("mousemove", e=>{
@@ -430,9 +548,12 @@ function bindTip(canvas, meta, tool){
 
 // ── render wall ──
 const wallBox = document.getElementById("wallBox");
-function heatCard(t, mini){
+const pendingWaves = [];
+function heatCard(t, mini, idx){
   const card = document.createElement("div");
-  card.className = "hm-card";
+  card.className = "hm-card ay-reveal";
+  card.setAttribute("data-spot", "");
+  if(idx!=null) card.style.setProperty("--rd", Math.min(idx*0.04, 0.2)+"s");
   card.innerHTML = `<div class="hm-head">${icon(t)}<span class="nm">${t.name}</span><span class="st">${t.stance}</span><div class="fig"><b style="color:${t.color}">${t.display}</b><span>${t.prov}</span></div></div>`;
   const sc = document.createElement("div");
   sc.className = "hm-scroll";
@@ -443,18 +564,20 @@ function heatCard(t, mini){
   const shortWin = t.cat==="pa" ? {dayStart:(dateIdx("2026-08-01")),dayEnd:NDAYS-1} : {};
   const meta = paintHeat(cv, t, Object.assign(mini ? {cell:8,gap:3,radius:2} : {cell:12,gap:4,radius:3.5}, shortWin));
   bindTip(cv, meta, t);
+  pendingWaves.push({card, play: meta.playWave, immediate: meta.paintImmediate});
   return card;
 }
 // main rows
 const mains = TOOLS.filter(t=>t.cat==="main"&&t.hot&&DAILY[t.id]).sort((a,b)=>a.order-b.order);
-wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-label",textContent:"主力 Agent"}));
-mains.forEach(t=>wallBox.appendChild(heatCard(t,false)));
+wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-label ay-reveal",textContent:"主力 Agent"}));
+mains.forEach((t,i)=>wallBox.appendChild(heatCard(t,false,i)));
 // trial combined panorama
 const trials = TOOLS.filter(t=>t.cat==="trial"&&t.hot&&DAILY[t.id]).sort((a,b)=>a.order-b.order);
-wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-label",textContent:"试用 · 全年全景"}));
+wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-label ay-reveal",textContent:"试用 · 全年全景"}));
 (function(){
   const card = document.createElement("div");
-  card.className = "hm-card";
+  card.className = "hm-card ay-reveal";
+  card.setAttribute("data-spot", "");
   // legend: each trial tool with color dot + total
   const legend = trials.map(t=>`<span class="lg-item"><span class="lg-dot" style="background:${t.color}"></span>${t.name} <b>${t.display}</b></span>`).join("");
   card.innerHTML = `<div class="hm-head"><span class="nm">试用全景</span><span class="st">每天用得最多的那个显示哪个的颜色</span></div><div class="lg-row">${legend}</div>`;
@@ -465,7 +588,6 @@ wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-la
   sc.appendChild(cv);
   card.appendChild(sc);
   // merged data: per day pick the tool with max value
-  const merged = {id:"__trial_pano", color:"#888"};
   const ND = 334;
   const panoVals = new Array(ND).fill(null);
   const panoCol = new Array(ND).fill(null);
@@ -485,35 +607,161 @@ wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-la
   DAILY["__trial_pano"] = {values:panoVals, total:0};
   const meta = paintHeatMulti(cv, panoVals, panoCol, {cell:11,gap:3,radius:2.5});
   bindTipMulti(cv, meta, trials);
+  pendingWaves.push({card, play: meta.playWave, immediate: meta.paintImmediate});
   wallBox.appendChild(card);
 })();
 
 // pa minis
 const pas = TOOLS.filter(t=>t.cat==="pa"&&t.hot&&DAILY[t.id]).sort((a,b)=>a.order-b.order);
-wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-label",textContent:"Personal Agent 家族"}));
+wallBox.appendChild(Object.assign(document.createElement("div"),{className:"g-label ay-reveal",textContent:"Personal Agent 家族"}));
 const pg = document.createElement("div"); pg.className="mini-grid";
-pas.forEach(t=>pg.appendChild(heatCard(t,true)));
+pas.forEach((t,i)=>pg.appendChild(heatCard(t,true,i)));
 wallBox.appendChild(pg);
 const unNote = document.createElement("div");
+unNote.className = "ay-reveal";
 unNote.style.cssText = "margin-top:14px;font-size:12px;color:var(--mut);font-family:var(--mono)";
 unNote.textContent = "未计量：Cursor 25,525 条活动";
 wallBox.appendChild(unNote);
 
-// ── route + events ──
-document.getElementById("routeBox").innerHTML = BEATS.map(b=>`<div class="beat"><div class="when">${b.when}</div><div><h3>${b.h}</h3><p>${b.p}</p></div></div>`).join("");
-document.getElementById("eventsBox").innerHTML = EVENTS.map(e=>`<li><time>${e.d}</time><div class="en"><a href="${e.u}" target="_blank" rel="noopener">${e.n}</a><span>${e.s}</span></div></li>`).join("");
+// ── route + events (null-guarded) ──
+const routeBoxEl = document.getElementById("routeBox");
+if(routeBoxEl) routeBoxEl.innerHTML = BEATS.map(b=>`<div class="beat"><div class="when">${b.when}</div><div><h3>${b.h}</h3><p>${b.p}</p></div></div>`).join("");
+const eventsBoxEl = document.getElementById("eventsBox");
+if(eventsBoxEl) eventsBoxEl.innerHTML = EVENTS.map(e=>`<li><time>${e.d}</time><div class="en"><a href="${e.u}" target="_blank" rel="noopener">${e.n}</a><span>${e.s}</span></div></li>`).join("");
 
-// ── downloads ──
-document.getElementById("dlCsv").addEventListener("click",()=>{
+// ── downloads (null-guarded) ──
+const dlCsvEl = document.getElementById("dlCsv");
+if(dlCsvEl) dlCsvEl.addEventListener("click",()=>{
   const rows=[["date","tool","tokens"]];
   for(const t of TOOLS){const d=DAILY[t.id];if(!d)continue;d.values.forEach((v,i)=>{if(v!=null)rows.push([isoOf(i),t.id,v])})}
   const blob=new Blob(["﻿"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-year-daily.csv";a.click();URL.revokeObjectURL(a.href);
 });
-document.getElementById("dlJson").addEventListener("click",()=>{
+const dlJsonEl = document.getElementById("dlJson");
+if(dlJsonEl) dlJsonEl.addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify({tools:TOOLS,data:DAILY},null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agent-year-data.json";a.click();URL.revokeObjectURL(a.href);
 });
+
+// ── Dark Editorial Motion Engine (topbar + cross-fade + CountUp + heatmap wave + spotlight) ──
+(function(){
+  const rootEl = document.documentElement;
+  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{
+    const fadeTs = Number(sessionStorage.getItem('xingyu_fade_in')||'0');
+    if(fadeTs && Date.now()-fadeTs<5000){
+      sessionStorage.removeItem('xingyu_fade_in');
+      if(!reduce()){
+        rootEl.classList.add('xy-page-entering');
+        setTimeout(()=>rootEl.classList.remove('xy-page-entering'), 260);
+      }
+    }
+  }catch(e){}
+  const clearFade = () => rootEl.classList.remove('xy-page-leaving');
+  window.addEventListener('pageshow', clearFade);
+  window.addEventListener('pagehide', clearFade);
+
+  // Back to homepage with 180ms fade + scroll position restore
+  const backLink = document.getElementById('ayBackLink');
+  if(backLink){
+    backLink.addEventListener('click', e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+      e.preventDefault();
+      try{ sessionStorage.setItem('xingyu_restore_home','1'); }catch(err){}
+      if(reduce()){ location.href = backLink.href; return; }
+      try{ sessionStorage.setItem('xingyu_fade_in', String(Date.now())); }catch(err){}
+      rootEl.classList.add('xy-page-leaving');
+      setTimeout(()=>{ location.href = backLink.href; }, 165);
+    });
+  }
+
+  // Smart topbar & scroll progress
+  const barEl = document.getElementById('ayTopbar');
+  const progFill = document.getElementById('ayProgressFill');
+  let lastY = window.scrollY, scrollRaf = 0;
+  const onScroll = () => {
+    scrollRaf = 0;
+    const y = window.scrollY;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if(progFill) progFill.style.width = Math.min(100, Math.max(0, (y/max)*100)).toFixed(2) + '%';
+    if(barEl){
+      if(y>24) barEl.setAttribute('data-scrolled','true');
+      else barEl.removeAttribute('data-scrolled');
+      if(y<=320){ barEl.removeAttribute('data-hidden'); lastY=y; }
+      else if(Math.abs(y-lastY)>6){
+        if(y>lastY) barEl.setAttribute('data-hidden','true');
+        else barEl.removeAttribute('data-hidden');
+        lastY=y;
+      }
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', ()=>{ if(!scrollRaf) scrollRaf=requestAnimationFrame(onScroll); }, {passive:true});
+
+  // Hero KPI CountUp
+  document.querySelectorAll('[data-ay-count]').forEach(el=>{
+    const to = parseFloat(el.getAttribute('data-to')||'0');
+    const dec = parseInt(el.getAttribute('data-decimals')||'0', 10);
+    if(reduce()){ el.textContent = to.toFixed(dec); return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = (now) => {
+      const p = Math.min(1, (now-t0)/dur);
+      const eased = 1 - Math.pow(1-p, 3);
+      el.textContent = (to*eased).toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = to.toFixed(dec);
+    };
+    requestAnimationFrame(step);
+  });
+
+  // Reveal + Heatmap wave observer
+  if(reduce() || !('IntersectionObserver' in window)){
+    document.querySelectorAll('.ay-reveal').forEach(el=>el.classList.add('in'));
+    pendingWaves.forEach(w=>w.immediate());
+  } else {
+    rootEl.classList.add('ay-anim');
+    const waveMap = new WeakMap();
+    pendingWaves.forEach(w=>waveMap.set(w.card, w.play));
+    const io = new IntersectionObserver(entries=>{
+      for(const en of entries){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          const play = waveMap.get(en.target);
+          if(play) play();
+          io.unobserve(en.target);
+        }
+      }
+    }, {threshold:0.06, rootMargin:'0px 0px -3% 0px'});
+    document.querySelectorAll('.ay-reveal').forEach(el=>{
+      if(el.getBoundingClientRect().top < (window.innerHeight||900)*0.94){
+        el.classList.add('in');
+        const play = waveMap.get(el);
+        if(play) play();
+      } else io.observe(el);
+    });
+  }
+
+  // Dark pointer spotlight
+  if(!(window.matchMedia && window.matchMedia('(hover: none)').matches)){
+    let lastEl = null, sRaf = 0, pt = {x:0,y:0};
+    document.addEventListener('pointermove', e=>{
+      if(reduce()) return;
+      const t = e.target && e.target.closest ? e.target.closest('[data-spot]') : null;
+      if(!t){ if(lastEl){ lastEl.removeAttribute('data-spot-active'); lastEl=null; } return; }
+      if(lastEl && lastEl!==t) lastEl.removeAttribute('data-spot-active');
+      lastEl = t; pt.x = e.clientX; pt.y = e.clientY;
+      if(sRaf) return;
+      sRaf = requestAnimationFrame(()=>{
+        sRaf = 0;
+        if(!lastEl) return;
+        const r = lastEl.getBoundingClientRect();
+        lastEl.style.setProperty('--mx', (pt.x-r.left).toFixed(1)+'px');
+        lastEl.style.setProperty('--my', (pt.y-r.top).toFixed(1)+'px');
+        lastEl.setAttribute('data-spot-active','true');
+      });
+    }, {passive:true});
+  }
+})();
 </script>
 </body>
 </html>
