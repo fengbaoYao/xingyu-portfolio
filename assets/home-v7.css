@@ -1651,20 +1651,96 @@ html[data-motion="reduced"] .hero-portrait-stage {
   color: color-mix(in oklch, var(--fg) 84%, var(--bg));
   max-width: 56em;
 }
+
+/* Archival editorial hand-drawn pen & highlighter annotations */
+.ys-mark-title {
+  position: relative;
+  display: inline;
+  padding: 0 2px 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.2 Q 34 3.5, 62 6.8 T 118 5.4' fill='none' stroke='%23c4603a' stroke-width='2.4' stroke-linecap='round' opacity='0.76'/%3E%3Cpath d='M8 10.2 Q 52 7.2, 114 8.6' fill='none' stroke='%23c4603a' stroke-width='1.1' stroke-linecap='round' opacity='0.36'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 96%;
+  background-size: 0% 7px;
+  transition: background-size 520ms var(--ease) 140ms, color 180ms var(--ease);
+}
+.ys-j-item.in .ys-mark-title,
+html:not(.ys-anim) .ys-mark-title {
+  background-size: 100% 7px;
+}
+.ys-j-item.is-open .ys-mark-title {
+  color: var(--fg);
+}
+
+.ys-mark-hl {
+  display: inline;
+  background-color: transparent;
+  color: var(--fg);
+  font-weight: 500;
+  padding: 1px 4px 2px;
+  border-radius: 3px 6px 2px 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-image: linear-gradient(
+    104deg,
+    rgba(246, 212, 101, 0) 0.8%,
+    rgba(246, 212, 101, 0.50) 2.5%,
+    rgba(246, 212, 101, 0.38) 93%,
+    rgba(246, 212, 101, 0.14) 98.5%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 72%;
+  background-size: 0% 0.82em;
+  transition: background-size 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--md, 180ms);
+}
+.ys-j-item.is-open.in .ys-mark-hl,
+html:not(.ys-anim) .ys-j-item.is-open .ys-mark-hl {
+  background-size: 100% 0.82em;
+}
+
+.ys-mark-ul {
+  display: inline;
+  color: var(--fg);
+  font-weight: 500;
+  padding-bottom: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.8 Q 36 2.8, 78 6.2 T 158 4.8' fill='none' stroke='%23c4603a' stroke-width='2.1' stroke-linecap='round' opacity='0.82'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 6px;
+  transition: background-size 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--md, 180ms);
+}
+.ys-j-item.is-open.in .ys-mark-ul,
+html:not(.ys-anim) .ys-j-item.is-open .ys-mark-ul {
+  background-size: 100% 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ys-j-item,
   .ys-j-panel,
   .ys-j-plus,
-  .ys-j-trigger {
+  .ys-j-trigger,
+  .ys-mark-title,
+  .ys-mark-hl,
+  .ys-mark-ul {
     transition: none;
   }
+  .ys-mark-title { background-size: 100% 7px; }
+  .ys-j-item.is-open .ys-mark-hl { background-size: 100% 0.82em; }
+  .ys-j-item.is-open .ys-mark-ul { background-size: 100% 6px; }
 }
 html[data-motion="reduced"] .ys-j-item,
 html[data-motion="reduced"] .ys-j-panel,
 html[data-motion="reduced"] .ys-j-plus,
-html[data-motion="reduced"] .ys-j-trigger {
+html[data-motion="reduced"] .ys-j-trigger,
+html[data-motion="reduced"] .ys-mark-title,
+html[data-motion="reduced"] .ys-mark-hl,
+html[data-motion="reduced"] .ys-mark-ul {
   transition: none;
 }
+html[data-motion="reduced"] .ys-mark-title { background-size: 100% 7px; }
+html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-hl { background-size: 100% 0.82em; }
+html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 100% 6px; }
 
 /* ---------- 04 / experience · 3-Column Progression Cards (with inverted hero card) ---------- */
 .ys-exp-head {
