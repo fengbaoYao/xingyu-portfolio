@@ -961,39 +961,19 @@ html[data-motion="reduced"] .hero-portrait-stage {
   height: 100%;
   border-radius: inherit;
   background: var(--accent);
-  transition: width 160ms linear;
+  transition: width 240ms var(--ease);
 }
 .ys-deck[data-mode="stack"] .ys-work-progress {
   display: none;
 }
 
 @media (min-width: 861px) {
-  .ys-work-pin[data-work-runway="grid"] {
-    position: relative;
-    height: 440vh;
-  }
-  .ys-work-pin[data-work-runway="grid"] .ys-deck {
-    position: sticky;
-    top: 60px;
-    min-height: calc(100vh - 76px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .ys-work-pin[data-work-runway="stack"] {
-    height: auto;
-  }
-  .ys-work-pin[data-work-runway="stack"] .ys-deck {
-    position: static;
-    min-height: 0;
-    display: block;
-  }
-  .ys-work-pin[data-work-runway="grid"] .ys-work-head {
+  .ys-deck[data-mode="grid"] .ys-work-head {
     max-width: 960px;
     width: 100%;
     margin: 0 auto 12px;
   }
-  .ys-work-pin[data-work-runway="grid"] .ys-work-head .ys-sec-h2 {
+  .ys-deck[data-mode="grid"] .ys-work-head .ys-sec-h2 {
     font-size: clamp(1.9rem, 1.35rem + 1.8vw, 2.85rem);
   }
 }
@@ -2061,15 +2041,6 @@ html[data-motion="reduced"] .ys-j-trigger {
   .ys-cap-strip,
   .ys-dir-grid {
     grid-template-columns: 1fr;
-  }
-  .ys-work-pin,
-  .ys-work-pin[data-work-runway="grid"] {
-    height: auto !important;
-  }
-  .ys-work-pin[data-work-runway="grid"] .ys-deck {
-    position: static !important;
-    min-height: 0 !important;
-    display: block !important;
   }
   .ys-work-progress,
   .ys-skip-work {

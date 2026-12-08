@@ -193,7 +193,7 @@
   }
 })();
 
-/* #work unified 5-project Grid & Fanned Stack controller (native sticky scroll runway) */
+/* #work unified 5-project Grid & Fanned Stack controller (single-screen wheel-step + big-flick escape) */
 (function () {
   var deck = document.querySelector('.ys-deck');
   if (!deck) return;
@@ -211,9 +211,22 @@
   var pinEl = deck.closest('.ys-work-pin') || deck;
   var activeIdx = 0;
   var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'grid');
-  var STICKY_TOP = 60;
-  var programmaticUntil = 0;
-  var scrollRaf = 0;
+  var lastSwitchTs = 0;
+  var STEP_COOLDOWN = 480;
+  var BIG_DELTA = 260;       // single deliberate big wheel tick -> escape to prev/next section
+  var BURST_DELTA = 720;     // fast cumulative flick -> escape to prev/next section
+  var BURST_WINDOW = 220;
+  var BYPASS_MS = 750;
+  var burstSum = 0;
+  var burstStartTs = 0;
+  var bypassUntil = 0;
+  var centerTimer = 0;
+  var wasInFocus = false;
+  var armedForStep = false;
+  var arrivedAtTs = 0;
+  var lastWheelTs = 0;
+  var disarmResetTimer = 0;
+  var scrollIdleTimer = 0;
 
   var pad2 = function (n) {
     return n < 10 ? '0' + n : String(n);
@@ -223,9 +236,9 @@
     if (counterEl) counterEl.textContent = pad2(activeIdx + 1) + ' / ' + pad2(cards.length);
   };
 
-  var updateProgress = function (progress) {
+  var updateProgress = function () {
     if (!progressBar) return;
-    var pct = Math.max(20, Math.min(100, progress * 100));
+    var pct = ((activeIdx + 1) / cards.length) * 100;
     progressBar.style.width = pct.toFixed(2) + '%';
   };
 
@@ -249,45 +262,29 @@
       dot.setAttribute('aria-selected', String(on));
     });
     syncCounter();
+    updateProgress();
   };
 
-  var scrollToCard = function (idx, smooth) {
-    var nextIdx = ((idx % cards.length) + cards.length) % cards.length;
-    var dir = nextIdx >= activeIdx ? 'down' : 'up';
-    setActive(nextIdx, dir);
-    updateProgress((nextIdx + 1) / cards.length);
-    if (isMobile() || curMode !== 'grid' || !pinEl) return;
-
-    var travel = Math.max(1, pinEl.offsetHeight - deck.offsetHeight);
-    if (travel <= 10) return;
-    var runwayDocTop = window.scrollY + pinEl.getBoundingClientRect().top;
-    var frac = nextIdx === 0 ? 0.05 : (nextIdx === cards.length - 1 ? 0.95 : (nextIdx + 0.5) / cards.length);
-    var targetY = Math.max(0, runwayDocTop - STICKY_TOP + travel * frac);
-    programmaticUntil = performance.now() + 650;
+  var centerStageInViewport = function (smooth) {
+    if (isMobile() || !deck) return;
+    var r = deck.getBoundingClientRect();
+    var vh = window.innerHeight || 900;
+    var targetTop = Math.max(56, (vh - r.height) / 2);
+    var offset = r.top - targetTop;
+    if (Math.abs(offset) < 8) return;
+    var targetY = Math.max(0, window.scrollY + offset);
     window.scrollTo({ top: targetY, behavior: smooth === false ? 'auto' : 'smooth' });
   };
 
-  var syncFromScroll = function () {
-    scrollRaf = 0;
-    if (isMobile() || curMode !== 'grid' || !pinEl) return;
-    var runwayRect = pinEl.getBoundingClientRect();
-    var travel = Math.max(1, pinEl.offsetHeight - deck.offsetHeight);
-    if (travel <= 10) return;
-    var scrolled = Math.max(0, Math.min(travel, STICKY_TOP - runwayRect.top));
-    var progress = scrolled / travel;
-    var mappedPct = (1 / cards.length) + progress * (1 - 1 / cards.length);
-    updateProgress(mappedPct);
-
-    if (performance.now() < programmaticUntil) return;
-    var nextIdx = Math.min(cards.length - 1, Math.floor(progress * cards.length));
-    if (nextIdx !== activeIdx) {
-      setActive(nextIdx, nextIdx > activeIdx ? 'down' : 'up');
+  var isStageInFocus = function () {
+    if (!deck || isMobile()) return false;
+    var r = deck.getBoundingClientRect();
+    var vh = window.innerHeight || 900;
+    if (r.height <= vh) {
+      var visibleH = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      return visibleH >= r.height * 0.88;
     }
-  };
-
-  var requestSyncFromScroll = function () {
-    if (scrollRaf) return;
-    scrollRaf = requestAnimationFrame(syncFromScroll);
+    return r.top <= 72 && r.bottom >= vh - 40;
   };
 
   var setMode = function (nextMode) {
@@ -306,7 +303,7 @@
       setMode(nextMode);
       if (nextMode === 'grid') {
         requestAnimationFrame(function () {
-          scrollToCard(activeIdx, true);
+          centerStageInViewport(true);
         });
       }
     });
@@ -314,32 +311,36 @@
 
   dots.forEach(function (dot, i) {
     dot.addEventListener('click', function () {
-      scrollToCard(i, true);
+      setActive(i, i >= activeIdx ? 'down' : 'up');
+      centerStageInViewport(true);
     });
   });
 
   if (prevBtn) {
     prevBtn.addEventListener('click', function () {
-      scrollToCard(activeIdx - 1, true);
+      setActive(activeIdx - 1, 'up');
+      centerStageInViewport(true);
     });
   }
   if (nextBtn) {
     nextBtn.addEventListener('click', function () {
-      scrollToCard(activeIdx + 1, true);
+      setActive(activeIdx + 1, 'down');
+      centerStageInViewport(true);
     });
   }
 
   // Click card surface:
-  // - in stack mode: expand that card in grid mode and scroll to its slot in the runway
+  // - in stack mode: expand that card in grid mode and center it
   // - in grid mode: navigate to the active card's primary case link (unless clicking links, buttons, triptych switcher, or selecting text)
   cards.forEach(function (card, i) {
     card.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
       if (curMode === 'stack') {
         e.preventDefault();
+        setActive(i, 'down');
         setMode('grid');
         requestAnimationFrame(function () {
-          scrollToCard(i, false);
+          centerStageInViewport(true);
         });
         return;
       }
@@ -359,7 +360,116 @@
     });
   });
 
-  window.addEventListener('scroll', requestSyncFromScroll, { passive: true });
+  // Single-screen wheel-step interaction in grid mode:
+  // - Page scrolls normally until .ys-deck is completely in focus
+  // - Absorbs arrival momentum so Card 01 / 05 settles cleanly before stepping
+  // - Gentle/moderate scrolls step cleanly 01 <-> 05; deliberate big wheel flicks escape immediately
+  // - Boundary release exits smoothly after brief settle (>360ms) once at Card 01 (up) or Card 05 (down)
+  window.addEventListener('wheel', function (e) {
+    if (curMode !== 'grid' || isMobile()) return;
+    if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+    var now = performance.now();
+    var absDy = Math.abs(e.deltaY);
+
+    if (now - burstStartTs > BURST_WINDOW) {
+      burstStartTs = now;
+      burstSum = 0;
+    }
+    burstSum += absDy;
+
+    if (absDy >= BIG_DELTA || burstSum >= BURST_DELTA || now < bypassUntil) {
+      bypassUntil = now + BYPASS_MS;
+      wasInFocus = false;
+      armedForStep = false;
+      clearTimeout(disarmResetTimer);
+      return;
+    }
+
+    var inFocus = isStageInFocus();
+    if (!inFocus) {
+      wasInFocus = false;
+      armedForStep = false;
+      clearTimeout(disarmResetTimer);
+      return;
+    }
+
+    var goingDown = e.deltaY > 0;
+
+    if (!wasInFocus) {
+      wasInFocus = true;
+      armedForStep = false;
+      arrivedAtTs = now;
+      lastWheelTs = now;
+      e.preventDefault();
+      clearTimeout(centerTimer);
+      centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
+      clearTimeout(disarmResetTimer);
+      disarmResetTimer = setTimeout(function () {
+        if (isStageInFocus()) armedForStep = true;
+      }, 200);
+      return;
+    }
+
+    clearTimeout(disarmResetTimer);
+    disarmResetTimer = setTimeout(function () {
+      if (isStageInFocus()) armedForStep = true;
+    }, 200);
+
+    if (!armedForStep) {
+      var gap = now - lastWheelTs;
+      lastWheelTs = now;
+      if (gap >= 180 || (now - arrivedAtTs >= 700)) {
+        armedForStep = true;
+      } else {
+        e.preventDefault();
+        return;
+      }
+    }
+
+    lastWheelTs = now;
+
+    if (goingDown && activeIdx >= cards.length - 1) {
+      if (now - lastSwitchTs >= 360 && armedForStep) {
+        clearTimeout(disarmResetTimer);
+        return; // release naturally down to Annual Ledger & #judgement
+      }
+      e.preventDefault();
+      return;
+    }
+
+    if (!goingDown && activeIdx <= 0) {
+      if (now - lastSwitchTs >= 360 && armedForStep) {
+        clearTimeout(disarmResetTimer);
+        return; // release naturally up to Hero
+      }
+      e.preventDefault();
+      return;
+    }
+
+    e.preventDefault();
+    clearTimeout(centerTimer);
+    centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
+
+    if (now - lastSwitchTs < STEP_COOLDOWN) return;
+    lastSwitchTs = now;
+
+    setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
+  }, { passive: false });
+
+  window.addEventListener('scroll', function () {
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(function () {
+      if (curMode !== 'grid' || isMobile()) return;
+      if (isStageInFocus()) {
+        wasInFocus = true;
+        armedForStep = true;
+      } else {
+        wasInFocus = false;
+        armedForStep = false;
+      }
+    }, 260);
+  }, { passive: true });
 
   var lastViewportMobile = isMobile();
   window.addEventListener('resize', function () {
@@ -369,22 +479,20 @@
       if (nowMobile && curMode === 'stack') setMode('grid');
       else setActive(activeIdx);
     }
-    requestSyncFromScroll();
   });
 
   deck.addEventListener('keydown', function (e) {
     if (curMode !== 'grid') return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      scrollToCard(activeIdx + 1, true);
+      setActive(activeIdx + 1, 'down');
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      scrollToCard(activeIdx - 1, true);
+      setActive(activeIdx - 1, 'up');
     }
   });
 
   setMode(curMode);
-  requestAnimationFrame(syncFromScroll);
 })();
 
 /* #judgement expandable principle cards accordion */
