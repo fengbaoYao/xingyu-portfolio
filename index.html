@@ -38,9 +38,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261208e" rel="stylesheet"/>
-<script defer="" src="assets/site.js?v=20261208e"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261208e"></script>
+<link href="assets/home-v7.css?v=20261208f" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=20261208f"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261208f"></script>
 <script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
@@ -126,7 +126,7 @@
       <span class="ys-sec-note">两个核心项目（公开可试用的投研 Agent 与公司生产全量上线的视觉分流），外加三个日常在跑的 AI 工程实验</span>
     </div>
 
-    <div class="ys-work-pin">
+    <div class="ys-work-pin" data-work-runway="grid">
       <div class="ys-deck" data-dir="down" data-mode="grid" tabindex="0">
         <div class="ys-work-head">
           <h2 class="ys-sec-h2" data-split-group=""><span class="split-line"><span>代表</span></span><span class="split-line"><span><span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></span></span></h2>
@@ -136,15 +136,18 @@
               <button aria-pressed="true" class="ys-mode-btn" data-work-mode="grid" type="button">grid</button>
               <span>/</span>
               <button aria-pressed="false" class="ys-mode-btn" data-work-mode="stack" type="button">stack</button>
-              <span class="ys-mode-hint">· 轻拨滚轮或左右箭头切换 · 右上角可切扇卡总览</span>
+              <span class="ys-mode-hint">· 顺滑滚动切换 5 件作品 · 右上角可切扇卡总览</span>
             </div>
             <div class="ys-grid-nav">
               <span class="ys-deck-counter tabular" id="ys-deck-counter">01 / 05</span>
               <button aria-label="上一个作品" class="ys-arrow-btn" data-deck-prev="" type="button">←</button>
               <button aria-label="下一个作品" class="ys-arrow-btn" data-deck-next="" type="button">→</button>
+              <a class="ys-skip-work" href="#judgement">跳过作品 ↓</a>
             </div>
           </div>
         </div>
+
+        <div aria-hidden="true" class="ys-work-progress"><i id="ys-work-progress-bar"></i></div>
 
         <div class="ys-deck-stage">
             <div class="ys-deck-track">

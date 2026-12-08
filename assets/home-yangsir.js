@@ -193,7 +193,7 @@
   }
 })();
 
-/* #work unified 5-project Grid & Fanned Stack controller (global scroll-lock + auto stack↔grid) */
+/* #work unified 5-project Grid & Fanned Stack controller (native sticky scroll runway) */
 (function () {
   var deck = document.querySelector('.ys-deck');
   if (!deck) return;
@@ -204,27 +204,16 @@
   var prevBtn = deck.querySelector('[data-deck-prev]');
   var nextBtn = deck.querySelector('[data-deck-next]');
   var counterEl = document.getElementById('ys-deck-counter');
-  var stageEl = deck.querySelector('.ys-deck-stage');
+  var progressBar = document.getElementById('ys-work-progress-bar');
   if (!cards.length) return;
 
   var isMobile = function () { return window.innerWidth <= 860; };
   var pinEl = deck.closest('.ys-work-pin') || deck;
   var activeIdx = 0;
-  var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'stack');
-  var lastSwitchTs = 0;
-  var COOLDOWN = 540;
-  var BIG_DELTA = 92;        // single big wheel tick -> scroll page normally
-  var BURST_DELTA = 210;     // fast cumulative flick -> scroll page normally
-  var BURST_WINDOW = 160;
-  var burstSum = 0;
-  var burstStartTs = 0;
-  var bypassUntil = 0;       // inertia guard after big wheel flick
-  var centerTimer = 0;
-  var wasInFocus = false;
-  var armedForStep = false;
-  var arrivedAtTs = 0;
-  var lastWheelTs = 0;
-  var disarmResetTimer = 0;
+  var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'grid');
+  var STICKY_TOP = 60;
+  var programmaticUntil = 0;
+  var scrollRaf = 0;
 
   var pad2 = function (n) {
     return n < 10 ? '0' + n : String(n);
@@ -234,11 +223,19 @@
     if (counterEl) counterEl.textContent = pad2(activeIdx + 1) + ' / ' + pad2(cards.length);
   };
 
+  var updateProgress = function (progress) {
+    if (!progressBar) return;
+    var pct = Math.max(20, Math.min(100, progress * 100));
+    progressBar.style.width = pct.toFixed(2) + '%';
+  };
+
   var setActive = function (idx, dir) {
     if (idx < 0) idx = cards.length - 1;
     if (idx >= cards.length) idx = 0;
+    var prevIdx = activeIdx;
     activeIdx = idx;
     if (dir) deck.setAttribute('data-dir', dir);
+    else if (idx !== prevIdx) deck.setAttribute('data-dir', idx > prevIdx ? 'down' : 'up');
     cards.forEach(function (card, i) {
       var on = i === activeIdx;
       var hiddenInGrid = curMode === 'grid' && !on;
@@ -254,9 +251,49 @@
     syncCounter();
   };
 
+  var scrollToCard = function (idx, smooth) {
+    var nextIdx = ((idx % cards.length) + cards.length) % cards.length;
+    var dir = nextIdx >= activeIdx ? 'down' : 'up';
+    setActive(nextIdx, dir);
+    updateProgress((nextIdx + 1) / cards.length);
+    if (isMobile() || curMode !== 'grid' || !pinEl) return;
+
+    var travel = Math.max(1, pinEl.offsetHeight - deck.offsetHeight);
+    if (travel <= 10) return;
+    var runwayDocTop = window.scrollY + pinEl.getBoundingClientRect().top;
+    var frac = nextIdx === 0 ? 0.05 : (nextIdx === cards.length - 1 ? 0.95 : (nextIdx + 0.5) / cards.length);
+    var targetY = Math.max(0, runwayDocTop - STICKY_TOP + travel * frac);
+    programmaticUntil = performance.now() + 650;
+    window.scrollTo({ top: targetY, behavior: smooth === false ? 'auto' : 'smooth' });
+  };
+
+  var syncFromScroll = function () {
+    scrollRaf = 0;
+    if (isMobile() || curMode !== 'grid' || !pinEl) return;
+    var runwayRect = pinEl.getBoundingClientRect();
+    var travel = Math.max(1, pinEl.offsetHeight - deck.offsetHeight);
+    if (travel <= 10) return;
+    var scrolled = Math.max(0, Math.min(travel, STICKY_TOP - runwayRect.top));
+    var progress = scrolled / travel;
+    var mappedPct = (1 / cards.length) + progress * (1 - 1 / cards.length);
+    updateProgress(mappedPct);
+
+    if (performance.now() < programmaticUntil) return;
+    var nextIdx = Math.min(cards.length - 1, Math.floor(progress * cards.length));
+    if (nextIdx !== activeIdx) {
+      setActive(nextIdx, nextIdx > activeIdx ? 'down' : 'up');
+    }
+  };
+
+  var requestSyncFromScroll = function () {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(syncFromScroll);
+  };
+
   var setMode = function (nextMode) {
     curMode = nextMode === 'stack' ? 'stack' : 'grid';
     deck.setAttribute('data-mode', curMode);
+    if (pinEl) pinEl.setAttribute('data-work-runway', curMode);
     modeBtns.forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-work-mode') === curMode));
     });
@@ -269,7 +306,7 @@
       setMode(nextMode);
       if (nextMode === 'grid') {
         requestAnimationFrame(function () {
-          centerStageInViewport(true);
+          scrollToCard(activeIdx, true);
         });
       }
     });
@@ -277,56 +314,32 @@
 
   dots.forEach(function (dot, i) {
     dot.addEventListener('click', function () {
-      setActive(i, i >= activeIdx ? 'down' : 'up');
+      scrollToCard(i, true);
     });
   });
 
   if (prevBtn) {
     prevBtn.addEventListener('click', function () {
-      setActive(activeIdx - 1, 'up');
+      scrollToCard(activeIdx - 1, true);
     });
   }
   if (nextBtn) {
     nextBtn.addEventListener('click', function () {
-      setActive(activeIdx + 1, 'down');
+      scrollToCard(activeIdx + 1, true);
     });
   }
 
-  var centerStageInViewport = function (smooth) {
-    if (isMobile() || !pinEl) return;
-    var r = pinEl.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var pinCenter = r.top + r.height / 2;
-    var offset = pinCenter - vh / 2;
-    if (Math.abs(offset) < 8) return;
-    var targetY = Math.max(0, window.scrollY + offset);
-    window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
-  };
-
-  var isStageInFocus = function () {
-    var box = stageEl || pinEl;
-    if (!box || isMobile()) return false;
-    var r = box.getBoundingClientRect();
-    var vh = window.innerHeight || 900;
-    var topbarH = 64;
-    if (r.height <= vh - topbarH - 16) {
-      return r.top >= topbarH - 16 && r.bottom <= vh - 8;
-    }
-    return r.top <= topbarH + 40 && r.bottom >= vh - 60;
-  };
-
   // Click card surface:
-  // - in stack mode: expand that card in grid mode and center it
+  // - in stack mode: expand that card in grid mode and scroll to its slot in the runway
   // - in grid mode: navigate to the active card's primary case link (unless clicking links, buttons, triptych switcher, or selecting text)
   cards.forEach(function (card, i) {
     card.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
       if (curMode === 'stack') {
         e.preventDefault();
-        setActive(i, 'down');
         setMode('grid');
         requestAnimationFrame(function () {
-          centerStageInViewport(true);
+          scrollToCard(i, false);
         });
         return;
       }
@@ -346,99 +359,7 @@
     });
   });
 
-  // Gentle scroll inside #work locks viewport only once the active card is completely framed;
-  // absorbs arrival momentum so Card 01 doesn't skip straight to Card 02, and releases cleanly at both ends.
-  window.addEventListener('wheel', function (e) {
-    var inFocus = isStageInFocus();
-    if (!inFocus) {
-      wasInFocus = false;
-      armedForStep = false;
-      clearTimeout(disarmResetTimer);
-      return;
-    }
-    if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-    var now = performance.now();
-    var absDy = Math.abs(e.deltaY);
-
-    if (now - burstStartTs > BURST_WINDOW) {
-      burstStartTs = now;
-      burstSum = 0;
-    }
-    burstSum += absDy;
-
-    if (absDy >= BIG_DELTA || burstSum >= BURST_DELTA || now < bypassUntil) {
-      bypassUntil = now + 700;
-      wasInFocus = false;
-      armedForStep = false;
-      clearTimeout(disarmResetTimer);
-      return;
-    }
-
-    var goingDown = e.deltaY > 0;
-
-    if (curMode === 'grid' && goingDown && activeIdx >= cards.length - 1) {
-      clearTimeout(disarmResetTimer);
-      return; // after last card, gentle scroll down releases to 02 / judgement
-    }
-    if (curMode === 'grid' && !goingDown && activeIdx <= 0) {
-      clearTimeout(disarmResetTimer);
-      return; // scrolling up past Card 01 releases naturally back to Hero
-    }
-
-    if (curMode === 'stack') {
-      if (!goingDown) return; // scrolling up from stack releases to Hero
-      e.preventDefault();
-      if (now - lastSwitchTs < COOLDOWN) return;
-      lastSwitchTs = now;
-      setActive(0, 'down');
-      setMode('grid');
-      wasInFocus = true;
-      armedForStep = false;
-      arrivedAtTs = now;
-      lastWheelTs = now;
-      requestAnimationFrame(function () { centerStageInViewport(true); });
-      return;
-    }
-
-    clearTimeout(disarmResetTimer);
-    disarmResetTimer = setTimeout(function () {
-      if (isStageInFocus()) armedForStep = true;
-    }, 220);
-
-    if (!wasInFocus) {
-      wasInFocus = true;
-      armedForStep = false;
-      arrivedAtTs = now;
-      lastWheelTs = now;
-      e.preventDefault();
-      clearTimeout(centerTimer);
-      centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
-      return;
-    }
-
-    if (!armedForStep) {
-      var gap = now - lastWheelTs;
-      lastWheelTs = now;
-      if (gap >= 180 || (now - arrivedAtTs >= 780)) {
-        armedForStep = true;
-      } else {
-        e.preventDefault();
-        return;
-      }
-    }
-
-    lastWheelTs = now;
-    e.preventDefault();
-    clearTimeout(centerTimer);
-    centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
-
-    var stepCooldown = 580;
-    if (now - lastSwitchTs < stepCooldown) return;
-    lastSwitchTs = now;
-
-    setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
-  }, { passive: false });
+  window.addEventListener('scroll', requestSyncFromScroll, { passive: true });
 
   var lastViewportMobile = isMobile();
   window.addEventListener('resize', function () {
@@ -448,20 +369,22 @@
       if (nowMobile && curMode === 'stack') setMode('grid');
       else setActive(activeIdx);
     }
+    requestSyncFromScroll();
   });
 
   deck.addEventListener('keydown', function (e) {
     if (curMode !== 'grid') return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setActive(activeIdx + 1, 'down');
+      scrollToCard(activeIdx + 1, true);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setActive(activeIdx - 1, 'up');
+      scrollToCard(activeIdx - 1, true);
     }
   });
 
   setMode(curMode);
+  requestAnimationFrame(syncFromScroll);
 })();
 
 /* #judgement expandable principle cards accordion */
