@@ -387,6 +387,10 @@ h1, h2, h3, h4 {
   padding-bottom: clamp(56px, 7.5vw, 96px);
 }
 
+html {
+  scroll-padding-top: 76px;
+}
+
 .ys-topbar {
   position: fixed;
   top: 0;
@@ -405,11 +409,9 @@ h1, h2, h3, h4 {
 }
 .ys-topbar[data-scrolled="true"] {
   padding: 11px 0;
-  background: color-mix(in oklch, var(--bg) 86%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--hairline);
-  box-shadow: 0 10px 28px -22px rgba(21, 23, 20, 0.25);
+  background: var(--bg);
+  border-bottom-color: var(--hairline-strong);
+  box-shadow: 0 10px 28px -20px rgba(21, 23, 20, 0.24);
 }
 .ys-topbar[data-hidden="true"] {
   transform: translateY(-108%);
@@ -553,10 +555,10 @@ h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-size: clamp(4.2rem, 2.2rem + 5.6vw, 7.25rem);
   font-weight: 400;
-  line-height: 0.90;
+  line-height: 0.96;
   letter-spacing: -0.025em;
   color: var(--fg);
-  margin-bottom: clamp(18px, 2.6vw, 28px);
+  margin-bottom: clamp(20px, 2.8vw, 30px);
 }
 .ys-hero-display h1 .hero-line-1 {
   display: block;
@@ -623,6 +625,13 @@ h1, h2, h3, h4 {
   font-size: clamp(13.5px, 0.96vw, 15.5px);
   line-height: 1.7;
   color: var(--fg);
+}
+.ys-hero-role {
+  margin: 10px 0 0;
+  font-size: clamp(14px, 0.98vw, 15.5px);
+  line-height: 1.6;
+  font-weight: 500;
+  color: color-mix(in oklch, var(--fg) 88%, var(--bg));
 }
 .ys-hero-hl {
   color: var(--accent);
@@ -707,9 +716,44 @@ h1, h2, h3, h4 {
 .hero-portrait-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.04;
-  overflow: visible;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 42%, color-mix(in oklch, var(--surface) 88%, var(--warm)), var(--warm));
   transition: transform 320ms var(--ease);
+}
+.hero-portrait-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--muted);
+  text-align: center;
+  padding: 16px;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.hero-portrait-stage[data-fallback="true"] .hero-portrait-fallback {
+  opacity: 1;
+}
+.hero-portrait-fallback span {
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--fg);
+  opacity: 0.72;
+}
+.hero-portrait-fallback small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
 }
 .hero-portrait img {
   position: absolute;
@@ -720,8 +764,13 @@ h1, h2, h3, h4 {
   object-position: center bottom;
   mix-blend-mode: multiply;
   filter: contrast(1.04);
+  z-index: 1;
   transition: opacity 420ms var(--ease), transform 460ms var(--ease);
   pointer-events: none;
+}
+.hero-portrait img.is-broken {
+  opacity: 0 !important;
+  visibility: hidden;
 }
 .hero-portrait .portrait-suit {
   opacity: 1;
@@ -766,6 +815,7 @@ html[data-motion="reduced"] .hero-portrait-stage {
 .ys-section {
   border-top: 1px solid var(--hairline);
   padding: clamp(72px, 9.5vw, 132px) 0;
+  scroll-margin-top: 76px;
 }
 .ys-section-warm {
   background: var(--warm);
@@ -1407,9 +1457,9 @@ html[data-motion="reduced"] .hero-portrait-stage {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.32;
   margin-bottom: 6px;
   color: var(--fg);
 }
@@ -1537,6 +1587,7 @@ html[data-motion="reduced"] .hero-portrait-stage {
   opacity: 1;
 }
 .ys-j-panel-inner {
+  min-height: 0;
   overflow: hidden;
 }
 .ys-j-card {
@@ -2366,45 +2417,46 @@ html[data-motion="reduced"] .cur-burst {
   color: color-mix(in oklch, var(--fg) 84%, var(--bg));
 }
 
-/* 2026 Annual Ledger Full-Card Link & Hover Effects */
-.ys-annual-entry {
+/* 2026 Annual Ledger Compact Secondary Entry Strip */
+.ys-annual-entry.is-compact {
   max-width: 1140px;
-  margin: clamp(44px, 5.5vw, 72px) auto 0;
-  padding: clamp(26px, 3vw, 34px) clamp(26px, 3.2vw, 38px);
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding: 16px 22px;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 4px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 24px 36px;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
   transition:
     transform 240ms var(--ease),
     border-color 220ms var(--ease),
-    box-shadow 260ms var(--ease),
-    background-color 220ms var(--ease);
+    box-shadow 260ms var(--ease);
 }
-.ys-annual-entry:hover,
-.ys-annual-entry:focus-visible {
-  transform: translateY(-4px);
+.ys-annual-entry.is-compact:hover,
+.ys-annual-entry.is-compact:focus-visible {
+  transform: translateY(-2px);
   border-color: color-mix(in oklch, var(--accent) 55%, var(--hairline-strong));
-  box-shadow:
-    0 22px 44px -26px color-mix(in oklch, var(--fg) 26%, transparent),
-    inset 3px 0 0 var(--accent);
+  box-shadow: 0 14px 30px -22px color-mix(in oklch, var(--fg) 26%, transparent);
 }
-.ys-annual-entry:focus-visible {
+.ys-annual-entry.is-compact:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+.ys-annual-left {
+  display: grid;
+  gap: 4px;
 }
 .ys-annual-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 8px;
+  gap: 8px 12px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -2412,78 +2464,38 @@ html[data-motion="reduced"] .cur-burst {
 }
 .ys-annual-badge {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 .ys-annual-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 1.02rem + 0.55vw, 1.52rem);
-  font-weight: 400;
+  font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.24rem);
+  font-weight: 500;
   line-height: 1.3;
   color: var(--fg);
-  margin: 0 0 8px;
+  margin: 0;
   transition: color 200ms var(--ease);
 }
-.ys-annual-entry:hover .ys-annual-title,
-.ys-annual-entry:focus-visible .ys-annual-title {
+.ys-annual-entry.is-compact:hover .ys-annual-title {
   color: var(--accent);
 }
-.ys-annual-desc {
-  margin: 0 0 12px;
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--muted);
+.ys-annual-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
 }
-.ys-annual-cta .ys-cta-arrow {
-  display: inline-block;
-  transition: transform 220ms var(--ease);
-}
-.ys-annual-entry:hover .ys-annual-cta::after,
-.ys-annual-entry:focus-visible .ys-annual-cta::after {
-  transform: scaleX(1);
-}
-.ys-annual-entry:hover .ys-annual-cta .ys-cta-arrow,
-.ys-annual-entry:focus-visible .ys-annual-cta .ys-cta-arrow {
-  transform: translateX(4px);
-}
-.ys-annual-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.ys-annual-stat {
-  padding: 10px 12px;
-  background: var(--bg);
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  transition: border-color 220ms var(--ease), background-color 220ms var(--ease);
-}
-.ys-annual-entry:hover .ys-annual-stat,
-.ys-annual-entry:focus-visible .ys-annual-stat {
-  border-color: color-mix(in oklch, var(--accent) 30%, var(--hairline));
-  background: color-mix(in oklch, var(--bg) 92%, var(--accent));
-}
-.ys-annual-stat strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
-.ys-annual-stat span {
-  display: block;
-  margin-top: 3px;
+.ys-annual-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
-@media (max-width: 860px) {
-  .ys-annual-entry {
-    grid-template-columns: 1fr;
-    padding: 18px 18px;
-    gap: 16px;
-  }
+.ys-annual-chips strong {
+  color: var(--fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 html[data-motion="reduced"] .ys-annual-entry:hover,
 html[data-motion="reduced"] .ys-deck[data-mode="grid"] .ys-deck-card.is-active:hover,

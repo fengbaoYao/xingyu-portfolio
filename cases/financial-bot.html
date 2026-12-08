@@ -18,8 +18,8 @@
 <meta content="FinDesk：面向个人与轻量级投研场景的 AI 研究工作台。通过确定性代码计算、事实分级溯源、快慢分离调度与持仓上下文贯通，解决通用大模型在严肃金融场景中不敢信、不好用、与决策脱节的核心痛点。" name="twitter:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" name="twitter:image"/>
 <link href="../assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
-<link href="../assets/styles.css?v=20261208a" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=20261208a"></script>
+<link href="../assets/styles.css?v=20261208d" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=20261208d"></script>
 </head>
 <body class="fd-mag">
 <a class="skip" href="#main">跳到正文</a>
@@ -50,6 +50,7 @@
         </p>
         <div class="cta-row" style="margin:0;">
           <a class="btn" href="https://47.243.118.32.nip.io/landing" rel="noopener" target="_blank">打开线上 FinDesk ↗</a>
+          <a class="btn btn-ghost" href="#architecture">看界面实录与样例 ↓</a>
           <a class="btn btn-ghost" href="https://github.com/fengbaoYao/findesk" rel="noopener" target="_blank">GitHub 源码 ↗</a>
         </div>
       </div>
@@ -319,36 +320,36 @@
           <h3>Personal-Agent 划定清晰的人机边界</h3>
           <figure class="fd-mag-figure" style="margin:0 0 18px;">
             <div class="fd-fig-frame">
-              <img alt="FinDesk 权衡 04 权限治理对比图：左侧系统级硬编码权限门禁（只读放行、改删二次确认、禁区红线拒绝），右侧 agent.md Prompt 契约柔性治理" height="570" loading="lazy" src="../assets/img/findesk-v9/03-guardrails.webp" width="1018"/>
+              <img alt="FinDesk 权衡 04 权限治理对比图：工具层硬隔离与确认接口（只读放行、状态变更需用户确认、无交易/写文件工具）配合 agent.md Prompt 契约约束自然语言交互" height="570" loading="lazy" src="../assets/img/findesk-v9/03-guardrails.webp" width="1018"/>
             </div>
-            <figcaption>机制图 C：系统级硬编码守住不可逾越的合规红线，日常复杂交互由 agent.md Prompt 契约柔性治理。</figcaption>
+            <figcaption>机制图 C：工具层硬隔离 + 确认接口守住状态变更与禁区底线，agent.md Prompt 契约约束自然语言交互边界。</figcaption>
           </figure>
           <div class="fd-to-v7-stack">
             <div class="fd-to-v7-row">
               <span class="fd-to-label">核心矛盾</span>
-              <p>Agent 授权越多自动化能力越强，但也越容易产生越权操作或触发合规风险（如误删用户长期盯盘规则、越界给出违规荐股指令）。</p>
+              <p>Agent 授权越多自动化能力越强，但也越容易产生越权或误操作风险（如误删用户长期盯盘规则、越界给出具体买卖指令）。</p>
             </div>
             <div class="fd-to-v7-row is-decision">
-              <span class="fd-to-label">设计决策 · 「查算放手跑，改删必确认，绝不给交易指令」权限契约</span>
+              <span class="fd-to-label">设计决策 · 双层人机边界（工具层硬隔离 + <code>agent.md</code> 契约约束）</span>
               <div class="fd-perm-strip">
                 <div class="fd-perm-item is-safe">
-                  <strong>自主放手跑</strong>
-                  资料检索、隔离沙箱跑数、定时盯盘触发后的自动分析由 Agent 自主执行。
+                  <strong>只读分析放手跑</strong>
+                  资料检索、隔离沙箱跑数、读取盯盘规则列表与触发后的自动分析，由 Agent 自主执行。
                 </div>
                 <div class="fd-perm-item is-confirm">
-                  <strong>改删必二次确认</strong>
-                  写入长期投资偏好、修改或删除盯盘规则等状态变更动作，执行前必须二次确认。
+                  <strong>状态变更走确认接口</strong>
+                  长期记忆与核心论点须经用户在界面点击 <code>/confirm</code> 确认才持久化；删除盯盘规则未向 Agent 注册删除工具，仅由用户 UI 触发 <code>DELETE</code>。
                 </div>
                 <div class="fd-perm-item is-stop">
-                  <strong>合规红线：绝不荐股</strong>
-                  严守合规底线，绝不越界输出任何具体买入或卖出交易指令。
+                  <strong>禁区物理无工具 + 软约束</strong>
+                  后端未向模型提供下单交易、Shell 或宿主机写文件工具；<code>agent.md</code> 同时约束不给具体买卖指令、缺数显式声明。
                 </div>
               </div>
             </div>
             <div class="fd-to-v7-row is-insight">
-              <span class="fd-to-label">深度思考 · 为什么选 Prompt 契约（agent.md）而非系统级硬编码强控制？</span>
+              <span class="fd-to-label">深度思考 · 为什么要把「工具物理隔离」与「Prompt 契约」拆成两层？</span>
               <p>
-                投研场景高度开放且动态复杂，系统级硬拦截无法穷举所有规则组合，强行写死反而极易误伤正常的高频投研操作，严重牺牲体验流畅度。因此我选择了「柔性治理」方案——通过设计清晰的 <code>agent.md</code> Prompt 契约来约束边界，在保障复杂意图理解、长链路自动化效率的同时，牢牢守住合规安全底线（绝不越界给交易指令 + 关键改删动作二次确认），取得了工程与体验之间的高质量折中。
+                删除盯盘规则、交易下单等高危变更不能仅靠自然语言叮嘱，而是在后端工具层直接做物理隔离——不注册高危工具，或强制走用户确认接口（<code>/confirm</code>）才能持久化生效。而“禁止输出具体买卖建议、缺数明说缺少数据、歧义问题先反问澄清”这类高度依赖上下文语义的约束，则放在 <code>agent.md</code> Prompt 契约中柔性治理，兼顾投研自由度与安全底线。
               </p>
             </div>
           </div>
@@ -367,7 +368,7 @@
         <div class="fd-fig-frame">
           <img alt="FinDesk 120 条三层隔离评测集结构、编造财务数字错误率从 26.67% 降至 4.3% 对比及快慢路径真实延迟分级" height="546" loading="lazy" src="../assets/img/findesk-v9/04-eval-metrics.webp" width="1021"/>
         </div>
-        <figcaption>评测与延迟分级图：120 条三层隔离评测集验证算账错误率从 26.67% 降至 4.3%（降幅超 83%），并呈现快慢路径真实延迟分层。</figcaption>
+        <figcaption>评测与延迟分级图：在 120 条三层隔离评测体系的同类异构开发题集上，数值错误率由纯模型直答基线（v1）的 26.67% 降至接入代码沙箱与缺数声明护栏（v2）后的 4.3%。</figcaption>
       </figure>
 
       <p>
@@ -377,11 +378,11 @@
       <div class="fd-metric-strip">
         <div class="fd-metric-card" data-observe="">
           <span class="fd-m-num">26.67% → <span data-countup="" data-decimals="1" data-duration="1400" data-from="26.67" data-suffix="%" data-to="4.3">4.3%</span></span>
-          <h4>幻觉显著压降</h4>
-          <p>构建 <strong>120</strong> 条三层隔离评测集，通过「数字交代码 + 缺失显式声明」工程护栏，将开发集「编造财务数字」错误率从 <strong>26.67%</strong> 降至 <strong>4.3%</strong>。剩余主要来自发稿时间与数据实际产生时间不一致，已在后处理流程通过实时数据兜底解决。</p>
+          <h4>数值幻觉显著压降</h4>
+          <p><strong>版本对比</strong>：从纯模型直答基线（v1）切换为接入代码沙箱与缺数显式声明护栏（v2），数值错误率由 <strong>26.67%</strong> 降至 <strong>4.3%</strong>。<br/><strong>错误定义与题集</strong>：错误指回答中出现与行情/公告/财报原始数据源不一致、凭空捏造或算术计算错误的财务数值；两次评测均基于 <strong>120</strong> 条三层隔离评测体系中的同类异构开发题集（同口径对比，非背诵同一批原题）。</p>
           <div aria-hidden="true" class="fd-bar-list">
-            <div class="fd-bar-row"><span>Before</span><span class="fd-bar-track"><i style="--w:100%;--bd:120ms"></i></span><b>26.67%</b></div>
-            <div class="fd-bar-row"><span>FinDesk</span><span class="fd-bar-track" data-tone="good"><i style="--w:16.1%;--bd:260ms"></i></span><b>4.3%</b></div>
+            <div class="fd-bar-row"><span>v1 基线</span><span class="fd-bar-track"><i style="--w:100%;--bd:120ms"></i></span><b>26.67%</b></div>
+            <div class="fd-bar-row"><span>v2 护栏</span><span class="fd-bar-track" data-tone="good"><i style="--w:16.1%;--bd:260ms"></i></span><b>4.3%</b></div>
           </div>
         </div>
         <div class="fd-metric-card">
@@ -401,7 +402,7 @@
   <!-- ============ 05 · 边界认知与后续演进 ============ -->
   <div class="fd-mag-prose">
     <section class="fd-mag-chapter" id="next">
-      <span class="fd-chap-eyebrow">05 · 边界认知与后续演进（Roadmap）</span>
+      <span class="fd-chap-eyebrow">05 · 边界与后续</span>
       <h2>看清当前边界，把研究串联进完整持仓生命周期</h2>
 
       <figure class="fd-mag-figure">

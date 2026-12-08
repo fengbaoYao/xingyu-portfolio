@@ -4,22 +4,22 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>金融单据与理赔影像分流 — 星宇</title>
-<meta content="保司理赔流水线前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 25%；上线后针对「被跳过通道」人工盲抽 1,650 张，均无漏检。" name="description"/>
+<meta content="保司理赔流水线前置轻量分流模块：在优先减少需识字单据漏检的前提下，将生产 VLM 日均调用次数压降约 25%；上线前针对灰度跳过池人工盲抽 1,650 张，未发现漏检。" name="description"/>
 <meta content="article" property="og:type"/>
 <meta content="星宇 · 金融 Agent 产品经理作品集" property="og:site_name"/>
 <meta content="金融单据与理赔影像分流 — 星宇" property="og:title"/>
-<meta content="保司理赔流水线前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 25%；上线后针对「被跳过通道」人工盲抽 1,650 张，均无漏检。" property="og:description"/>
+<meta content="保司理赔流水线前置轻量分流模块：在优先减少需识字单据漏检的前提下，将生产 VLM 日均调用次数压降约 25%；上线前针对灰度跳过池人工盲抽 1,650 张，未发现漏检。" property="og:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/cases/image-routing.html" property="og:url"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="金融单据与理赔影像分流 — 星宇" name="twitter:title"/>
-<meta content="保司理赔流水线前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 25%；上线后针对「被跳过通道」人工盲抽 1,650 张，均无漏检。" property="og:description"/>
+<meta content="保司理赔流水线前置轻量分流模块：在优先减少需识字单据漏检的前提下，将生产 VLM 日均调用次数压降约 25%；上线前针对灰度跳过池人工盲抽 1,650 张，未发现漏检。" property="og:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" name="twitter:image"/>
 <link href="../assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
-<link href="../assets/styles.css?v=20261208a" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=20261208a"></script>
+<link href="../assets/styles.css?v=20261208d" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=20261208d"></script>
 <style>
   .fd-mag .fd-mag-list {
     margin: 0 0 1.25em 1.25rem;
@@ -87,14 +87,14 @@
     <span class="fd-mag-kicker">02 / ENTERPRISE AI · 公司生产已全量上线</span>
     <h1>金融单据与理赔影像分流</h1>
     <blockquote class="fd-mag-quote" style="margin:18px 0 22px;">
-      保司的理赔流水线，每天接收海量车主与查勘员随手拍的混杂影像——既有必须精准识字的医院收费单、汽修清单，也有大量事故现场与零件特写。<br/>
-      过去系统将这类非标的影像全量送入视觉大模型（VLM），造成高昂算力空耗。我作为需求发起人，主导上线了前置轻量分流模块：在核赔零漏检红线的前提下，将生产 VLM 调用次数压降约 <strong>25%</strong>；上线后针对「被跳过通道」人工盲抽 <strong>1,650</strong> 张，均无漏检。
+      保司的理赔流水线每天接收海量车主与查勘员随手拍的混杂影像——既有必须精准识字的医院收费单、汽修清单，也有大量事故现场与零件特写。<br/>
+      过去系统将这类非标长尾影像全量送入视觉大模型（VLM），造成高昂算力空耗。我作为项目经理主导需求发起与上线：以<strong>优先减少需识字单据漏检</strong>为第一准入红线，重构前置轻量分流模块，在守住召回底线后将 VLM 日均调用次数压降约 <strong>25%</strong>（对比上线前同口径非标长尾影像全量送入 VLM 的日均调用次数）。
     </blockquote>
 
     <div class="fd-mag-meta">
-      <span><strong>我的角色</strong>项目经理（搜集需求、指标定义、评测）</span>
-      <span><strong>业务场景</strong>财险日常理赔核赔流水线，处理非标、混拍乱序的理赔影像</span>
-      <span><strong>方案选型</strong>在 2,464 张独立测试集（约 80% 需识别文字，医疗票据为主）横向对比 4 套策略择优（准确率 <strong>99.07%</strong>、漏检 <strong>0.37%</strong>）</span>
+      <span><strong>团队分工</strong>我作为项目经理主导需求发起、23 类视觉外观标签重构、召回率红线指标定义、四策略离线选型与验收统筹；算法团队负责轻量视觉模型训练，研发团队负责后台路由配置表与流水线接入，理赔运营团队负责上线前 1,650 张跳过池样本的人工盲抽验收</span>
+      <span><strong>离线评测</strong>总测试集 2,464 张（约 80% 需 OCR）：需识字单据召回 <strong>99.63%</strong>、漏检 <strong>0.37%</strong>、整体准确率 <strong>99.07%</strong></span>
+      <span><strong>上线前盲抽</strong>从灰度跳过池人工盲抽 <strong>1,650 张</strong>未发现漏检（95% 置信度下漏检率上限 ≤ <strong>0.18%</strong>）</span>
     </div>
   </header>
 
@@ -105,11 +105,11 @@
       <h2>拿最贵的视觉模型去扫全量保司影像，算力账算不平。</h2>
       <p>保司理赔影像处理长期存在“采集高度非标”与“算力成本高涨”的矛盾：</p>
       <ul class="fd-mag-list">
-        <li><strong>标准证件已有高速通道</strong>：身份证、银行卡、标准税务发票等规整单证，使用有专用高速 OCR 流水线低成本消化。</li>
-        <li><strong>真正的成本黑洞在长尾混拍</strong>：剩余的大批非标照片高度混杂——既包含各类医院的非标收据、汽修厂手写维修清单、事故认定证明，也夹杂着大量不同角度拍的撞车现场、保险杠划痕与受损货物特写。</li>
+        <li><strong>标准证件已有高速通道</strong>：身份证、银行卡、标准税务发票等规整单证，已有专用高速 OCR 流水线低成本消化。</li>
+        <li><strong>真正的成本黑洞在长尾混拍</strong>：其余非标照片高度混杂——既包含各类医院的非标收据、汽修厂手写维修清单、事故认定证明，也夹杂着大量撞车现场、保险杠划痕与受损货物特写。</li>
       </ul>
-      <p>早期系统为了不漏检，不管照片有没有价值，把长尾影像全量塞给视觉大模型（VLM）提取文字，导致昂贵的 GPU 算力每天都在大量“空扫”事故场景和物损特写等非标照片。</p>
-      <p><strong>项目目标</strong>：发掘这部分隐性损耗后，在视觉大模型前面加一层轻量前置分流门控——<strong>把现场照片等无需文字识别的进行分流，压降算力的同时解决理赔对于漏检导致保险责任的疑虑。</strong></p>
+      <p>早期系统为了不漏检，将长尾影像全量塞给视觉大模型（VLM）提取文字，导致 GPU 算力每天都在大量“空扫”无字现场照和物损特写。</p>
+      <p><strong>核心目标</strong>：在不影响核赔准确率的前提下，优先减少需识字单据漏检，同时把无需 OCR 的高置信现场照分流跳过，压降生产 VLM 调用开销。</p>
     </section>
 
     <!-- ============ 02 · 系统架构全景 ============ -->
@@ -187,15 +187,18 @@
 
           <!-- Output B: VLM -->
           <rect fill="#f5f6ff" height="66" rx="10" stroke="rgba(47,59,235,.4)" width="294" x="648" y="127"/>
-          <text fill="#2f3beb" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="149">17 类带字 / 低置信度</text>
-          <text fill="#151714" font-size="13.5" font-weight="600" x="664" y="170">送入视觉大模型 VLM（召回 99.63%）</text>
+          <text fill="#2f3beb" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="149">17 类带字 / 低置信度兜底</text>
+          <text fill="#151714" font-size="14" font-weight="600" x="664" y="172">送入视觉大模型 VLM</text>
 
           <!-- Output C: Skip -->
           <rect fill="#f8fafc" height="64" rx="10" stroke="rgba(100,116,139,.35)" width="294" x="648" y="229"/>
-          <text fill="#475569" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="251">6 类无字现场 / 物损照</text>
-          <text fill="#151714" font-size="13.5" font-weight="600" x="664" y="272">高置信跳过归档（调用量 -25%）</text>
+          <text fill="#475569" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" x="664" y="251">6 类高置信无字现场 / 物损</text>
+          <text fill="#151714" font-size="14" font-weight="600" x="664" y="273">直接跳过 OCR / VLM 归档</text>
         </svg>
         <p class="ir-router-cap">视觉感知（23 类外观 + 置信度）与业务放行阈值完全解耦：存疑样本全部放行 VLM 兜底，仅高置信无字现场照直接跳过。</p>
+        <div class="ir-threshold-note">
+          <strong>分流口径与准入指标边界</strong>：离线独立测试集共 <strong>2,464 张</strong>（约 80% 需 OCR），选定方案的需识字单据召回率 <strong>99.63%</strong>、漏检率 <strong>0.37%</strong>、整体准确率 <strong>99.07%</strong>；后台阈值按 23 类外观独立配置，存疑或低置信度样本一律进 VLM；上线后生产 VLM 日均调用次数压降约 <strong>25%</strong>（对比上线前同口径非标长尾影像全量送入 VLM 的日均调用次数）。
+        </div>
       </div>
     </section>
 
@@ -213,8 +216,8 @@
           </div>
         </figure>
         <ul class="fd-mag-list">
-          <li><strong>面临的矛盾</strong>：项目启动时，理赔团队习惯以整体准确率（≥ 95%）作为主指标。但在理赔流水线中，无字现场照本身占大头——哪怕整体准确率高达 95%，只要犯错的那 5% 刚好漏掉一张医院手写收据，下游核赔就会少算金额或引发风控事故。</li>
-          <li><strong>我的决策</strong>：这两类数据其实是<strong>不对称代价</strong>，更合理的方式应该是主指标从OCR+VLM整体准确率变成「需文字识别单据召回率」。</li>
+          <li><strong>矛盾</strong>：理赔团队最初习惯把整体准确率（≥ 95%）作为主指标，但无字现场照占比很高；即使整体准确率 95%，只要漏掉几张医院手写收据，下游核赔就会少算金额或引发风控事故。</li>
+          <li><strong>决策</strong>：按错误的不对称代价拆解指标，把准入红线从整体准确率改为「需文字识别单据召回率」，优先减少需识字单据漏检。</li>
         </ul>
 
         <div class="fd-table-wrap">
@@ -245,7 +248,7 @@
         </div>
 
         <ul class="fd-mag-list">
-          <li><strong>取舍代价与收益</strong>：主动选择，放弃更激进的调用量压降比例（宁可多放行部分存疑现场照给大模型兜底），换取了理赔场景最核心的<strong>零漏检安全底线</strong>，压降幅度只能在守住召回红线之后再往外挤。</li>
+          <li><strong>取舍代价与收益</strong>：放弃更激进的跳过比例，允许部分存疑现场照继续走 VLM 兜底，先守住需识字单据召回红线，再压降算力调用。</li>
         </ul>
       </div>
 
@@ -256,18 +259,18 @@
           </div>
         </figure>
 
-        <h3 class="fd-mag-subhead">权衡 2 · 标签解耦（业务字典 vs. 视觉外观）：从 90 类业务分类降维到 23 类识别分类</h3>
+        <h3 class="fd-mag-subhead">权衡 2 · 标签解耦（业务字典 vs. 视觉外观）：从 90 类业务分类降维到 23 类视觉外观</h3>
         <ul class="fd-mag-list">
-          <li><strong>面临的矛盾</strong>：公司原有单证字典按险种和理赔环节划分近 90 类（如车险事故认定书、门诊收据、意健险住院清单、药房小票等）。如果直接拿这 90 类去训前置轻量模型，会撞上一堵物理墙——<strong>不同险种下的单据在像素外观上几乎一模一样</strong>。硬逼轻量视觉模型去区分行政归属，必然导致类间严重混淆、准确率锁死。</li>
-          <li><strong>我的决策</strong>：与理赔部门协作，将 90 种单证彻底打散，<strong>剥离险种与业务标签，纯按「照片视觉长相」重构为 23 个视觉类</strong>——只要外观是表格票据、手写病历、车架号铭牌等带字特征的，归为 <strong>17 个需认字视觉类</strong>；外观是远景事故现场、受损零件特写等纯画面的，归为 <strong>6 个无字视觉类</strong>。</li>
-          <li><strong>取舍代价与收益</strong>：放弃了在前置门控层“一步到位输出精细业务单证类型”的贪心想法，换来了像素级清晰的分类边界，用极低的轻量模型推理成本拿到了 <strong>99.63%</strong> 的需认字召回率。</li>
+          <li><strong>矛盾</strong>：原有单证字典按险种与理赔环节划分近 90 类，但不同险种票据在像素外观上高度相似，直接喂给轻量视觉模型会严重混淆。</li>
+          <li><strong>决策</strong>：剥离险种归属，联合算法与理赔团队按视觉特征重构为 23 类——表格票据、手写病历、车架号铭牌等归为 17 个需认字视觉类；远景事故现场、车损特写等归为 6 个无字视觉类。</li>
+          <li><strong>代价与收益</strong>：放弃在前置门控层直接输出精细业务单证类型，换来像素级清晰的分类边界与 <strong>99.63%</strong> 的需认字召回率。</li>
         </ul>
 
-        <h3 class="fd-mag-subhead" style="margin-top:26px;">权衡 3 · 策略解耦（模型感知 vs. 路由决策）：把风控开关从「算法黑盒」交还给运营</h3>
+        <h3 class="fd-mag-subhead" style="margin-top:26px;">权衡 3 · 策略解耦（模型感知 vs. 路由决策）：把风控开关交还给配置表</h3>
         <ul class="fd-mag-list">
-          <li><strong>面临的矛盾</strong>：算法最省事的做法是做一个端到端二分类模型，直接输出 <code>跳过 / 送检</code>。但在真实保司运营中，<strong>风控松紧度是动态变化的</strong>（例如年底理赔高峰或某类单据集中出现欺诈风险时，运营需要立刻收紧拦截门槛）。如果策略写死在模型里，每次调参都要重新改标注、训练和发版，排期动辄 2–3 周。</li>
-          <li><strong>我的决策</strong>：实施<strong>视觉感知与业务路由的物理分离</strong>。视觉模型只负责输出客观事实——「属于 23 类中的哪一类 + 置信度」；哪一类达到多少阈值才允许跳过，全部收敛至后台独立路由配置表按类管控。</li>
-          <li><strong>取舍代价与收益</strong>：放弃了单一端到端模型的极简链路，增加了后台配置表与按类阈值管理设计；换来了<strong>运营对风控门槛的热更新能力</strong>，改配置即可生效，彻底告别模型调整负担。</li>
+          <li><strong>矛盾</strong>：端到端二分类（<code>跳过 / 送检</code>）一旦遇到年底理赔高峰或特定单据欺诈风险收紧，每次调参都需要重新标注、训练与发版（动辄 2–3 周）。</li>
+          <li><strong>决策</strong>：模型只输出客观事实（23 类归属 + 置信度），由研发配合落地后台独立路由配置表，按类管控跳过阈值。</li>
+          <li><strong>代价与收益</strong>：增加了后台配置表与按类阈值维护成本，换来了风控门槛的热更新能力，无需等模型重训排期。</li>
         </ul>
       </div>
     </section>
@@ -275,34 +278,29 @@
     <!-- ============ 04 · 评测与上线验证 ============ -->
     <section class="fd-mag-chapter" id="delivery">
       <span class="fd-chap-eyebrow">04 · 评测与上线验证</span>
-      <h2>离线四策略淘汰 + 线上 1,650 张评估集盲抽，打消业务方最后顾虑。</h2>
+      <h2>离线四策略淘汰 + 上线前 1,650 张跳过池盲抽，打消业务方最后顾虑。</h2>
 
       <figure class="fd-mag-figure">
         <div class="fd-fig-frame">
-          <img alt="双层验收：离线四策略淘汰 + 线上黑盒跳过池盲抽" height="768" loading="lazy" src="../assets/img/image-routing-v2/04-eval-blindcheck.webp" width="1376"/>
+          <img alt="双层验收：离线四策略淘汰 + 跳过池人工盲抽验收" height="768" loading="lazy" src="../assets/img/image-routing-v2/04-eval-blindcheck.webp" width="1376"/>
         </div>
       </figure>
 
-      <p>推进全量上线时，卡得最紧的不是研发开发，而是理赔运营的心理底线。理赔负责人的顾虑非常直接：<em>“放行去大模型的那批照片错了下游还能看见；被前置层直接跳过的照片进了‘黑盒’，万一线上偷偷漏了重要单据怎么发现？”</em></p>
-      <p>我没有用业务上线进度压力来让业务方签字验收，而是安排“离线多策略淘汰 + 线上跳过池盲选”的双重验收机制：</p>
+      <p>推进全量上线前，理赔运营最担心「被直接跳过的照片进了黑盒」——放行进 VLM 的错了下游还能看到，跳过通道一旦漏掉关键单据很难察觉。因此我们设计了“离线四策略淘汰 + 上线前跳过池人工盲抽”的双层验收机制：</p>
 
       <ol class="fd-mag-list">
         <li>
-          <strong>四种策略横向淘汰（2,464 张独立测试集，约 80% 为医疗票据等需认字单据）</strong>
+          <strong>四种策略离线对比淘汰（2,464 张独立测试集，约 80% 需 OCR）</strong>
           <ul class="fd-mag-list" style="margin-top:.55rem;">
-            <li><strong>淘汰方案</strong>：
-              <br/>① 激进提高跳过阈值（调用压得更低，但漏检突破红线，一票否决）；
-              <br/>② 原有 90 组业务名目（跨险种外观混淆严重）；
-              <br/>③ 全类别共用单一阈值（无法兼顾不同单据的拍摄模糊度差异）。
-            </li>
-            <li><strong>入选方案 ✓</strong>：采用「23 类物理外观识别 + 后台按类精细配置阈值」，测试集需识字召回率达 <strong>99.63%</strong>，整体准确率 <strong>99.07%</strong>，漏检压至 <strong>0.37%</strong>。</li>
+            <li><strong>淘汰方案</strong>：① 激进提高跳过阈值（漏检突破红线，一票否决）；② 沿用 90 类业务名目（跨险种外观混淆严重）；③ 全类别共用单一阈值（无法兼顾不同单据的拍摄模糊度差异）。</li>
+            <li><strong>入选方案</strong>：23 类视觉外观分类 + 后台按类配置阈值。离线测试集需识字单据召回 <strong>99.63%</strong>，漏检 <strong>0.37%</strong>，整体准确率 <strong>99.07%</strong>。</li>
           </ul>
         </li>
         <li>
-          <strong>线上「跳过池」1,650 张人工盲抽验收</strong>
+          <strong>上线前「跳过池」1,650 张人工盲抽验收</strong>
           <ul class="fd-mag-list" style="margin-top:.55rem;">
-            <li>灰度跑通后，专门从生产环境<strong>已被判定跳过</strong>的图片池中随机盲抽 <strong>1,650 张</strong>，交由理赔运营人工逐张复核。</li>
-            <li><strong>统计学背书</strong>：人工复核查出的误拦数为 <strong>0 张</strong>。按统计学「三分之一法则（<code>3/n</code>）」估算，<code>0 / 1,650</code> 意味着在 <strong>95% 置信度</strong>下，线上跳过池里漏掉需认字单据的真实比例上限不超过约 <strong>0.18%</strong>。拿着这份量化报告，四方顺利拍板全量上线。</li>
+            <li>全量上线前，由理赔运营团队从灰度跳过池随机盲抽 <strong>1,650 张</strong>人工逐张复核，结果 <strong>0 漏检</strong>（未发现需识字单据）。</li>
+            <li><strong>统计学边界</strong>：按「三分之一法则（<code>3/n</code>）」估算，<code>0 / 1,650</code> 在 <strong>95% 置信度</strong>下对应跳过池漏检率上限不超过 <strong>0.18%</strong>，四方据此签字通过全量上线验收。</li>
           </ul>
         </li>
       </ol>
@@ -319,10 +317,10 @@
         </div>
       </figure>
 
-      <p>全量上线后，模块稳定运行在核心理赔流水线上：生产环境视觉大模型（VL）调用次数稳定下降约 <strong>25%</strong>；离线 2,464 张测试集召回 <strong>99.63%</strong>、总准确率 <strong>99.07%</strong>；从线上跳过池随机盲抽 1,650 张进行离线人工复核，结果 <strong>0 漏检</strong>。</p>
+      <p>全量上线后，模块稳定运行在核心理赔流水线上：相对上线前同口径非标长尾影像全量送入 VLM 的日均调用次数，生产 VLM 日均调用次数压降约 <strong>25%</strong>。</p>
       <ul class="fd-mag-list">
-        <li><strong>数据口径边界：不混淆「调用次数」与「财务总账单」</strong> 在所有内部复盘与对外呈现中，我都明确标注 <code>-25%</code> 指的是<strong>视觉大模型请求调用次数</strong>，而非直接宣称“总算力费用省了 25%”。原因在于被拦下的无字现场照与留下的密集文字单据，在图像分辨率、输出 Token 消耗以及固定 GPU 算力底座成本上并非等比例关系。</li>
-        <li><strong>V2 演进方向：治理 0.37% 极限边缘样本，打通前置采集质检</strong> 复盘离线测试中剩余的 0.37% 漏检样本，主要集中在<strong>极度模糊、远距离斜拍、且仅在画面角落带几行小字</strong>的非标照片。下一阶段规划将跳过池抽检常态化，并把门控层与<strong>移动端前置采集质检</strong>打通——对极度模糊的低质照片在上传环节直接触发重拍提示，或路由进人工兜底队列，完成从“单点分流”到“全链路影像治理”的演进闭环。</li>
+        <li><strong>数据口径边界</strong>：所有复盘均明确标注 <code>-25%</code> 指的是<strong>非标长尾影像进入 VLM 的日均请求调用次数</strong>，而非“总算力账单节省 25%”——无字现场照与密集文字单据的分辨率、输出 Token 消耗及固定 GPU 底座成本并非等比例关系。</li>
+        <li><strong>V2 演进方向</strong>：离线测试中剩余的 0.37% 漏检集中在极度模糊、远距离斜拍且角落仅有几行小字的样本。后续计划把跳过池抽检常态化，并把门控层前移至移动端采集质检（模糊件触发重拍或转人工兜底）。</li>
       </ul>
     </section>
 
@@ -339,13 +337,13 @@
         <div class="fd-proof-cell" data-spot="">
           <span class="fd-proof-kicker">VLM CALL VOLUME</span>
           <span class="fd-proof-num" data-countup="" data-decimals="0" data-duration="1100" data-from="0" data-prefix="-" data-suffix="%" data-to="25">-25%</span>
-          <p class="fd-proof-desc">生产环境视觉大模型请求调用次数压降</p>
+          <p class="fd-proof-desc">生产 VLM 日均调用次数压降（vs. 上线前全量送入）</p>
           <span aria-hidden="true" class="fd-bar-track" data-tone="blue"><i style="--w:25%;--bd:220ms"></i></span>
         </div>
         <div class="fd-proof-cell" data-spot="">
           <span class="fd-proof-kicker">BLIND CHECK · 95% CI</span>
           <span class="fd-proof-num"><span data-countup="" data-decimals="0" data-duration="700" data-from="0" data-to="0">0</span> / <span data-comma="1" data-countup="" data-decimals="0" data-duration="1200" data-from="0" data-to="1650">1,650</span></span>
-          <p class="fd-proof-desc">线上「跳过池」人工盲抽零漏检</p>
+          <p class="fd-proof-desc">上线前灰度跳过池人工盲抽零漏检</p>
           <span aria-hidden="true" class="fd-bar-track" data-tone="good"><i style="--w:100%;--bd:320ms"></i></span>
         </div>
       </div>
@@ -359,20 +357,20 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>压低调用次数</strong></td>
-              <td>生产环境视觉大模型请求调用次数Call Volume压降四分之一</td>
+              <td><strong>VLM 调用降幅</strong></td>
+              <td>相对上线前同口径非标长尾影像全量送入 VLM 的日均调用次数，压降约 25%</td>
             </tr>
             <tr>
-              <td><strong>召回率</strong></td>
-              <td>2,464 张独立测试集（约 80% 为需识字单据）召回率99.63%</td>
+              <td><strong>离线召回率</strong></td>
+              <td>2,464 张独立测试集（约 80% 需 OCR）需识字单据召回 99.63%、漏检 0.37%、整体准确率 99.07%</td>
             </tr>
             <tr>
-              <td><strong>误检率</strong></td>
-              <td>线上跳过池随机盲抽零误拦（95% 置信度下，漏检率 ≤ 0.18%）</td>
+              <td><strong>跳过池漏检抽检</strong></td>
+              <td>上线前理赔运营团队对灰度跳过池随机盲抽 1,650 张，未发现漏检（95% 置信度下漏检率上限 ≤ 0.18%）</td>
             </tr>
             <tr>
               <td><strong>业务解耦</strong></td>
-              <td>剥离业务分类，按视觉外观重分类，并与后台动态路由表分离，实现快速调整</td>
+              <td>剥离 90 类业务分类，按 23 类视觉外观重构并与后台动态路由表分离，支持阈值热更新</td>
             </tr>
           </tbody>
         </table>

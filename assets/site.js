@@ -1222,4 +1222,70 @@
       });
     }
   })();
+
+  // 详情页媒体加载兜底（视频 / 配图加载失败时展示明确提示与重试按钮）
+  (function initMediaFallback() {
+    var showVideoFallback = function (video) {
+      if (!video || !video.parentElement) return;
+      if (video.parentElement.querySelector('.xy-video-fallback')) return;
+      var box = document.createElement('div');
+      box.className = 'xy-video-fallback';
+      box.setAttribute('role', 'status');
+      var msg = document.createElement('span');
+      msg.textContent = '演示视频暂未加载完成，可检查网络后重试。';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'xy-media-retry';
+      btn.textContent = '重新加载视频';
+      btn.addEventListener('click', function () {
+        box.remove();
+        video.load();
+        var p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      });
+      box.appendChild(msg);
+      box.appendChild(btn);
+      video.insertAdjacentElement('afterend', box);
+    };
+
+    document.querySelectorAll('video').forEach(function (video) {
+      video.addEventListener('error', function () { showVideoFallback(video); });
+      video.querySelectorAll('source').forEach(function (src) {
+        src.addEventListener('error', function () {
+          if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || video.error) {
+            showVideoFallback(video);
+          }
+        });
+      });
+      if (video.error) showVideoFallback(video);
+    });
+
+    document.querySelectorAll('.fd-fig-frame img, .m2n-arch-card img, .fd-mag-wide img').forEach(function (img) {
+      var onImgErr = function () {
+        img.classList.add('xy-img-broken');
+        if (!img.parentElement || img.parentElement.querySelector('.xy-img-fallback')) return;
+        var box = document.createElement('div');
+        box.className = 'xy-img-fallback';
+        var msg = document.createElement('span');
+        msg.textContent = img.alt ? '配图加载失败：' + img.alt : '配图加载失败，请重试。';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'xy-media-retry';
+        btn.textContent = '重新加载图片';
+        btn.addEventListener('click', function () {
+          box.remove();
+          img.classList.remove('xy-img-broken');
+          var baseSrc = img.getAttribute('src') || '';
+          if (baseSrc) {
+            img.src = baseSrc.split('?')[0] + '?retry=' + Date.now();
+          }
+        });
+        box.appendChild(msg);
+        box.appendChild(btn);
+        img.insertAdjacentElement('afterend', box);
+      };
+      img.addEventListener('error', onImgErr);
+      if (img.complete && img.naturalWidth === 0) onImgErr();
+    });
+  })();
 })();

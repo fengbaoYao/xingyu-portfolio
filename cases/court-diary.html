@@ -18,8 +18,8 @@
 <meta content="给自己和球友写的 iOS + Apple Watch 网球录球剪辑 App：先在场上盲按手表或识别好球语音，下场后用声音模型几秒筛掉绝大部分非回合片段（留下约 12%–15% 的待选回合），再只对挑出来的回合通过微调模型绘制球路。" name="twitter:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" name="twitter:image"/>
 <link href="../assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
-<link href="../assets/styles.css?v=20261208a" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=20261208a"></script>
+<link href="../assets/styles.css?v=20261208d" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=20261208d"></script>
 <style>
   .fd-mag .fd-mag-list {
     margin: 0 0 1.25em 1.25rem;
@@ -180,7 +180,8 @@
         <ul class="fd-mag-list">
           <li><strong>方案 A · 全程交给视觉模型逐帧找球</strong>：算力消耗大十倍，等待时间长，捡球时随手颠球也会被画出一堆碎轨迹。</li>
           <li><strong>方案 B · 自训声纹模型先砍掉绝大部分死球（留 12%–15% 待选回合） → 仅对高光按 1 秒切片跑视觉 ✓</strong>：音轨的数据量比视频画面小几个数量级。先用轻量声纹模型几秒扫完两小时音轨，识别口令和密集击球声，将待选时长压到原片的 <code>12%–15%</code>（好球保留率由场上盲标保底）；然后只把挑定的回合按<strong>每秒切片</strong>喂给微调后的 <code>GridTrackNet</code> 追踪球路，把内存锁在安全范围内。</li>
-          <li><strong>回合起止切分</strong>：遇到真实高光场景才会喊好球或按手表，如果死板地「往前切 8 秒」，一拍 Ace 会塞进一堆准备动作，20 拍拉锯又会被截断。程序会把触发点当成结束锚点，沿着音轨往前回溯连续击球声脉冲，把切片自动对齐到「 <strong>发球</strong>前 1 秒 → <strong>得分</strong> 后 1.5 秒」。</li>
+          <li><strong>回合起止切分</strong>：遇到真实高光场景才会喊好球或按手表，程序会把触发点当成结束锚点，沿着音轨往前回溯连续击球声脉冲，把切片自动对齐到「发球前 1 秒 → 得分后 1.5 秒」。</li>
+          <li><strong>视觉与场地边界</strong>：单打底线平视机位下追踪最稳；双打多人交叉走位容易遮挡远端球路，红土场、室内深蓝地胶与傍晚强逆光下远端小球追踪也容易断线，现阶段通过物理速度校验过滤误跳点。</li>
         </ul>
       </div>
 
@@ -193,8 +194,9 @@
         </figure>
         <blockquote class="fd-mag-quote">声纹没听清或者逆光丢球时，怎么保证用户照样能出片？</blockquote>
         <ul class="fd-mag-list">
-          <li><strong>强依赖 AI · 识别失败就报错或导出断续的错乱轨迹</strong>：球友打完球看到满屏乱飞的线条基本就会放弃使用。</li>
-          <li><strong>三层降级 · 手动盲标 &gt; 声纹/音量峰值 &gt; 闭合抛物线才渲染 ✓</strong>：手动盲按优先级最高，设置里哪怕把 AI 全关，3 次点击出片的主流程照样走通；声纹没注册或太吵时退回按连续击球音量峰值推荐回合；如果轨迹没能拟合成合理的物理抛物线，就自动隐藏轨迹层，导出干净的原视频。</li>
+          <li><strong>强依赖 AI 的问题</strong>：识别失败就报错或导出断续错乱轨迹，球友打完球看到满屏乱飞的线条基本就会放弃使用。</li>
+          <li><strong>三层降级（关闭 AI 后，仍可手动标记回合并导出集锦）</strong>：手动盲按优先级最高；声纹未命中时退回按连续击球音量峰值推荐回合；若视觉轨迹未能拟合成合理的物理抛物线，则自动隐藏轨迹层，导出干净原片。</li>
+          <li><strong>离线纯手动实测样例（深圳室外硬地 / 夜场）</strong>：在傍晚大风或隔壁场串音严重的夜场局中，我与球友直接关闭设置里的声纹与球路开关，仅用手表盲按或长按左半屏打下结束时间戳；下场后直接按时间戳拉出固定窗口粗剪卡片，左滑丢弃、右滑凑齐 60 秒微信朋友圈片段，全程不跑端侧 AI 模型同样 3 次点击导出无水印原片集锦。</li>
         </ul>
       </div>
     </section>
@@ -210,7 +212,7 @@
         </div>
       </figure>
 
-      <p>自己写端侧模型最直观的体验，就是看它在真实环境和光照下怎么失灵，然后一项项去补。上架 TestFlight 给球友真机试用的过程中，主要修过三个现场问题。</p>
+      <p>自己和球友在深圳室外硬地、夜场灯光场使用 TestFlight 版本时，声纹降噪与视觉轨迹也受限于场外串音和双打遮挡；遇强风或大逆光场次时，直接关闭设置里的 AI 开关走手表盲标离线路径，同样能按时间戳 3 步切出干净回合集锦。</p>
       <ul class="fd-mag-list">
         <li><strong>现场坑 01 · 喘息与串音 — 隔壁场喊「好球」也误触发</strong><br/>在安静房间录好的声纹模型上了球场就失效：跑喘了认不出自己，隔壁场喊一声反而触发记录。后来录了球场回音、风声和跑动喘息声混音重训，通过录制滑动窗口（如窗长 <code>0.5s</code>，步长 <code>0.1s</code>）对音频提取梅尔频谱（Mel-Spectrogram），送入轻量级分类网络判断当前帧是否为 <code>hit</code>（击球）和叫好。</li>
         <li><strong>现场坑 02 · 白鞋灯光当成网球 — 轨迹往球友脚上瞬移</strong><br/>平视机位下，对面球友的白球鞋和顶棚灯光经常被当成球。我把这些误判画面截出来当困难负样本喂给模型重训，又加了一层物理速度校验（网球不可能一帧瞬移出 200 公里时速），剔掉假点并用抛物线平滑连顺。
@@ -264,12 +266,14 @@
           <div class="cd-video-stage">
             <video controls="" playsinline="" poster="../assets/img/court-diary-v2/poster-night-low-quality.webp" preload="metadata" src="../assets/video/court-diary/night-low-quality.mp4"></video>
           </div>
+          <figcaption class="fd-mag-meta" style="margin-top:8px;border:0;padding:4px 0 0;">夜场低照度下经困难负样本微调与物理速度过滤后的网球弧线叠加效果，抑制了顶棚灯光与白鞋误跳。</figcaption>
         </figure>
         <figure class="cd-video-card">
           <span class="cd-video-label">02 · 自训练-轨迹平衡</span>
           <div class="cd-video-stage">
             <video controls="" playsinline="" poster="../assets/img/court-diary-v2/poster-trajectory-balance.webp" preload="metadata" src="../assets/video/court-diary/trajectory-balance.mp4"></video>
           </div>
+          <figcaption class="fd-mag-meta" style="margin-top:8px;border:0;padding:4px 0 0;">高帧率回合经过抛物线平滑约束后的成片轨迹对比：单打遮挡较少时轨迹连续，双打多拍遮挡片段会自动隐藏异常线段。</figcaption>
         </figure>
       </div>
     </section>
@@ -300,8 +304,8 @@
               <td>只对挑出的精彩回合按每秒切片跑视觉模型</td>
             </tr>
             <tr>
-              <td><strong>100% 保底</strong></td>
-              <td>关掉所有 AI 开关时，靠手动盲标照样能出片</td>
+              <td><strong>离线手动降级</strong></td>
+              <td>关闭 AI 后，仍可手动标记回合并导出集锦</td>
             </tr>
           </tbody>
         </table>

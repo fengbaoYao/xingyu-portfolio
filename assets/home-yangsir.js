@@ -136,6 +136,30 @@
   var portraitEl = document.querySelector('.hero-portrait');
   if (portraitEl) {
     var portraitTag = document.getElementById('ys-portrait-tag');
+    var portraitStage = portraitEl.querySelector('.hero-portrait-stage');
+    var portraitImgs = Array.prototype.slice.call(portraitEl.querySelectorAll('img'));
+    var syncPortraitFallback = function () {
+      if (!portraitStage || !portraitImgs.length) return;
+      var anyBroken = portraitImgs.some(function (im) {
+        return im.classList.contains('is-broken') || (im.complete && im.naturalWidth === 0);
+      });
+      if (anyBroken && portraitImgs.every(function (im) { return im.classList.contains('is-broken') || (im.complete && im.naturalWidth === 0); })) {
+        portraitStage.setAttribute('data-fallback', 'true');
+      } else {
+        portraitStage.removeAttribute('data-fallback');
+      }
+    };
+    portraitImgs.forEach(function (im) {
+      im.addEventListener('error', function () {
+        im.classList.add('is-broken');
+        syncPortraitFallback();
+      });
+      if (im.complete && im.naturalWidth === 0) {
+        im.classList.add('is-broken');
+      }
+    });
+    syncPortraitFallback();
+
     var SCROLL_THRESHOLD = 36;
     var setPortraitMode = function (mode) {
       var next = mode === 'work' ? 'work' : 'suit';
@@ -359,8 +383,7 @@
     lastSwitchTs = now;
 
     if (!goingDown && activeIdx <= 0) {
-      setMode('stack');
-      requestAnimationFrame(function () { centerStageInViewport(true); });
+      return; // scrolling up past Card 01 releases naturally back to Hero; stack mode stays reachable via top-right toggle
     } else {
       setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
     }
@@ -396,17 +419,29 @@
   if (!list) return;
   var items = Array.prototype.slice.call(list.querySelectorAll('.ys-j-item'));
 
+  var syncAccordionState = function () {
+    items.forEach(function (it) {
+      var open = it.classList.contains('is-open');
+      var ob = it.querySelector('.ys-j-trigger');
+      var panel = it.querySelector('.ys-j-panel');
+      if (ob) ob.setAttribute('aria-expanded', String(open));
+      if (panel) {
+        panel.setAttribute('aria-hidden', String(!open));
+        if ('inert' in panel) panel.inert = !open;
+      }
+    });
+  };
+  syncAccordionState();
+
   items.forEach(function (item) {
     var btn = item.querySelector('.ys-j-trigger');
     if (!btn) return;
     btn.addEventListener('click', function () {
       var willOpen = !item.classList.contains('is-open');
       items.forEach(function (other) {
-        var open = other === item && willOpen;
-        other.classList.toggle('is-open', open);
-        var ob = other.querySelector('.ys-j-trigger');
-        if (ob) ob.setAttribute('aria-expanded', String(open));
+        other.classList.toggle('is-open', other === item && willOpen);
       });
+      syncAccordionState();
     });
   });
 

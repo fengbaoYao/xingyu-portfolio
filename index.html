@@ -35,12 +35,12 @@
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+SC:wght@400;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <link href="assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link as="image" href="assets/img/portrait-point-cloud-original-face-v6.webp" rel="preload"/>
-<link href="assets/home-v7.css?v=20261208c" rel="stylesheet"/>
-<script defer="" src="assets/site.js?v=20261208a"></script>
-<script defer="" src="assets/home-yangsir.js?v=20261208a"></script>
+<link href="assets/home-v7.css?v=20261208d" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=20261208d"></script>
+<script defer="" src="assets/home-yangsir.js?v=20261208d"></script>
 <script defer="" src="assets/cursor-fx.js?v=20261202h"></script>
 </head>
 <body>
@@ -85,6 +85,7 @@
         <p class="ys-hero-tagline">
           十年金融科技 <span class="ys-sep">|</span> <span class="ys-hero-hl ys-hl-wrap">产品经理<svg aria-hidden="true" class="ys-hl-underline" preserveAspectRatio="none" viewBox="0 0 120 12"><path d="M2 9 C 34 2, 86 2, 118 7" fill="none" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></svg></span> <span class="ys-sep">|</span> 独立设计与开发
         </p>
+        <p class="ys-hero-role">主导团队上线理赔影像分流，独立设计开发 FinDesk。</p>
 
         <div class="ys-hero-links">
           <a class="ul-link ys-hero-link-primary" href="#work">看作品 ↓</a>
@@ -94,8 +95,12 @@
 
       <div class="hero-portrait" data-portrait-mode="suit">
         <div class="hero-portrait-stage" title="正装 / 工作状态 · 随页面滚动自动切换">
-          <img alt="星宇的点云肖像（正装版本）" class="portrait-suit" fetchpriority="high" height="1200" src="assets/img/portrait-point-cloud-original-face-v6.webp" width="900"/>
-          <img alt="星宇的点云肖像（工作版本）" class="portrait-work" height="960" loading="eager" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="1200"/>
+          <div aria-hidden="true" class="hero-portrait-fallback">
+            <span>XY</span>
+            <small>10 年金融科技 · AI 产品</small>
+          </div>
+          <img alt="星宇的点云肖像（正装版本）" class="portrait-suit" fetchpriority="high" height="960" src="assets/img/portrait-point-cloud-original-face-v6.webp" width="720"/>
+          <img alt="星宇的点云肖像（工作版本）" class="portrait-work" height="640" loading="lazy" src="assets/img/portrait-work-point-cloud-loose-v2.webp" width="800"/>
         </div>
         <span aria-live="polite" class="hero-portrait-tag" id="ys-portrait-tag">01 · 正装 · 滚动切工作态</span>
       </div>
@@ -122,16 +127,16 @@
     </div>
 
     <div class="ys-work-pin">
-      <div class="ys-deck" data-dir="down" data-mode="stack" tabindex="0">
+      <div class="ys-deck" data-dir="down" data-mode="grid" tabindex="0">
         <div class="ys-work-head">
           <h2 class="ys-sec-h2" data-split-group=""><span class="split-line"><span>代表</span></span><span class="split-line"><span><span class="ys-muted">作品</span><span aria-hidden="true" class="ys-dot-accent">.</span></span></span></h2>
           <div class="ys-work-modebar">
             <div class="ys-mode-controls">
               <span>mode ·</span>
-              <button aria-pressed="false" class="ys-mode-btn" data-work-mode="grid" type="button">grid</button>
+              <button aria-pressed="true" class="ys-mode-btn" data-work-mode="grid" type="button">grid</button>
               <span>/</span>
-              <button aria-pressed="true" class="ys-mode-btn" data-work-mode="stack" type="button">stack</button>
-              <span class="ys-mode-hint">· 点击扇卡展开 · 轻拨滚轮居中切换 · 大步距滚轮直接翻页</span>
+              <button aria-pressed="false" class="ys-mode-btn" data-work-mode="stack" type="button">stack</button>
+              <span class="ys-mode-hint">· 轻拨滚轮或左右箭头切换 · 右上角可切扇卡总览</span>
             </div>
             <div class="ys-grid-nav">
               <span class="ys-deck-counter tabular" id="ys-deck-counter">01 / 05</span>
@@ -149,7 +154,7 @@
                 <div class="ys-win-bar">
                   <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
                   <span class="ys-win-url">47.243.118.32.nip.io/landing</span>
-                  <span class="ys-win-live">LIVE</span>
+                  <span class="ys-win-live">线上运行 · Web</span>
                 </div>
                 <div class="ys-deck-viewport is-triptych">
                   <div class="fd-triptych" data-active="0" aria-label="FinDesk 三大核心功能模块预览">
@@ -174,11 +179,12 @@
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">01 · FinDesk</span>
+                    <span class="ys-win-idx">01 · FinDesk · 独立设计开发</span>
                     <div class="flagship-links">
                       <a class="text-link" href="cases/financial-bot.html">阅读完整产品复盘 →</a>
                       <a class="text-link text-link-muted" href="https://47.243.118.32.nip.io/landing" rel="noopener" target="_blank">在线试用 ↗</a>
-                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/findesk" rel="noopener" target="_blank">GitHub 源码 ↗</a>
+                      <a class="text-link text-link-muted" href="cases/financial-bot.html#architecture">看实录与样例 →</a>
+                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/findesk" rel="noopener" target="_blank">查看源码 ↗</a>
                     </div>
                   </div>
                   <span class="ys-deck-tag">FinDesk · 个人投研 AI 工作台 · 公开可体验</span>
@@ -194,7 +200,7 @@
                     </div>
                     <div class="triad-col">
                       <dt>结果</dt>
-                      <dd>在 <strong>120</strong> 条三层隔离评测集上，开发集编造财务数字错误率从 <strong>26.67%</strong> 降至 <strong>4.3%</strong>（剩余时间差由实时数据后处理兜底）；核心结论均支持原文对照或脚本原表下载。</dd>
+                      <dd>在 <strong>120</strong> 条三层隔离评测体系的同类异构开发集上，代码沙箱 + 缺数声明（v2）相比直答基线（v1）财务数值错编率从 <strong>26.67%</strong> 降至 <strong>4.3%</strong>；线上结论支持原文对照或沙箱原表下载。</dd>
                     </div>
                   </dl>
                 </div>
@@ -206,20 +212,20 @@
                 <div class="ys-win-bar">
                   <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
                   <span class="ys-win-url">cases/image-routing.html</span>
-                  <span class="ys-win-live">PROD</span>
+                  <span class="ys-win-live">生产上线 · 财险</span>
                 </div>
                 <div class="ys-deck-viewport">
-                  <img alt="理赔影像智能分流架构：标准件走高速 OCR，长尾照片经 23 类外观门控与独立路由表分流" height="900" src="assets/img/image-routing-v2/card-hero.webp" width="1600"/>
+                  <img alt="理赔影像智能分流架构：标准件走高速 OCR，长尾照片经 23 类外观门控与独立路由表分流" height="900" loading="lazy" src="assets/img/image-routing-v2/card-hero.webp" width="1600"/>
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">02 · Claims AI Routing</span>
+                    <span class="ys-win-idx">02 · Claims AI Routing · 主导团队上线</span>
                     <div class="flagship-links">
-                      <a class="text-link" href="cases/image-routing.html">查看业务决策与盲抽验收 →</a>
+                      <a class="text-link" href="cases/image-routing.html">查看脱敏案例与盲抽验收 →</a>
                     </div>
                   </div>
                   <span class="ys-deck-tag">理赔影像智能分流 · 头部财险深圳分公司全量上线</span>
-                  <h3 class="flagship-title"><a href="cases/image-routing.html">理赔照片那么多，哪些才值得让大模型看？</a></h3>
+                  <h3 class="flagship-title"><a href="cases/image-routing.html">主导团队上线理赔影像分流：哪些照片才值得让大模型看？</a></h3>
                   <dl class="triad-grid">
                     <div class="triad-col">
                       <dt>问题</dt>
@@ -227,11 +233,11 @@
                     </div>
                     <div class="triad-col">
                       <dt>决策</dt>
-                      <dd>漏掉一张收费单比多调一次模型贵得多，所以红线定成「需认字单据召回率」而非整体准确率；按画面长相归并 <strong>23</strong> 类，放行阈值拆进后台配置表，运营改一行秒级生效。</dd>
+                      <dd>漏掉收费单比多调一次模型代价高得多，红线定成「优先减少需识字单据漏检」；按像素外观归并 <strong>23</strong> 类并拆出独立路由表，运营调阈值无需重训模型。</dd>
                     </div>
                     <div class="triad-col">
                       <dt>结果</dt>
-                      <dd><strong>2,464</strong> 张测试集需认字召回率 <strong>99.63%</strong>，大模型调用量降了约 <strong>25%</strong>；盲抽 <strong>1,650</strong> 张被跳过照片零漏检后全量上线。</dd>
+                      <dd><strong>2,464</strong> 张离线测试集（约 80% 需 OCR）召回 <strong>99.63%</strong>；上线前盲抽 <strong>1,650</strong> 张跳过图片未发现漏检；VLM 请求调用量较全量基线降约 <strong>25%</strong>。</dd>
                     </div>
                   </dl>
                 </div>
@@ -243,22 +249,22 @@
                 <div class="ys-win-bar">
                   <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
                   <span class="ys-win-url">cases/foremen/</span>
-                  <span class="ys-win-live">WORKFLOW</span>
+                  <span class="ys-win-live">工程实践 · CLI</span>
                 </div>
                 <div class="ys-deck-viewport">
-                  <img alt="foremen 双 AI 主从架构图：Claude 主管派工契约、Hook 拦截与 2 轮熔断、Codex 施工队隔离脏日志、每周错题自进化闭环" height="900" src="assets/img/foremen-v2/card-hero.svg?v=20261203b" width="1600"/>
+                  <img alt="foremen 双 AI 主从架构图：Claude 主管派工契约、Hook 拦截与 2 轮熔断、Codex 施工队隔离脏日志、每周错题自进化闭环" height="900" loading="lazy" src="assets/img/foremen-v2/card-hero.svg?v=20261203b" width="1600"/>
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">03 · foremen</span>
+                    <span class="ys-win-idx">03 · foremen · 自建工作流</span>
                     <div class="flagship-links">
                       <a class="text-link" href="cases/foremen/index.html">查看 4 期账本 →</a>
-                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/foremen" rel="noopener" target="_blank">GitHub 源码 ↗</a>
+                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/foremen" rel="noopener" target="_blank">查看源码 ↗</a>
                     </div>
                   </div>
                   <span class="ys-deck-tag">foremen · 双 AI 研发工作流</span>
                   <h3 class="flagship-title"><a href="cases/foremen/index.html">怎么防止 AI 翻完几十个文件就失忆？</a></h3>
-                  <p class="ys-deck-stat">第 <strong>1</strong> 期查帮助降 <strong>55%</strong>，第 <strong>4</strong> 期高危拦截降 <strong>78%</strong>，报错反弹至 <strong>20.2</strong>/千次如实记账。</p>
+                  <p class="ys-deck-stat">W45–W47 四期账本：守卫拦截从每千次 <strong>3.2</strong> 降至 <strong>0.7</strong>，工具报错从 <strong>11.2</strong> 升至 <strong>20.2</strong>（W47 联调新接口如实记账）。</p>
                 </div>
               </article>
 
@@ -268,22 +274,22 @@
                 <div class="ys-win-bar">
                   <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
                   <span class="ys-win-url">cases/media-to-notes.html</span>
-                  <span class="ys-win-live">OSS</span>
+                  <span class="ys-win-live">开源插件 · 本地</span>
                 </div>
                 <div class="ys-deck-viewport">
-                  <img alt="Media to Notes 开源笔记插件全幅预览：只抓板书、未知人名日期强制留白、外部资料隔离" height="897" src="assets/img/media-to-notes-hero-v2.webp?v=20261203c" width="1752"/>
+                  <img alt="Media to Notes 开源笔记插件全幅预览：只抓板书、未知人名日期强制留白、外部资料隔离" height="897" loading="lazy" src="assets/img/media-to-notes-hero-v2.webp?v=20261203c" width="1752"/>
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">04 · Media to Notes</span>
+                    <span class="ys-win-idx">04 · Media to Notes · 个人开源</span>
                     <div class="flagship-links">
-                      <a class="text-link" href="cases/media-to-notes.html">查看防编造规则 →</a>
-                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/media-to-notes" rel="noopener" target="_blank">GitHub 源码 ↗</a>
+                      <a class="text-link" href="cases/media-to-notes.html">看样例与防编造规则 →</a>
+                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/media-to-notes" rel="noopener" target="_blank">查看源码 ↗</a>
                     </div>
                   </div>
                   <span class="ys-deck-tag">Media to Notes · 开源笔记插件</span>
                   <h3 class="flagship-title"><a href="cases/media-to-notes.html">只抓板书、不编待办的本地笔记插件</a></h3>
-                  <p class="ys-deck-stat"><strong>34</strong> 分钟网课产出 <strong>17</strong> 个推导小节与 <strong>32</strong> 张对应时间码的板书截图。</p>
+                  <p class="ys-deck-stat"><strong>34</strong> 分钟网课产出 <strong>17</strong> 个推导小节与 <strong>32</strong> 张对应时间码的板书截图（<strong>13 KB</strong> Skill）。</p>
                 </div>
               </article>
 
@@ -293,21 +299,21 @@
                 <div class="ys-win-bar">
                   <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
                   <span class="ys-win-url">cases/court-diary.html</span>
-                  <span class="ys-win-live">IOS</span>
+                  <span class="ys-win-live">内测 · iOS</span>
                 </div>
                 <div class="ys-deck-viewport">
-                  <img alt="Court Diary 网球 AI 追踪展板：球路还原、击球测速、落点分布与压线判定" height="1130" src="assets/img/court-diary-v2/card-hero.webp" width="1600"/>
+                  <img alt="Court Diary 网球 AI 追踪展板：球路还原、击球测速、落点分布与压线判定" height="1130" loading="lazy" src="assets/img/court-diary-v2/card-hero.webp" width="1600"/>
                 </div>
                 <div class="ys-win-body">
                   <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">05 · Court Diary</span>
+                    <span class="ys-win-idx">05 · Court Diary · 独立全栈</span>
                     <div class="flagship-links">
-                      <a class="text-link" href="cases/court-diary.html">查看端侧取舍 →</a>
+                      <a class="text-link" href="cases/court-diary.html">看实测视频与端侧取舍 →</a>
                     </div>
                   </div>
                   <span class="ys-deck-tag">Court Diary · iOS + Watch</span>
-                  <h3 class="flagship-title"><a href="cases/court-diary.html">先听声后看图，断掉 AI 照样出片的网球快剪</a></h3>
-                  <p class="ys-deck-stat">粗筛保留约 <strong>12%–15%</strong> 待选回合，<strong>3</strong> 次点击导出 <strong>60</strong> 秒集锦。</p>
+                  <h3 class="flagship-title"><a href="cases/court-diary.html">先听声后看图，关闭 AI 后仍可手动标记并导出集锦</a></h3>
+                  <p class="ys-deck-stat">声音粗筛保留约 <strong>12%–15%</strong> 待选回合，<strong>3</strong> 次点击导出 <strong>60</strong> 秒集锦。</p>
                 </div>
               </article>
             </div>
@@ -326,37 +332,23 @@
       </div>
     </div>
 
-    <a aria-label="2026 AI 工具年度回顾：追新，试用，留下" class="ys-annual-entry ys-reveal" data-reveal-delay="80" data-spot="" href="cases/agent-year.html">
-      <div>
+    <a aria-label="2026 AI 工具年度回顾：追新，试用，留下" class="ys-annual-entry is-compact ys-reveal" data-reveal-delay="80" data-spot="" href="cases/agent-year.html">
+      <div class="ys-annual-left">
         <div class="ys-annual-meta">
           <span class="ys-annual-badge">ANNUAL LEDGER · 2026</span>
           <span>2026-01-01 — 11-30</span>
-          <span>独立年度用量页面</span>
         </div>
         <h3 class="ys-annual-title">追新，试用，留下：我的 2026 AI 工具年度回顾</h3>
-        <p class="ys-annual-desc">2026 年我用了 17 个 AI 工具。追新，试用，留下——这是留下来的那些。按各工具独立日志与平台口径整理成 GitHub 风格年度热力图墙。</p>
-        <div class="flagship-links">
-          <span class="text-link ys-annual-cta">查看 2026 年度热力图墙 <span aria-hidden="true" class="xy-arrow-swap"><span>→</span><span>→</span></span></span>
-        </div>
       </div>
 
-      <div class="ys-annual-stats">
-        <div class="ys-annual-stat">
-          <strong data-countup="" data-decimals="1" data-duration="1100" data-from="0" data-suffix=" 亿" data-to="480.5">480.5 亿</strong>
-          <span>总计 token · 各口径并列</span>
+      <div class="ys-annual-right">
+        <div class="ys-annual-chips">
+          <span><strong data-countup="" data-decimals="1" data-duration="1100" data-from="0" data-suffix=" 亿" data-to="480.5">480.5 亿</strong> token</span>
+          <span>峰值 <strong data-countup="" data-decimals="2" data-duration="1100" data-from="0" data-suffix=" 亿" data-to="11.15">11.15 亿</strong></span>
+          <span><strong data-countup="" data-decimals="0" data-duration="900" data-from="0" data-suffix=" 个工具" data-to="17">17 个工具</strong></span>
+          <span><strong data-countup="" data-decimals="0" data-duration="1000" data-from="0" data-suffix=" 天" data-to="276">276 天</strong></span>
         </div>
-        <div class="ys-annual-stat">
-          <strong data-countup="" data-decimals="2" data-duration="1100" data-from="0" data-suffix=" 亿" data-to="11.15">11.15 亿</strong>
-          <span>最高单日 · Codex 11-04</span>
-        </div>
-        <div class="ys-annual-stat">
-          <strong data-countup="" data-decimals="0" data-duration="900" data-from="0" data-suffix=" 个工具" data-to="17">17 个工具</strong>
-          <span>在册 · 13 个有记录</span>
-        </div>
-        <div class="ys-annual-stat">
-          <strong data-countup="" data-decimals="0" data-duration="1000" data-from="0" data-suffix=" 天" data-to="276">276 天</strong>
-          <span>有使用记录 · 占 82.6%</span>
-        </div>
+        <span class="text-link ys-annual-cta">查看热力图墙 <span aria-hidden="true" class="xy-arrow-swap"><span>→</span><span>→</span></span></span>
       </div>
     </a>
   </div>
