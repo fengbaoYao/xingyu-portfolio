@@ -220,6 +220,11 @@
   var burstStartTs = 0;
   var bypassUntil = 0;       // inertia guard after big wheel flick
   var centerTimer = 0;
+  var wasInFocus = false;
+  var armedForStep = false;
+  var arrivedAtTs = 0;
+  var lastWheelTs = 0;
+  var disarmResetTimer = 0;
 
   var pad2 = function (n) {
     return n < 10 ? '0' + n : String(n);
@@ -298,12 +303,16 @@
     window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
   };
 
-  var isStageLocked = function () {
-    if (!pinEl || isMobile()) return false;
-    var r = pinEl.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var center = r.top + r.height / 2;
-    return Math.abs(center - vh / 2) < vh * 0.40;
+  var isStageInFocus = function () {
+    var box = stageEl || pinEl;
+    if (!box || isMobile()) return false;
+    var r = box.getBoundingClientRect();
+    var vh = window.innerHeight || 900;
+    var topbarH = 64;
+    if (r.height <= vh - topbarH - 16) {
+      return r.top >= topbarH - 16 && r.bottom <= vh - 8;
+    }
+    return r.top <= topbarH + 40 && r.bottom >= vh - 60;
   };
 
   // Click card surface:
@@ -337,10 +346,16 @@
     });
   });
 
-  // Gentle scroll inside #work locks viewport center while stepping cards;
-  // large wheel flicks bypass lock and scroll the page freely.
+  // Gentle scroll inside #work locks viewport only once the active card is completely framed;
+  // absorbs arrival momentum so Card 01 doesn't skip straight to Card 02, and releases cleanly at both ends.
   window.addEventListener('wheel', function (e) {
-    if (!isStageLocked()) return;
+    var inFocus = isStageInFocus();
+    if (!inFocus) {
+      wasInFocus = false;
+      armedForStep = false;
+      clearTimeout(disarmResetTimer);
+      return;
+    }
     if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
     var now = performance.now();
@@ -354,10 +369,22 @@
 
     if (absDy >= BIG_DELTA || burstSum >= BURST_DELTA || now < bypassUntil) {
       bypassUntil = now + 700;
+      wasInFocus = false;
+      armedForStep = false;
+      clearTimeout(disarmResetTimer);
       return;
     }
 
     var goingDown = e.deltaY > 0;
+
+    if (curMode === 'grid' && goingDown && activeIdx >= cards.length - 1) {
+      clearTimeout(disarmResetTimer);
+      return; // after last card, gentle scroll down releases to 02 / judgement
+    }
+    if (curMode === 'grid' && !goingDown && activeIdx <= 0) {
+      clearTimeout(disarmResetTimer);
+      return; // scrolling up past Card 01 releases naturally back to Hero
+    }
 
     if (curMode === 'stack') {
       if (!goingDown) return; // scrolling up from stack releases to Hero
@@ -366,27 +393,51 @@
       lastSwitchTs = now;
       setActive(0, 'down');
       setMode('grid');
+      wasInFocus = true;
+      armedForStep = false;
+      arrivedAtTs = now;
+      lastWheelTs = now;
       requestAnimationFrame(function () { centerStageInViewport(true); });
       return;
     }
 
-    // curMode === 'grid'
-    if (goingDown && activeIdx >= cards.length - 1) {
-      return; // after last card, gentle scroll down releases to 02 / judgement
+    clearTimeout(disarmResetTimer);
+    disarmResetTimer = setTimeout(function () {
+      if (isStageInFocus()) armedForStep = true;
+    }, 220);
+
+    if (!wasInFocus) {
+      wasInFocus = true;
+      armedForStep = false;
+      arrivedAtTs = now;
+      lastWheelTs = now;
+      e.preventDefault();
+      clearTimeout(centerTimer);
+      centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
+      return;
     }
 
+    if (!armedForStep) {
+      var gap = now - lastWheelTs;
+      lastWheelTs = now;
+      if (gap >= 180 || (now - arrivedAtTs >= 780)) {
+        armedForStep = true;
+      } else {
+        e.preventDefault();
+        return;
+      }
+    }
+
+    lastWheelTs = now;
     e.preventDefault();
     clearTimeout(centerTimer);
     centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
 
-    if (now - lastSwitchTs < COOLDOWN) return;
+    var stepCooldown = 580;
+    if (now - lastSwitchTs < stepCooldown) return;
     lastSwitchTs = now;
 
-    if (!goingDown && activeIdx <= 0) {
-      return; // scrolling up past Card 01 releases naturally back to Hero; stack mode stays reachable via top-right toggle
-    } else {
-      setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
-    }
+    setActive(goingDown ? activeIdx + 1 : activeIdx - 1, goingDown ? 'down' : 'up');
   }, { passive: false });
 
   var lastViewportMobile = isMobile();
@@ -630,13 +681,17 @@
     return;
   }
 
-  var checkVisibleOrPassed = function () {
+  var isActivelyVisible = function (el, bottomRatio) {
+    var r = el.getBoundingClientRect();
     var vh = window.innerHeight || 900;
+    return r.height > 0 && r.bottom > 48 && r.top < vh * (bottomRatio || 0.84);
+  };
+
+  var checkVisibleOrPassed = function () {
     var remaining = 0;
     splitGroups.forEach(function (g) {
       if (g.dataset.splitDone === '1') return;
-      var r = g.getBoundingClientRect();
-      if (r.top < vh * 0.95) {
+      if (isActivelyVisible(g, 0.84)) {
         revealSplit(g);
         ioSplit.unobserve(g);
       } else {
@@ -645,8 +700,7 @@
     });
     reveals.forEach(function (el) {
       if (el.dataset.revealDone === '1') return;
-      var r = el.getBoundingClientRect();
-      if (r.top < vh * 0.95) {
+      if (isActivelyVisible(el, 0.84)) {
         revealBox(el);
         ioRev.unobserve(el);
       } else {
@@ -665,7 +719,7 @@
         ioSplit.unobserve(en.target);
       }
     });
-  }, { threshold: 0.06 });
+  }, { threshold: 0.06, rootMargin: '-6% 0px -14% 0px' });
 
   splitGroups.forEach(function (g) {
     ioSplit.observe(g);
@@ -678,7 +732,7 @@
         ioRev.unobserve(en.target);
       }
     });
-  }, { threshold: 0.04 });
+  }, { threshold: 0.06, rootMargin: '-6% 0px -14% 0px' });
 
   reveals.forEach(function (el) {
     ioRev.observe(el);
@@ -694,7 +748,7 @@
     });
   };
   window.addEventListener('scroll', onScrollReveal, { passive: true });
-  checkVisibleOrPassed();
+  requestAnimationFrame(checkVisibleOrPassed);
 
   // If user toggles motion=reduced via [ tweak ], ensure everything is visible
   document.querySelectorAll('[data-set-motion]').forEach(function (btn) {

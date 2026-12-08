@@ -190,6 +190,14 @@
     if (pWork && pLife) window.addEventListener('scroll', trySwitch, { passive: true });
   }
 
+  var isInViewportZone = function (el, topPad, bottomRatio) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    var vh = window.innerHeight || 900;
+    return r.bottom > (topPad || 48) && r.top < vh * (bottomRatio || 0.84);
+  };
+
   // 5. 克制的滚动淡入
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (reveals.length && !reduceMotion && 'IntersectionObserver' in window) {
@@ -201,10 +209,12 @@
           rio.unobserve(en.target);
         }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-    reveals.forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('in');
-      else rio.observe(el);
+    }, { rootMargin: '-6% 0px -14% 0px', threshold: 0.06 });
+    requestAnimationFrame(function () {
+      reveals.forEach(function (el) {
+        if (isInViewportZone(el, 48, 0.84)) el.classList.add('in');
+        else rio.observe(el);
+      });
     });
   }
 
@@ -1063,11 +1073,10 @@
         });
 
         var checkFdVisible = function () {
-          var vh = window.innerHeight || 900;
           var left = 0;
           revealNodes.forEach(function (el) {
             if (el.classList.contains('in')) return;
-            if (el.getBoundingClientRect().top < vh * 0.96) {
+            if (isInViewportZone(el, 56, 0.84)) {
               el.classList.add('in');
               fdIo.unobserve(el);
             } else {
@@ -1083,7 +1092,7 @@
               fdIo.unobserve(en.target);
             }
           });
-        }, { threshold: 0.04, rootMargin: '0px 0px -4% 0px' });
+        }, { threshold: 0.05, rootMargin: '-6% 0px -14% 0px' });
         revealNodes.forEach(function (el) { fdIo.observe(el); });
         var fdScrollRaf = 0;
         var onFdScroll = function () {
@@ -1094,7 +1103,7 @@
           });
         };
         window.addEventListener('scroll', onFdScroll, { passive: true });
-        checkFdVisible();
+        requestAnimationFrame(checkFdVisible);
       }
     }
 
@@ -1146,13 +1155,15 @@
               obsIo.unobserve(en.target);
             }
           });
-        }, { threshold: 0.16 });
-        obsEls.forEach(function (el) {
-          if (el.getBoundingClientRect().top < (window.innerHeight || 900) * 0.92) {
-            el.setAttribute('data-in', 'true');
-          } else {
-            obsIo.observe(el);
-          }
+        }, { threshold: 0.22, rootMargin: '-8% 0px -18% 0px' });
+        requestAnimationFrame(function () {
+          obsEls.forEach(function (el) {
+            if (isInViewportZone(el, 60, 0.80)) {
+              el.setAttribute('data-in', 'true');
+            } else {
+              obsIo.observe(el);
+            }
+          });
         });
       }
     }
@@ -1205,10 +1216,12 @@
               cIo.unobserve(en.target);
             }
           });
-        }, { threshold: 0.25 });
-        countEls.forEach(function (el) {
-          if (el.getBoundingClientRect().top < (window.innerHeight || 900) * 0.94) runCount(el);
-          else cIo.observe(el);
+        }, { threshold: 0.35, rootMargin: '-8% 0px -18% 0px' });
+        requestAnimationFrame(function () {
+          countEls.forEach(function (el) {
+            if (isInViewportZone(el, 60, 0.80)) runCount(el);
+            else cIo.observe(el);
+          });
         });
       }
 

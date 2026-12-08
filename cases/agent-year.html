@@ -698,21 +698,49 @@ if(dlJsonEl) dlJsonEl.addEventListener("click",()=>{
   onScroll();
   window.addEventListener('scroll', ()=>{ if(!scrollRaf) scrollRaf=requestAnimationFrame(onScroll); }, {passive:true});
 
-  // Hero KPI CountUp
-  document.querySelectorAll('[data-ay-count]').forEach(el=>{
-    const to = parseFloat(el.getAttribute('data-to')||'0');
-    const dec = parseInt(el.getAttribute('data-decimals')||'0', 10);
-    if(reduce()){ el.textContent = to.toFixed(dec); return; }
-    const t0 = performance.now(), dur = 1100;
-    const step = (now) => {
-      const p = Math.min(1, (now-t0)/dur);
-      const eased = 1 - Math.pow(1-p, 3);
-      el.textContent = (to*eased).toFixed(dec);
-      if(p<1) requestAnimationFrame(step);
-      else el.textContent = to.toFixed(dec);
+  // Hero & Card KPI CountUp (trigger only when in reading viewport)
+  const ayInZone = (el, bottomRatio = 0.80) => {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    return r.width > 0 && r.height > 0 && r.bottom > 56 && r.top < vh * bottomRatio;
+  };
+  const ayCountEls = Array.from(document.querySelectorAll('[data-ay-count]'));
+  if (ayCountEls.length) {
+    const runAyCount = (el) => {
+      if (el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+      const to = parseFloat(el.getAttribute('data-to') || '0');
+      const dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduce()) { el.textContent = to.toFixed(dec); return; }
+      const t0 = performance.now(), dur = 1100;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (to * eased).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = to.toFixed(dec);
+      };
+      requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
-  });
+    if (reduce() || !('IntersectionObserver' in window)) {
+      ayCountEls.forEach(runAyCount);
+    } else {
+      const cIo = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            runAyCount(en.target);
+            cIo.unobserve(en.target);
+          }
+        }
+      }, { threshold: 0.35, rootMargin: '-8% 0px -18% 0px' });
+      requestAnimationFrame(() => {
+        ayCountEls.forEach(el => {
+          if (ayInZone(el, 0.80)) runAyCount(el);
+          else cIo.observe(el);
+        });
+      });
+    }
+  }
 
   // Reveal + Heatmap wave observer
   if(reduce() || !('IntersectionObserver' in window)){
@@ -731,13 +759,15 @@ if(dlJsonEl) dlJsonEl.addEventListener("click",()=>{
           io.unobserve(en.target);
         }
       }
-    }, {threshold:0.06, rootMargin:'0px 0px -3% 0px'});
-    document.querySelectorAll('.ay-reveal').forEach(el=>{
-      if(el.getBoundingClientRect().top < (window.innerHeight||900)*0.94){
-        el.classList.add('in');
-        const play = waveMap.get(el);
-        if(play) play();
-      } else io.observe(el);
+    }, {threshold:0.12, rootMargin:'-6% 0px -16% 0px'});
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('.ay-reveal').forEach(el=>{
+        if(ayInZone(el, 0.82)){
+          el.classList.add('in');
+          const play = waveMap.get(el);
+          if(play) play();
+        } else io.observe(el);
+      });
     });
   }
 
