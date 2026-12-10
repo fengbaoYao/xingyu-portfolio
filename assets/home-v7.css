@@ -897,8 +897,21 @@ html[data-motion="reduced"] .hero-portrait-stage {
   color: var(--muted);
   opacity: 0.78;
 }
-.ys-hint-mobile {
+.ys-hint-mobile,
+.ys-hint-mobile-grid,
+.ys-hint-mobile-stack {
   display: none;
+}
+.ys-lbl-stack {
+  display: none;
+}
+[data-anchor-focus]:focus {
+  outline: none;
+}
+[data-anchor-focus]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 6px;
 }
 html.xy-restoring-home .ys-j-panel,
 html.xy-restoring-home .ys-deck-card,
@@ -1504,9 +1517,19 @@ html.xy-restoring-home .ys-mark-ul {
   object-position: center;
 }
 .ys-deck[data-mode="stack"] .ys-win-body {
+  display: flex;
+  flex-direction: column;
   padding: 14px 16px 16px;
 }
+.ys-deck[data-mode="stack"] .ys-win-meta-top {
+  display: contents;
+}
+.ys-deck[data-mode="stack"] .ys-win-idx {
+  order: 1;
+  margin-bottom: 6px;
+}
 .ys-deck[data-mode="stack"] .ys-deck-tag {
+  order: 2;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1518,6 +1541,7 @@ html.xy-restoring-home .ys-mark-ul {
   color: var(--fg);
 }
 .ys-deck[data-mode="stack"] .flagship-title {
+  order: 3;
   font-size: 12.5px;
   font-weight: 400;
   line-height: 1.46;
@@ -1528,15 +1552,53 @@ html.xy-restoring-home .ys-mark-ul {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.ys-deck[data-mode="stack"] .flagship-title a {
+  pointer-events: none;
+}
 .ys-deck[data-mode="stack"] .triad-grid,
 .ys-deck[data-mode="stack"] .ys-deck-stat {
   display: none;
 }
 .ys-deck[data-mode="stack"] .flagship-links {
-  gap: 8px 12px;
+  order: 4;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  width: 100%;
+  gap: 8px;
 }
-.ys-deck[data-mode="stack"] .text-link {
-  font-size: 11px;
+.ys-deck[data-mode="stack"] .flagship-links a:not(.ys-stack-cta) {
+  display: none;
+}
+.ys-deck[data-mode="stack"] .ys-lbl-grid {
+  display: none;
+}
+.ys-deck[data-mode="stack"] .ys-lbl-stack {
+  display: inline;
+}
+.ys-deck[data-mode="stack"] .flagship-links a.ys-stack-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg);
+  background: color-mix(in oklch, var(--card-accent) 8%, var(--bg));
+  border: 1px solid color-mix(in oklch, var(--card-accent) 26%, var(--hairline-strong));
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.ys-deck[data-mode="stack"] .flagship-links a.ys-stack-cta::after {
+  display: none;
+}
+.ys-deck[data-mode="stack"] .flagship-links a.ys-stack-cta:hover {
+  background: color-mix(in oklch, var(--card-accent) 14%, var(--bg));
+  border-color: color-mix(in oklch, var(--card-accent) 45%, var(--hairline-strong));
 }
 
 .ys-stack-note {
@@ -2112,8 +2174,19 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   .ys-hint-desktop {
     display: none;
   }
-  .ys-hint-mobile {
+  .ys-deck[data-mode="grid"] .ys-hint-mobile-grid {
     display: inline;
+  }
+  .ys-deck[data-mode="stack"] .ys-hint-mobile-stack {
+    display: inline;
+  }
+  .ys-deck[data-mode="stack"] .ys-stack-note {
+    display: none;
+  }
+  .ys-deck[data-mode="stack"] .flagship-links a.ys-stack-cta {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 13px;
   }
   .ys-mode-btn {
     min-height: 44px;

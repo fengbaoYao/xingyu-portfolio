@@ -140,6 +140,15 @@
     if (!target) return;
     e.preventDefault();
     target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    var focusTarget = target.querySelector('[data-anchor-focus], h1[tabindex="-1"], h2[tabindex="-1"], h3[tabindex="-1"]');
+    if (!focusTarget && target.hasAttribute('tabindex')) focusTarget = target;
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      try {
+        focusTarget.focus({ preventScroll: true });
+      } catch (err) {
+        focusTarget.focus();
+      }
+    }
     try {
       if (isCasePage) history.replaceState(null, '', '#' + id);
       else history.pushState(null, '', '#' + id);

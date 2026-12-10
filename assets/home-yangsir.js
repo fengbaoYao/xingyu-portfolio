@@ -539,8 +539,6 @@
       arrivedAtTs = now;
       lastWheelTs = now;
       e.preventDefault();
-      clearTimeout(centerTimer);
-      centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
       clearTimeout(disarmResetTimer);
       disarmResetTimer = setTimeout(function () {
         if (isStageInFocus()) armedForStep = true;
@@ -585,8 +583,6 @@
     }
 
     e.preventDefault();
-    clearTimeout(centerTimer);
-    centerTimer = setTimeout(function () { centerStageInViewport(true); }, 30);
 
     if (now - lastSwitchTs < STEP_COOLDOWN) return;
     lastSwitchTs = now;
