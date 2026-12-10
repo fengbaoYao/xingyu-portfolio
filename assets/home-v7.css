@@ -896,6 +896,16 @@ html[data-motion="reduced"] .hero-portrait-stage {
   color: var(--muted);
   opacity: 0.78;
 }
+.ys-hint-mobile {
+  display: none;
+}
+html.xy-restoring-home .ys-j-panel,
+html.xy-restoring-home .ys-deck-card,
+html.xy-restoring-home .ys-mark-title,
+html.xy-restoring-home .ys-mark-hl,
+html.xy-restoring-home .ys-mark-ul {
+  transition: none !important;
+}
 
 .ys-grid-nav {
   display: inline-flex;
@@ -2096,6 +2106,24 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   .ys-work-modebar {
     width: 100%;
     justify-content: space-between;
+    gap: 10px;
+  }
+  .ys-hint-desktop {
+    display: none;
+  }
+  .ys-hint-mobile {
+    display: inline;
+  }
+  .ys-arrow-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
   }
   .ys-hero-yang {
     grid-template-columns: 1fr;
@@ -2124,6 +2152,13 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   }
   .ys-deck-stage {
     height: auto;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-stage {
+    touch-action: pan-y;
+  }
+  .ys-deck[data-mode="grid"] .ys-deck-viewport img {
+    -webkit-user-drag: none;
+    user-select: none;
   }
   .ys-deck[data-mode="grid"] .ys-deck-track {
     position: relative;

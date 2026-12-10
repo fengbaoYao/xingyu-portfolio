@@ -132,8 +132,11 @@ code {
   z-index: 120; pointer-events: none;
 }
 .read-progress > i {
-  display: block; height: 100%; width: 0;
+  display: block; height: 100%; width: 100%;
   background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 /* ---------- Reveal animation ---------- */
@@ -3074,11 +3077,22 @@ html.case-entering main {
   opacity: 1;
 }
 html:has(.case-bar) {
-  scroll-padding-top: 108px;
+  scroll-padding-top: 116px;
 }
 .fd-mag section[id],
-.fd-mag .fd-tradeoff-block[id] {
-  scroll-margin-top: 64px;
+.fd-mag .fd-tradeoff-block[id],
+.fd-mag #walkthrough {
+  scroll-margin-top: 116px;
+}
+@media (max-width: 720px) {
+  html:has(.case-bar) {
+    scroll-padding-top: 106px;
+  }
+  .fd-mag section[id],
+  .fd-mag .fd-tradeoff-block[id],
+  .fd-mag #walkthrough {
+    scroll-margin-top: 106px;
+  }
 }
 .fd-mag .fd-fig-frame img {
   display: block;
@@ -3599,9 +3613,8 @@ html:has(.case-bar) {
   z-index: 70;
   max-width: 960px;
   margin: 0 auto 24px;
-  background: rgba(246, 244, 239, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(246, 244, 239, 0.97);
+  contain: layout style;
   border-bottom: 1px solid var(--line);
 }
 .fd-mag-toc-inner {
@@ -3712,7 +3725,13 @@ html:has(.case-bar) {
 }
 .fd-mag-chapter,
 .fd-tradeoff-block {
-  scroll-margin-top: 64px;
+  scroll-margin-top: 116px;
+}
+@media (max-width: 720px) {
+  .fd-mag-chapter,
+  .fd-tradeoff-block {
+    scroll-margin-top: 106px;
+  }
 }
 
 /* Steady vertical button lift (no horizontal jitter) */
@@ -3756,10 +3775,10 @@ html:has(.case-bar) {
 /* Editorial scroll stagger reveal */
 :where(html.fd-anim) .fd-reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 620ms cubic-bezier(.22, 1, .36, 1) var(--rd, 0s),
-    transform 620ms cubic-bezier(.22, 1, .36, 1) var(--rd, 0s);
+    opacity 420ms cubic-bezier(.22, 1, .36, 1) var(--rd, 0s),
+    transform 420ms cubic-bezier(.22, 1, .36, 1) var(--rd, 0s);
 }
 :where(html.fd-anim) .fd-reveal.in {
   opacity: 1;

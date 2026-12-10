@@ -209,8 +209,18 @@
 
   var isMobile = function () { return window.innerWidth <= 860; };
   var pinEl = deck.closest('.ys-work-pin') || deck;
-  var activeIdx = 0;
-  var curMode = isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'grid');
+  var restoredHome = window.__xyShouldRestoreHome && window.__xyRestoredHomeState ? window.__xyRestoredHomeState : null;
+  var activeIdx = restoredHome && typeof restoredHome.workIdx === 'number'
+    ? Math.max(0, Math.min(cards.length - 1, restoredHome.workIdx))
+    : 0;
+  var curMode = isMobile()
+    ? 'grid'
+    : (restoredHome && restoredHome.workMode === 'stack'
+        ? 'stack'
+        : (restoredHome && restoredHome.workMode === 'grid'
+            ? 'grid'
+            : (deck.getAttribute('data-mode') || 'grid')));
+  var suppressClickUntil = 0;
   var lastSwitchTs = 0;
   var STEP_COOLDOWN = 480;
   var BIG_DELTA = 260;       // single deliberate big wheel tick -> escape to prev/next section
@@ -242,7 +252,7 @@
     progressBar.style.width = pct.toFixed(2) + '%';
   };
 
-  var setActive = function (idx, dir) {
+  var setActive = function (idx, dir, skipSave) {
     if (idx < 0) idx = cards.length - 1;
     if (idx >= cards.length) idx = 0;
     var prevIdx = activeIdx;
@@ -263,6 +273,9 @@
     });
     syncCounter();
     updateProgress();
+    if (!skipSave && window.__xyHomeInitialized && typeof window.__xySaveHomeState === 'function') {
+      window.__xySaveHomeState();
+    }
   };
 
   var centerStageInViewport = function (smooth) {
@@ -287,14 +300,14 @@
     return r.top <= 72 && r.bottom >= vh - 40;
   };
 
-  var setMode = function (nextMode) {
+  var setMode = function (nextMode, skipSave) {
     curMode = nextMode === 'stack' ? 'stack' : 'grid';
     deck.setAttribute('data-mode', curMode);
     if (pinEl) pinEl.setAttribute('data-work-runway', curMode);
     modeBtns.forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-work-mode') === curMode));
     });
-    setActive(activeIdx);
+    setActive(activeIdx, undefined, skipSave);
   };
 
   modeBtns.forEach(function (btn) {
@@ -334,6 +347,11 @@
   // - in grid mode: navigate to the active card's primary case link (unless clicking links, buttons, triptych switcher, or selecting text)
   cards.forEach(function (card, i) {
     card.addEventListener('click', function (e) {
+      if (performance.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       if (e.target.closest('a, button')) return;
       if (curMode === 'stack') {
         e.preventDefault();
@@ -353,12 +371,113 @@
         var primaryLink = card.querySelector('.flagship-title a, .flagship-links a.text-link');
         if (primaryLink && primaryLink.getAttribute('href')) {
           var targetHref = primaryLink.getAttribute('href');
-          if (window.__xyNavigateFade) window.__xyNavigateFade(targetHref);
+          if (window.__xyNavigateFade) window.__xyNavigateFade(targetHref, primaryLink);
           else window.location.href = targetHref;
         }
       }
     });
   });
+
+  // Mobile & touch horizontal swipe on .ys-deck-stage (works across both card image and card body)
+  var stageEl = deck.querySelector('.ys-deck-stage');
+  if (stageEl) {
+    var swTracking = false;
+    var swMode = '';
+    var swX0 = 0;
+    var swY0 = 0;
+    var swDx = 0;
+    var swAxis = '';
+    var SWIPE_THRESHOLD = 44;
+
+    var startSwipe = function (x, y, target, mode) {
+      if (curMode !== 'grid') return false;
+      if (target && target.closest && target.closest('button, .fd-triptych-tabs')) return false;
+      swTracking = true;
+      swMode = mode;
+      swX0 = x;
+      swY0 = y;
+      swDx = 0;
+      swAxis = '';
+      return true;
+    };
+
+    var moveSwipe = function (x, y, ev) {
+      if (!swTracking) return;
+      var dx = x - swX0;
+      var dy = y - swY0;
+      swDx = dx;
+      if (!swAxis) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (Math.abs(dx) > Math.abs(dy) * 1.2) swAxis = 'x';
+        else {
+          swAxis = 'y';
+          swTracking = false;
+          return;
+        }
+      }
+      if (swAxis === 'x' && ev && ev.cancelable) {
+        ev.preventDefault();
+      }
+    };
+
+    var endSwipe = function () {
+      if (!swTracking) return;
+      var axis = swAxis;
+      var dx = swDx;
+      swTracking = false;
+      swAxis = '';
+      swMode = '';
+      if (axis === 'x' && Math.abs(dx) >= SWIPE_THRESHOLD) {
+        suppressClickUntil = performance.now() + 420;
+        if (dx < 0) setActive(activeIdx + 1, 'down');
+        else setActive(activeIdx - 1, 'up');
+      }
+    };
+
+    stageEl.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) { swTracking = false; return; }
+      startSwipe(e.touches[0].clientX, e.touches[0].clientY, e.target, 'touch');
+    }, { passive: true });
+
+    stageEl.addEventListener('touchmove', function (e) {
+      if (!swTracking || swMode !== 'touch' || !e.touches || e.touches.length !== 1) return;
+      moveSwipe(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+
+    stageEl.addEventListener('touchend', function () {
+      if (swMode === 'touch') endSwipe();
+    }, { passive: true });
+
+    stageEl.addEventListener('touchcancel', function () {
+      swTracking = false;
+      swAxis = '';
+      swMode = '';
+    }, { passive: true });
+
+    stageEl.addEventListener('pointerdown', function (e) {
+      if (swTracking && swMode === 'touch') return;
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      startSwipe(e.clientX, e.clientY, e.target, 'pointer');
+    }, { passive: true });
+
+    stageEl.addEventListener('pointermove', function (e) {
+      if (!swTracking || swMode !== 'pointer') return;
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      moveSwipe(e.clientX, e.clientY, e);
+    }, { passive: false });
+
+    stageEl.addEventListener('pointerup', function () {
+      if (swMode === 'pointer') endSwipe();
+    }, { passive: true });
+
+    stageEl.addEventListener('pointercancel', function () {
+      if (swMode === 'pointer') {
+        swTracking = false;
+        swAxis = '';
+        swMode = '';
+      }
+    }, { passive: true });
+  }
 
   // Single-screen wheel-step interaction in grid mode:
   // - Page scrolls normally until .ys-deck is completely in focus
@@ -492,7 +611,10 @@
     }
   });
 
-  setMode(curMode);
+  setMode(curMode, true);
+  window.__xyGetWorkState = function () {
+    return { workIdx: activeIdx, workMode: curMode };
+  };
 })();
 
 /* #judgement expandable principle cards accordion */
@@ -500,6 +622,14 @@
   var list = document.querySelector('[data-judgement-accordion]');
   if (!list) return;
   var items = Array.prototype.slice.call(list.querySelectorAll('.ys-j-item'));
+
+  var restoredHome = window.__xyShouldRestoreHome && window.__xyRestoredHomeState ? window.__xyRestoredHomeState : null;
+  if (restoredHome && typeof restoredHome.judgementIdx === 'number') {
+    var targetJ = restoredHome.judgementIdx;
+    items.forEach(function (it, idx) {
+      it.classList.toggle('is-open', idx === targetJ);
+    });
+  }
 
   var syncAccordionState = function () {
     items.forEach(function (it) {
@@ -515,6 +645,13 @@
   };
   syncAccordionState();
 
+  window.__xyGetJudgementIdx = function () {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].classList.contains('is-open')) return i;
+    }
+    return -1;
+  };
+
   items.forEach(function (item) {
     var btn = item.querySelector('.ys-j-trigger');
     if (!btn) return;
@@ -524,6 +661,9 @@
         other.classList.toggle('is-open', other === item && willOpen);
       });
       syncAccordionState();
+      if (window.__xyHomeInitialized && typeof window.__xySaveHomeState === 'function') {
+        window.__xySaveHomeState();
+      }
     });
   });
 
@@ -612,7 +752,7 @@
     return !deck || deck.getAttribute('data-mode') === 'grid' || window.innerWidth <= 860;
   };
 
-  var activate = function (idx) {
+  var activate = function (idx, skipSave) {
     var total = cards.length;
     var active = ((idx % total) + total) % total;
     root.setAttribute('data-active', String(active));
@@ -627,6 +767,9 @@
       tab.classList.toggle('is-active', on);
       tab.setAttribute('aria-pressed', String(on));
     });
+    if (!skipSave && window.__xyHomeInitialized && typeof window.__xySaveHomeState === 'function') {
+      window.__xySaveHomeState();
+    }
   };
 
   cards.forEach(function (card) {
@@ -657,7 +800,29 @@
     });
   });
 
-  activate(0);
+  var restoredHome = window.__xyShouldRestoreHome && window.__xyRestoredHomeState ? window.__xyRestoredHomeState : null;
+  var initTriptych = restoredHome && typeof restoredHome.triptychIdx === 'number' ? restoredHome.triptychIdx : 0;
+  activate(initTriptych, true);
+  window.__xyGetTriptychIdx = function () {
+    return parseInt(root.getAttribute('data-active') || '0', 10) || 0;
+  };
+})();
+
+/* Unified homepage state getter + return-scroll trigger */
+(function () {
+  window.__xyGetHomeState = function () {
+    var w = typeof window.__xyGetWorkState === 'function' ? window.__xyGetWorkState() : {};
+    return {
+      workIdx: typeof w.workIdx === 'number' ? w.workIdx : 0,
+      workMode: w.workMode || 'grid',
+      triptychIdx: typeof window.__xyGetTriptychIdx === 'function' ? window.__xyGetTriptychIdx() : 0,
+      judgementIdx: typeof window.__xyGetJudgementIdx === 'function' ? window.__xyGetJudgementIdx() : 0
+    };
+  };
+  window.__xyHomeInitialized = true;
+  if (typeof window.__xyApplyHomeReturnScroll === 'function') {
+    window.__xyApplyHomeReturnScroll();
+  }
 })();
 
 /* SplitText & Reveal-on-scroll controller (yangsir.net pattern) */
@@ -707,7 +872,7 @@
     });
   };
 
-  if (reduce() || !('IntersectionObserver' in window)) {
+  if (reduce() || window.__xyShouldRestoreHome || !('IntersectionObserver' in window)) {
     revealAllImmediate();
     return;
   }
