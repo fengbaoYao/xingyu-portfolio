@@ -187,12 +187,12 @@ html.xy-page-entering body>main,html.xy-page-entering .wrap{animation:ayFadeIn 2
   <div class="hero">
     <h1><span class="grad">追新，试用，留下。</span></h1>
     <div class="stats">
-      <div class="stat ay-reveal" data-spot="" style="--rd:0s"><div class="v"><span data-ay-count="" data-decimals="0" data-from="0" data-to="304">304</span><em>天</em></div><div class="k">有使用记录 · 2026-01-01 — 11-30（占 91.0%）</div></div>
+      <div class="stat ay-reveal" data-spot="" style="--rd:0s"><div class="v"><span data-ay-count="" data-decimals="0" data-from="0" data-to="238">238</span><em>天</em></div><div class="k">日志 / 平台有记录日 · 2026-01-01 — 11-30（71.3%，含个人回顾共 304 天）</div></div>
       <div class="stat ay-reveal" data-spot="" style="--rd:0.06s"><div class="v"><span data-ay-count="" data-decimals="0" data-from="0" data-to="17">17</span></div><div class="k">工具在册 · 15 张热力图 · 2 项独立记录</div></div>
-      <div class="stat ay-reveal" data-spot="" style="--rd:0.12s"><div class="v"><span data-ay-count="" data-decimals="2" data-from="0" data-to="280.18">280.18</span><em>亿</em></div><div class="k">单工具最高 · Codex 本地日志（含缓存）</div></div>
+      <div class="stat ay-reveal" data-spot="" style="--rd:0.12s"><div class="v"><span data-ay-count="" data-decimals="2" data-from="0" data-to="280.18">280.18</span><em>亿</em></div><div class="k">Codex 累计 token（含缓存）· 6–11 月本地日志计量</div></div>
       <div class="stat ay-reveal" data-spot="" style="--rd:0.18s"><div class="v"><span data-ay-count="" data-decimals="2" data-from="0" data-to="11.15">11.15</span><em>亿</em></div><div class="k">最高单日 · Codex 11-04</div></div>
     </div>
-    <p class="hero-scope ay-reveal" style="--rd:0.22s">统计周期 2026-01-01 至 11-30（334 天）：覆盖本地日志、平台账单、个人累计与阶段记录四类来源；因含缓存计量且部分工具存在重叠，各来源独立展示，不跨工具加总。</p>
+    <p class="hero-scope ay-reveal" style="--rd:0.22s">统计周期 2026-01-01 至 11-30（334 天）：其中 238 天来自本地日志与平台账单计量；叠加个人回顾与阶段记录热力图共覆盖 304 天。因含缓存计量且部分工具存在重叠，各来源独立展示，不跨工具加总。</p>
   </div>
 
   <section id="wall">
@@ -219,7 +219,7 @@ const LOGOS = {"deepseek": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAA
 
 const TOOLS = [
  {id:"claude-code",cat:"main",name:"Claude Code",role:"编码 Agent",stance:"长期主用",prov:"个人累计",display:"20亿",exact:2000000000,win:"01-01 — 11-30",order:1,color:"#D97757",hot:true,
-  detail:"20 亿是个人累计，热力格按回顾安排 133 个有量日，并非逐日账单。本地日志子集 128,321,627 仅覆盖 6 天，不并入此数。"},
+  detail:"20 亿是个人累计，热力格按回顾安排 206 个有量日，并非逐日账单。本地日志子集 128,321,627 仅覆盖 6 天，不并入此数。"},
  {id:"codex",cat:"main",name:"Codex",role:"编码 Agent",stance:"六月加入",prov:"日志计量",display:"280.18亿",exact:28018151978,win:"06-03 — 11-15",order:2,color:"#e6edf3",hot:true,
   detail:"保留日志 118 天，合计 28,018,151,978 token，覆盖 2026-06-03 至 11-15。空白是未保留记录，非核对过的零。含缓存处理。"},
  {id:"workbuddy",cat:"main",name:"WorkBuddy",role:"编码助手",stance:"五月起补充",prov:"日志计量",display:"55.82亿",exact:5582395077,win:"05-27 — 11-05",order:3,color:"#3fb950",hot:true,

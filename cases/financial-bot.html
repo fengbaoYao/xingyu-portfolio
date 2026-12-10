@@ -125,7 +125,7 @@
       <span class="fd-chap-eyebrow">02 · 产品架构全景</span>
       <h2>三大核心板块的闭环设计</h2>
       <p>
-        为了承接从几秒查数、3–5 分钟深度课题到定时盯盘监控的完整投研链路，FinDesk 将零散功能收敛为 <strong>Chat-bot</strong>、<strong>深度研报</strong> 与 <strong>Personal-Agent</strong> 三大核心板块：
+        为了承接从几秒查数、3–5 分钟深度课题到定时盯盘监控的完整投研链路，FinDesk 将能力收敛为三大核心板块加一层交付工坊：用 Chat 查数、用深度研报研究课题、用 Personal-Agent 运算；问答结果可以送进 Studio 做成简报：
       </p>
     </section>
   </div>
@@ -153,13 +153,13 @@
             <tr>
               <td>Chat-bot</td>
               <td>即时问答、K 线看板、自选持仓</td>
-              <td>自然语言实时查数、多股对比，侧栏同屏对照原文；集成行情走势与自选持仓上下文，支持高频轻量交互</td>
+              <td>自然语言实时查数、多股对比，侧栏同屏对照原文；集成行情走势与自选持仓上下文，问答结果可直接送入 Studio 做成简报</td>
               <td><span class="fd-latency-pill">几秒级 / 实时</span></td>
             </tr>
             <tr>
               <td>深度研报</td>
-              <td>深度研报、交付工坊</td>
-              <td>跨公司/跨公告多轮取证与白盒化分析，末尾自动关联持仓；锁定带引用的内容并沉淀为结构化简报或同业对比表，导出保留角标</td>
+              <td>深度研报、报告追溯</td>
+              <td>跨公司/跨公告多轮取证与白盒化分析，末尾自动关联持仓；关键分歧可沉淀为可追溯研报并一键带入 Chat 追问或 Studio 简报</td>
               <td><span class="fd-latency-pill">3–5 分钟</span></td>
             </tr>
             <tr>
@@ -175,7 +175,7 @@
   </div>
 
   <div class="fd-mag-prose" id="walkthrough">
-    <h3 class="fd-mag-subhead">三大板块线上实景界面</h3>
+    <h3 class="fd-mag-subhead">核心工作流线上实景界面</h3>
     <p>以下先提供一段 28 秒全链路实录演示（方便内网环境免登录预览），下方四张单屏实景截图分别展示深度研报、Studio 交付工坊、Personal-Agent 沙箱与 Chat-bot K 线看板：</p>
   </div>
 
@@ -192,28 +192,28 @@
       <div class="fd-fig-frame">
         <img alt="FinDesk 深度研报实景：明确提示 3–5 分钟耗时且可随时中断，自动同步自选持仓并展示四阶段白盒研报流程" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-research.webp" width="1600"/>
       </div>
-      <figcaption>板块 01 · 深度研报（3–5 分钟）：自动同步持仓，摊开四阶段白盒研报流程。</figcaption>
+      <figcaption>实景 01 · 深度研报（3–5 分钟）：自动同步持仓，摊开四阶段白盒研报流程。</figcaption>
     </figure>
 
     <figure>
       <div class="fd-fig-frame">
         <img alt="FinDesk Studio 交付工坊实景：左侧锁定问答轮次，右侧生成包含核心判断、关键指标、利好催化、风险分歧与待核查缺口的结构化研究简报，保留数字引用角标并可导出" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-studio.webp" width="1600"/>
       </div>
-      <figcaption>板块 02 · Studio 交付工坊：锁定问答沉淀为结构化简报或对比表，导出保留角标。</figcaption>
+      <figcaption>实景 02 · Studio 交付工坊：承接 Chat 问答沉淀为结构化简报或对比表，导出保留角标。</figcaption>
     </figure>
 
     <figure>
       <div class="fd-fig-frame">
         <img alt="FinDesk Personal-Agent 沙箱实景：左侧 5 位专职角色，中间在隔离 Python 环境执行脚本，右侧沙箱产物区直接预览生成走势图并下载 CSV/JSON/Python 原文件" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-agent.webp" width="1600"/>
       </div>
-      <figcaption>板块 03 · Personal-Agent：隔离 Python 沙箱执行定量脚本，直接预览走势图并下载原文件。</figcaption>
+      <figcaption>实景 03 · Personal-Agent：隔离 Python 沙箱执行定量脚本，直接预览走势图并下载原文件。</figcaption>
     </figure>
 
     <figure>
       <div class="fd-fig-frame">
         <img alt="FinDesk K 线看板与自选持仓实景：跨市场自选快捷条、日 K 线走势、均线技术速读与估值快照联动问答与盯盘" height="1000" loading="lazy" src="../assets/img/findesk-v8/module-desk.webp" width="1600"/>
       </div>
-      <figcaption>板块 04 · Chat-bot（K 线看板）：自选持仓一键切换标的，直连提问、研报与盯盘。</figcaption>
+      <figcaption>实景 04 · Chat-bot（K 线看板）：自选持仓一键切换标的，直连提问、研报与盯盘。</figcaption>
     </figure>
   </div>
 

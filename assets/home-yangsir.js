@@ -207,19 +207,18 @@
   var progressBar = document.getElementById('ys-work-progress-bar');
   if (!cards.length) return;
 
+  var trackEl = deck.querySelector('.ys-deck-track');
   var isMobile = function () { return window.innerWidth <= 860; };
   var pinEl = deck.closest('.ys-work-pin') || deck;
   var restoredHome = window.__xyShouldRestoreHome && window.__xyRestoredHomeState ? window.__xyRestoredHomeState : null;
   var activeIdx = restoredHome && typeof restoredHome.workIdx === 'number'
     ? Math.max(0, Math.min(cards.length - 1, restoredHome.workIdx))
     : 0;
-  var curMode = isMobile()
-    ? 'grid'
-    : (restoredHome && restoredHome.workMode === 'stack'
-        ? 'stack'
-        : (restoredHome && restoredHome.workMode === 'grid'
-            ? 'grid'
-            : (deck.getAttribute('data-mode') || 'grid')));
+  var curMode = restoredHome && restoredHome.workMode === 'stack'
+    ? 'stack'
+    : (restoredHome && restoredHome.workMode === 'grid'
+        ? 'grid'
+        : (isMobile() ? 'grid' : (deck.getAttribute('data-mode') || 'grid')));
   var suppressClickUntil = 0;
   var lastSwitchTs = 0;
   var STEP_COOLDOWN = 480;
@@ -300,6 +299,17 @@
     return r.top <= 72 && r.bottom >= vh - 40;
   };
 
+  var scrollStackToActive = function (instant) {
+    if (!trackEl || curMode !== 'stack' || !cards[activeIdx]) return;
+    var card = cards[activeIdx];
+    var targetLeft = Math.max(0, card.offsetLeft - (trackEl.clientWidth - card.offsetWidth) / 2);
+    if (typeof trackEl.scrollTo === 'function') {
+      trackEl.scrollTo({ left: targetLeft, behavior: instant ? 'auto' : 'smooth' });
+    } else {
+      trackEl.scrollLeft = targetLeft;
+    }
+  };
+
   var setMode = function (nextMode, skipSave) {
     curMode = nextMode === 'stack' ? 'stack' : 'grid';
     deck.setAttribute('data-mode', curMode);
@@ -308,6 +318,14 @@
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-work-mode') === curMode));
     });
     setActive(activeIdx, undefined, skipSave);
+    if (curMode === 'stack') {
+      scrollStackToActive(true);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          scrollStackToActive(true);
+        });
+      });
+    }
   };
 
   modeBtns.forEach(function (btn) {

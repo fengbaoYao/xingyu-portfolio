@@ -878,10 +878,11 @@ html[data-motion="reduced"] .hero-portrait-stage {
   font-size: 11.5px;
   color: var(--muted);
   background: transparent;
-  border: 0;
-  padding: 2px 3px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 5px 10px;
   cursor: pointer;
-  transition: color 160ms var(--ease);
+  transition: color 160ms var(--ease), border-color 160ms var(--ease), background 160ms var(--ease);
 }
 .ys-mode-btn:hover {
   color: var(--fg);
@@ -889,8 +890,8 @@ html[data-motion="reduced"] .hero-portrait-stage {
 .ys-mode-btn[aria-pressed="true"] {
   color: var(--fg);
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  border-color: var(--line);
+  background: var(--surface, rgba(20, 20, 19, 0.04));
 }
 .ys-mode-hint {
   color: var(--muted);
@@ -2114,6 +2115,17 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   .ys-hint-mobile {
     display: inline;
   }
+  .ys-mode-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: var(--line);
+    touch-action: manipulation;
+  }
   .ys-arrow-btn {
     width: 44px;
     height: 44px;
@@ -2208,7 +2220,7 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    padding: 8px 0 18px;
+    padding: 8px 9% 18px;
     gap: 14px;
   }
   .ys-deck[data-mode="stack"] .ys-deck-viewport {
@@ -2216,7 +2228,7 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   }
   .ys-deck[data-mode="stack"] .ys-deck-card {
     flex: 0 0 82%;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     transform: none !important;
   }
   .ys-deck[data-mode="stack"] .ys-deck-card:not(:first-child) {
