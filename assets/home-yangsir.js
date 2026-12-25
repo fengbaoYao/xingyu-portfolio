@@ -1,4 +1,4 @@
-/* YangSir-style lightweight accent, scroll % & tweak panel controller */
+/* YangSir-style lightweight theme state, topbar & portrait controller */
 (function () {
   var root = document.documentElement;
   var ACCENT_KEY = 'xy_accent_v2';
@@ -7,99 +7,10 @@
   var getSaved = function (k, fallback) {
     try { return localStorage.getItem(k) || fallback; } catch (e) { return fallback; }
   };
-  var setSaved = function (k, v) {
-    try { localStorage.setItem(k, v); } catch (e) {}
-  };
-
-  var tweakToggle = document.getElementById('ys-tweak-toggle');
-  var tweakPanel = document.getElementById('ys-tweak-panel');
-  var tweakClose = document.getElementById('ys-tweak-close');
-  var pctEl = document.getElementById('ys-scroll-pct');
-
-  var syncSeg = function (attr, val) {
-    document.querySelectorAll('[' + attr + ']').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', String(btn.getAttribute(attr) === val));
-    });
-  };
-
-  var applyAccent = function (accent) {
-    root.setAttribute('data-accent', accent);
-    syncSeg('data-set-accent', accent);
-  };
-
-  var applyMotion = function (motion) {
-    root.setAttribute('data-motion', motion);
-    syncSeg('data-set-motion', motion);
-  };
 
   root.classList.remove('dark');
-  var curAccent = getSaved(ACCENT_KEY, 'moss');
-  var curMotion = getSaved(MOTION_KEY, 'full');
-  applyAccent(curAccent);
-  applyMotion(curMotion);
-
-  document.querySelectorAll('[data-set-accent]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      curAccent = btn.getAttribute('data-set-accent') || 'moss';
-      setSaved(ACCENT_KEY, curAccent);
-      applyAccent(curAccent);
-    });
-  });
-
-  document.querySelectorAll('[data-set-motion]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      curMotion = btn.getAttribute('data-set-motion') || 'full';
-      setSaved(MOTION_KEY, curMotion);
-      applyMotion(curMotion);
-    });
-  });
-
-  var setTweakOpen = function (open) {
-    if (!tweakPanel || !tweakToggle) return;
-    tweakPanel.hidden = !open;
-    tweakToggle.setAttribute('aria-expanded', String(open));
-    tweakToggle.textContent = open ? '× close' : '[ tweak ]';
-  };
-
-  if (tweakToggle && tweakPanel) {
-    tweakToggle.addEventListener('click', function () {
-      setTweakOpen(tweakPanel.hidden);
-    });
-    if (tweakClose) {
-      tweakClose.addEventListener('click', function () {
-        setTweakOpen(false);
-        tweakToggle.focus();
-      });
-    }
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !tweakPanel.hidden) {
-        setTweakOpen(false);
-        tweakToggle.focus();
-      }
-    });
-    document.addEventListener('click', function (e) {
-      if (!tweakPanel.hidden && !e.target.closest('.ys-tweak-wrap')) {
-        setTweakOpen(false);
-      }
-    });
-  }
-
-  if (pctEl) {
-    var raf = false;
-    var updatePct = function () {
-      raf = false;
-      var doc = document.documentElement;
-      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      var pct = Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)));
-      var str = String(pct);
-      while (str.length < 3) str = '0' + str;
-      pctEl.textContent = str + '%';
-    };
-    window.addEventListener('scroll', function () {
-      if (!raf) { raf = true; requestAnimationFrame(updatePct); }
-    }, { passive: true });
-    updatePct();
-  }
+  root.setAttribute('data-accent', getSaved(ACCENT_KEY, 'moss'));
+  root.setAttribute('data-motion', getSaved(MOTION_KEY, 'full'));
 
   /* Smart Sticky Topbar (FinDesk SiteHeader pattern: frosted on scroll, hide down, reveal up) */
   var topbar = document.getElementById('ys-topbar');
@@ -135,7 +46,6 @@
   /* Hero Portrait Scroll Auto-Swap (suit by default at top -> work when scrolled) */
   var portraitEl = document.querySelector('.hero-portrait');
   if (portraitEl) {
-    var portraitTag = document.getElementById('ys-portrait-tag');
     var portraitStage = portraitEl.querySelector('.hero-portrait-stage');
     var portraitImgs = Array.prototype.slice.call(portraitEl.querySelectorAll('img'));
     var syncPortraitFallback = function () {
@@ -165,9 +75,6 @@
       var next = mode === 'work' ? 'work' : 'suit';
       if (portraitEl.getAttribute('data-portrait-mode') === next) return;
       portraitEl.setAttribute('data-portrait-mode', next);
-      if (portraitTag) {
-        portraitTag.textContent = next === 'work' ? '02 · 工作态 · 回顶切正装' : '01 · 正装 · 滚动切工作态';
-      }
     };
     var lastScrolledAbove = window.scrollY >= SCROLL_THRESHOLD;
     setPortraitMode(lastScrolledAbove ? 'work' : 'suit');
@@ -860,17 +767,31 @@
         setTimeout(function () {
           line.classList.add('is-settled');
         }, 950);
-      }, i * 110);
+      }, i * 90);
     });
+    // Ensure the first judgement item reveals alongside the section heading
+    if (group.id === 'judgement-heading') {
+      var jSec = group.closest('#judgement');
+      if (jSec) {
+        var jItems = jSec.querySelectorAll('.ys-j-item.ys-reveal');
+        jItems.forEach(function (it, idx) {
+          if (idx === 0) revealBox(it);
+        });
+      }
+    }
   };
 
   var revealBox = function (el) {
     if (el.dataset.revealDone === '1') return;
     el.dataset.revealDone = '1';
     var delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
-    setTimeout(function () {
+    if (delay <= 0) {
       el.classList.add('in');
-    }, delay);
+    } else {
+      setTimeout(function () {
+        el.classList.add('in');
+      }, delay);
+    }
   };
 
   var revealAllImmediate = function () {
@@ -894,14 +815,14 @@
   var isActivelyVisible = function (el, bottomRatio) {
     var r = el.getBoundingClientRect();
     var vh = window.innerHeight || 900;
-    return r.height > 0 && r.bottom > 48 && r.top < vh * (bottomRatio || 0.84);
+    return r.height > 0 && r.bottom > 48 && r.top < vh * (bottomRatio || 0.98);
   };
 
   var checkVisibleOrPassed = function () {
     var remaining = 0;
     splitGroups.forEach(function (g) {
       if (g.dataset.splitDone === '1') return;
-      if (isActivelyVisible(g, 0.84)) {
+      if (isActivelyVisible(g, 0.98)) {
         revealSplit(g);
         ioSplit.unobserve(g);
       } else {
@@ -910,7 +831,7 @@
     });
     reveals.forEach(function (el) {
       if (el.dataset.revealDone === '1') return;
-      if (isActivelyVisible(el, 0.84)) {
+      if (isActivelyVisible(el, 0.98)) {
         revealBox(el);
         ioRev.unobserve(el);
       } else {
@@ -929,7 +850,7 @@
         ioSplit.unobserve(en.target);
       }
     });
-  }, { threshold: 0.06, rootMargin: '-6% 0px -14% 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px -2% 0px' });
 
   splitGroups.forEach(function (g) {
     ioSplit.observe(g);
@@ -942,7 +863,7 @@
         ioRev.unobserve(en.target);
       }
     });
-  }, { threshold: 0.06, rootMargin: '-6% 0px -14% 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px -2% 0px' });
 
   reveals.forEach(function (el) {
     ioRev.observe(el);
@@ -959,13 +880,4 @@
   };
   window.addEventListener('scroll', onScrollReveal, { passive: true });
   requestAnimationFrame(checkVisibleOrPassed);
-
-  // If user toggles motion=reduced via [ tweak ], ensure everything is visible
-  document.querySelectorAll('[data-set-motion]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (btn.getAttribute('data-set-motion') === 'reduced') {
-        revealAllImmediate();
-      }
-    });
-  });
 })();

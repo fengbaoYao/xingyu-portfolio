@@ -95,7 +95,7 @@
 <div class="case-bar">
   <div class="wrap">
     <a class="back" href="../index.html#work">← 返回全部作品</a>
-    <span class="mono muted">05 · 端侧模型与盲操交互 · iOS + Apple Watch</span>
+    <span class="mono muted">05<span class="case-bar-detail"> · 端侧模型与盲操交互 · iOS + Apple Watch</span></span>
   </div>
 </div>
 
@@ -263,19 +263,37 @@
       <div class="cd-video-grid">
         <figure class="cd-video-card">
           <span class="cd-video-label">01 · 自训练-低画质夜间</span>
-          <div class="cd-video-stage">
+          <div class="cd-video-stage" style="position:relative;">
             <video controls="" playsinline="" poster="../assets/img/court-diary-v2/poster-night-low-quality.webp" preload="metadata" src="../assets/video/court-diary/night-low-quality.mp4"></video>
+            <button aria-label="播放视频：自训练-低画质夜间" class="cd-video-play-btn" type="button" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.22);border:0;cursor:pointer;transition:opacity .18s ease;"><span style="width:60px;height:60px;border-radius:999px;background:rgba(255,255,255,.94);color:#141413;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:3px;box-shadow:0 8px 24px rgba(0,0,0,.22);">▶</span></button>
           </div>
           <figcaption class="fd-mag-meta" style="margin-top:8px;border:0;padding:4px 0 0;">夜场低照度下经困难负样本微调与物理速度过滤后的网球弧线叠加效果，抑制了顶棚灯光与白鞋误跳。</figcaption>
         </figure>
         <figure class="cd-video-card">
           <span class="cd-video-label">02 · 自训练-轨迹平衡</span>
-          <div class="cd-video-stage">
+          <div class="cd-video-stage" style="position:relative;">
             <video controls="" playsinline="" poster="../assets/img/court-diary-v2/poster-trajectory-balance.webp" preload="metadata" src="../assets/video/court-diary/trajectory-balance.mp4"></video>
+            <button aria-label="播放视频：自训练-轨迹平衡" class="cd-video-play-btn" type="button" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.22);border:0;cursor:pointer;transition:opacity .18s ease;"><span style="width:60px;height:60px;border-radius:999px;background:rgba(255,255,255,.94);color:#141413;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:3px;box-shadow:0 8px 24px rgba(0,0,0,.22);">▶</span></button>
           </div>
           <figcaption class="fd-mag-meta" style="margin-top:8px;border:0;padding:4px 0 0;">高帧率回合经过抛物线平滑约束后的成片轨迹对比：单打遮挡较少时轨迹连续，双打多拍遮挡片段会自动隐藏异常线段。</figcaption>
         </figure>
       </div>
+      <script>
+        (function () {
+          document.querySelectorAll('.cd-video-stage').forEach(function (stage) {
+            var video = stage.querySelector('video');
+            var btn = stage.querySelector('.cd-video-play-btn');
+            if (!video || !btn) return;
+            btn.addEventListener('click', function () {
+              var p = video.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+              btn.style.display = 'none';
+            });
+            video.addEventListener('play', function () { btn.style.display = 'none'; });
+            video.addEventListener('ended', function () { btn.style.display = 'flex'; });
+          });
+        })();
+      </script>
     </section>
 
     <!-- ============ 核心指标 ============ -->
@@ -318,7 +336,7 @@
   <div class="wrap">
     <span class="eyebrow">回到第一个项目 · 01 / 05</span>
     <h2>FinDesk — 围绕真实投研流程的人机协同工作台 →</h2>
-    <p>回去看我如何把对话（LUI）与看板、交付工坊（GUI）拆分协同，以及四次真实使用踩坑后的工程打磨。</p>
+    <p>看看 FinDesk 如何把即时问答、深度研究和个人助理分工，让关键数字可以追溯和复算。</p>
   </div>
 </a>
 </main>

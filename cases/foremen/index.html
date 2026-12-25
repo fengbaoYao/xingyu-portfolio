@@ -144,11 +144,18 @@
       <span class="fd-chap-eyebrow">01 · 问题发现</span>
       <h2>问题发现</h2>
 
-      <figure class="fd-mag-figure">
-        <div class="fd-fig-frame">
-          <img alt="问题发现：单窗口 AI 作业的结构性瓶颈（80% 算力空耗在重读历史、上下文失忆与静态规则失效）" height="768" loading="lazy" src="../../assets/img/foremen-v2/00-problem-discovery.webp" width="1376"/>
+      <div class="fd-mag-figure" role="region" aria-label="单窗口 AI 作业开销与痛点拆解" style="padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;">
+        <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">问题拆解 · 单窗口会话的典型消耗去向（按本机日志初步归类，未作统一分母合计）</div>
+        <div class="fd-quad-grid" style="margin:10px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+          <div style="padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.65;">
+            <strong style="color:var(--ink);">读取旧代码与上下文</strong><br/>翻阅历史文件与源码是主要消耗项之一，日志中约四成记录集中在代码读取。
+          </div>
+          <div style="padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.65;">
+            <strong style="color:var(--ink);">查看状态与测试输出</strong><br/>查状态（约一成五）与构建测试日志（约两成）持续挤占主窗口空间，并非同一口径的重复读缓存。
+          </div>
         </div>
-      </figure>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">注：三类记录在原始会话中可能存在重叠或不同统计口径，此处拆列说明，不直接相加为总占比，也不统一称作“缓存重读”。真正用于修改代码与落盘的操作占比较小。</p>
+      </div>
 
       <p>开发 FinDesk 和 Court Diary 时，我日常重度依赖 Claude Code 和 Codex。</p>
       <ul class="fd-mag-list">
@@ -156,7 +163,7 @@
         <li>
           <strong>拉本机账单体检</strong>：为了看清问题到底出在哪，我写了个脚本扫了本机存下来的历史对话账单和工具调用日志，查出两个事实：
           <ol class="fd-mag-list" style="margin-top:.55rem;margin-bottom:0;">
-            <li><strong>约 80% 的开销花在反复重读历史上下文</strong>：翻旧代码占约 40%，查状态占 15%，构建测试日志占 20%，真正动手写代码只占个位数（虽然 Codex 防御性编程偏重，但这也是用户实打实的花费）。</li>
+            <li><strong>大部分开销花在读文件、查状态和看日志</strong>：按工具日志分项看，翻旧代码、查状态、看构建测试日志各自占了不小篇幅（分别约 40%、15%、20%，因统计口径未核实互斥，不直接相加称作总占比，也不笼统叫缓存重读），真正动手写代码只占较小比例。</li>
             <li><strong>静态规则文档护不住底线</strong>：往全局 .md 说明里加几十条“注意别做 XX”，既占 Token 也不能完全拦住模型忽略指令。</li>
           </ol>
         </li>
@@ -189,11 +196,10 @@
       <span class="fd-chap-eyebrow">03 · 架构取舍</span>
       <h2>为什么不靠单个大窗口（1M上下文），非要拆成多 Agent？</h2>
 
-      <figure class="fd-mag-figure">
-        <div class="fd-fig-frame">
-          <img alt="为什么不靠单个大窗口硬扛，非要拆成多 Agent？（2×2 四层隔离对比）" height="768" loading="lazy" src="../../assets/img/foremen-v2/01-multi-agent-isolation.webp" width="1376"/>
-        </div>
-      </figure>
+      <div class="fd-mag-figure" role="region" aria-label="双 AI 四层隔离概览" style="padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;">
+        <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">架构隔离目标 · 主管与施工队四层隔离</div>
+        <p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">追求的不是平级多 AI 并行吞吐，而是<strong>上下文信噪比、成本结构、裁判与执行者、高频试错与高危权限</strong>的四层隔离：施工队把脏日志留在后台用完即弃，主管只依据精简摘要与测试证据对照派工单验收。</p>
+      </div>
 
       <p>很多人第一反应是：“买个上下文更大的模型，或者勤开新窗口不就行了？干嘛折腾双 AI？”</p>
       <p>在写代码这件事上，拆成多 Agent 不是为了炫技（实际 Claude Code 就有 subagent 的会话管理），而是因为<strong>单 Agent 在结构上存在 4 个靠“换更强模型、开更大窗口”也解不开的死结</strong>：</p>
@@ -207,13 +213,13 @@
             <li><strong>决策层需要高信噪比的全局约束</strong>：架构方案、接口契约、特殊业务约束（哪些只读字段绝对不能碰）；</li>
             <li><strong>施工层需要高密度的局部细节</strong>：几十个源码文件、本轮对话报错、测试日志等。</li>
           </ul>
-          <p>把这两类信息塞进同一个窗口，哪怕模型支持百万级上下文，有效注意力也会被几万字脏日志迅速稀释（大概维持在<span class="fd-hl">30%窗口效率最高</span>）——就像让架构师一边在嘈杂的机房里逐行查报错，一边在脑子里默背所有红线规范，忘掉前期的约定是必然结果。<span class="fd-hl">唯有把“脏活”、“苦活”物理隔离到另一个 Agent，决策窗口才能保持清醒。</span></p>
+          <p>把这两类信息塞进同一个窗口，哪怕模型支持百万级上下文，有效注意力也会被几万字脏日志迅速稀释——就像让架构师一边在嘈杂的机房里逐行查报错，一边在脑子里默背所有红线规范，忘掉前期的约定是必然结果。<span class="fd-hl">唯有把“脏活”、“苦活”物理隔离到施工队，主管窗口才能保持清醒。</span></p>
         </article>
 
         <article class="fd-quad-card">
           <span class="fd-quad-num">02 · 成本结构隔离</span>
           <h3>2. 算力结构错配（上下文滚雪球）</h3>
-          <p>本机检查的结果，给出了最硬的证据：单窗口里约 <span class="fd-hl">80% 的开销</span>都在反复重读历史上下文（翻旧代码 40% + 查状态 15% + 测试日志 20%），<span class="fd-hl">真正写代码只占个位数</span>。</p>
+          <p>本机日志体检表明，单窗口里大量消耗发生在<strong>翻旧代码、查状态、看测试日志</strong>三类辅助操作上，真正动手写代码只占较小比例。</p>
           <p>如果不拆 Agent，主窗口每多聊一轮，就得把之前翻过的几十个文件和报错日志全量再读一遍，成本和延迟滚雪球式上涨。拆成双 Agent 后，<span class="fd-hl">施工队把脏日志留在后台用完即弃，只交回精简摘要和证据</span>（证据需要单独建立一个存储位置，未来计划用模型定期 <strong>“做梦”</strong> 消化掉），<span class="fd-hl">主窗口的上下文体积就被锁死了</span>。</p>
         </article>
 
@@ -261,9 +267,9 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. 上下文污染与 80% 缓存重读</strong></td>
+              <td><strong>1. 上下文污染与辅助消耗膨胀</strong></td>
               <td><strong>主从分工，物理隔离上下文</strong></td>
-              <td>Claude（foremen主管）只管跟我定方案、写十几行派工单、复核验收，用钩子限制它连续只读翻几十个文件；读代码、改文件、跑测试的苦力活全交给后台 <strong>Codex（施工队footmen）</strong>，完工后只交回精简摘要和证据。</td>
+              <td>Claude（主管）只管跟我定方案、写十几行派工单、复核验收，用钩子限制它连续只读翻几十个文件；读代码、改文件、跑测试的执行工作全交给后台 <strong>Codex（施工队）</strong>，完工后只交回精简摘要和证据。</td>
             </tr>
             <tr>
               <td><strong>2. 隐性假设冲突与越界操作</strong></td>

@@ -26,7 +26,7 @@
 <text x="800" y="120" text-anchor="middle" font-size="44" font-weight="700" fill="#141413" letter-spacing="-0.5">foremen · 双 AI 研发分工与自进化架构</text>
 <rect x="525" y="138" width="550" height="36" rx="18" fill="#F2EDE2" stroke="#E3DDD1" stroke-width="1"/>
 <circle cx="551" cy="156" r="4.5" fill="#1F6F54"/>
-<text x="566" y="161" font-size="15.5" font-weight="500" fill="#4D4A43">隔离 80% 脏上下文  ·  用代码护栏替代长篇提示词</text>
+<text x="566" y="161" font-size="15.5" font-weight="500" fill="#4D4A43">隔离历史上下文  ·  用代码护栏替代长篇提示词</text>
 <rect x="96" y="206" width="472" height="350" rx="16" fill="#FFFFFF" stroke="#E3DDD1" stroke-width="1.5" filter="url(#cardshadow)"/>
 <path d="M112,206 h440 a16,16 0 0 1 16,16 v6 h-472 v-6 a16,16 0 0 1 16,-16 z" fill="#C9603F"/>
 <rect x="124" y="234" width="136" height="26" rx="13" fill="#FBEAE3"/>
@@ -78,7 +78,7 @@
 <rect x="1060" y="472" width="416" height="52" rx="10" fill="#FAF8F4" stroke="#ECE6DA" stroke-width="1"/>
 <rect x="1072" y="484" width="118" height="28" rx="6" fill="#EAF1F6"/>
 <text x="1131" y="503" text-anchor="middle" font-size="13" font-weight="700" fill="#2A5B7C">脏日志即弃</text>
-<text x="1202" y="503" font-size="14" font-weight="500" fill="#4D4A43">用完即丢，绝不污染主决策窗口</text>
+<text x="1202" y="503" font-size="14" font-weight="500" fill="#4D4A43">用完即丢，不污染主决策窗口</text>
 <path d="M332,556 L332,630" fill="none" stroke="#8D887E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
 <path d="M1268,556 L1268,630" fill="none" stroke="#8D887E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
 <rect x="272" y="578" width="120" height="24" rx="12" fill="#FAF8F3" stroke="#DFD9CC" stroke-width="1"/>

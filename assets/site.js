@@ -424,6 +424,10 @@
     var lbZoom = document.getElementById('lb-zoom');
     var lbClose = document.getElementById('lb-close');
 
+    if (lbImg && lbImg.getAttribute('src') === '') {
+      lbImg.removeAttribute('src');
+    }
+
     var closeTimer = 0;
     var closeLb = function () {
       lb.classList.remove('open');
@@ -435,8 +439,9 @@
       }, 220);
     };
     var openLb = function (src, alt, cap) {
+      if (!src) return;
       clearTimeout(closeTimer);
-      lbImg.src = src;
+      lbImg.setAttribute('src', src);
       lbImg.alt = alt || '';
       lbCap.textContent = cap || alt || '';
       lbStage.classList.remove('zoomed');
@@ -1064,7 +1069,7 @@
   // 16. 详情页章节目录 (Sticky Chapter TOC + 滑动高亮胶囊)
   var heroEl = document.querySelector('.fd-mag-hero');
   var chapters = Array.prototype.slice.call(document.querySelectorAll('section.fd-mag-chapter[id]'));
-  if (heroEl && chapters.length >= 3) {
+  if (heroEl && chapters.length >= 3 && !document.querySelector('.fd-sec-nav')) {
     var tocNav = document.createElement('nav');
     tocNav.className = 'fd-mag-toc';
     tocNav.setAttribute('aria-label', '章节目录');
@@ -1426,15 +1431,73 @@
         });
       }
 
-      document.querySelectorAll('[data-set-motion]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (btn.getAttribute('data-set-motion') === 'reduced') {
-            countEls.forEach(runCount);
-            obsEls.forEach(function (el) { el.setAttribute('data-in', 'true'); });
-          }
-        });
-      });
     }
+  })();
+
+  // 18. 宽表格溢出滑动提示与右缘渐隐（复用已有滚动容器）
+  (function initTableOverflowHints() {
+    var wraps = Array.prototype.slice.call(
+      document.querySelectorAll('.table-wrap, .fd-table-wrap, .skill-table-wrap')
+    );
+    if (!wraps.length) return;
+
+    var entries = wraps.map(function (wrap) {
+      var shell = wrap.parentElement;
+      if (!shell || !shell.classList.contains('xy-table-shell')) {
+        shell = document.createElement('div');
+        shell.className = 'xy-table-shell';
+        wrap.parentNode.insertBefore(shell, wrap);
+        shell.appendChild(wrap);
+      }
+      var hint = shell.querySelector('.xy-table-hint');
+      if (!hint) {
+        hint = document.createElement('span');
+        hint.className = 'xy-table-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = '← 左右滑动查看完整表格 →';
+        shell.insertBefore(hint, wrap);
+      }
+      var fade = shell.querySelector('.xy-table-fade');
+      if (!fade) {
+        fade = document.createElement('span');
+        fade.className = 'xy-table-fade';
+        fade.setAttribute('aria-hidden', 'true');
+        shell.appendChild(fade);
+      }
+
+      var update = function () {
+        var overflow = wrap.scrollWidth - wrap.clientWidth > 2;
+        var atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+        shell.setAttribute('data-overflow', overflow ? 'true' : 'false');
+        shell.setAttribute('data-at-end', atEnd ? 'true' : 'false');
+      };
+
+      wrap.addEventListener('scroll', update, { passive: true });
+      return { wrap: wrap, update: update };
+    });
+
+    var updateAll = function () {
+      entries.forEach(function (item) { item.update(); });
+    };
+
+    var rafId = 0;
+    var scheduleUpdate = function () {
+      if (rafId) return;
+      rafId = requestAnimationFrame(function () {
+        rafId = 0;
+        updateAll();
+      });
+    };
+
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('orientationchange', function () {
+      setTimeout(updateAll, 120);
+    }, { passive: true });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(scheduleUpdate);
+      entries.forEach(function (item) { ro.observe(item.wrap); });
+    }
+    requestAnimationFrame(updateAll);
   })();
 
   // 详情页媒体加载兜底（视频 / 配图加载失败时展示明确提示与重试按钮）
