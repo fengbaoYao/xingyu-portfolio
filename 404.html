@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>这一页不在作品集里 — Xingyu</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="assets/img/favicon.png?v=20261202d">
+<link id="nf-favicon" rel="icon" type="image/png" href="/assets/img/favicon.png?v=20261202d">
+<script>
+(function () {
+  function resolveSiteRoot(pathname) {
+    if (pathname === '/portfolio-preview' || pathname.indexOf('/portfolio-preview/') === 0) return '/portfolio-preview/';
+    if (pathname === '/xingyu-portfolio' || pathname.indexOf('/xingyu-portfolio/') === 0) return '/xingyu-portfolio/';
+    return '/';
+  }
+  window.__resolvePortfolioRoot = resolveSiteRoot;
+  var base = resolveSiteRoot(window.location.pathname || '/');
+  var fav = document.getElementById('nf-favicon');
+  if (fav) fav.href = base + 'assets/img/favicon.png?v=20261202d';
+})();
+</script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -147,7 +160,7 @@
   <img
     id="nf-portrait-img"
     class="nf-portrait"
-    src="assets/img/portrait-point-cloud-original-face-v6.webp"
+    src="/assets/img/portrait-point-cloud-original-face-v6.webp"
     alt=""
     aria-hidden="true"
     width="720"
@@ -159,19 +172,22 @@
     <h1 id="nf-title" class="nf-title">这一页不在作品集里</h1>
     <p class="nf-copy">可能是旧链接已调整或路径拼写有误，可以从首页重新进入全部作品。</p>
     <div class="nf-actions">
-      <a id="nf-home-link" class="nf-btn" href="./">返回首页</a>
+      <a id="nf-home-link" class="nf-btn" href="/">返回首页</a>
     </div>
   </section>
 </main>
 <script>
 (function () {
-  var isGhPages = window.location.pathname.indexOf('/xingyu-portfolio/') === 0;
-  if (isGhPages) {
-    var img = document.getElementById('nf-portrait-img');
-    var link = document.getElementById('nf-home-link');
-    if (img) img.src = '/xingyu-portfolio/assets/img/portrait-point-cloud-original-face-v6.webp';
-    if (link) link.href = '/xingyu-portfolio/';
-  }
+  var resolve = window.__resolvePortfolioRoot || function (pathname) {
+    if (pathname === '/portfolio-preview' || pathname.indexOf('/portfolio-preview/') === 0) return '/portfolio-preview/';
+    if (pathname === '/xingyu-portfolio' || pathname.indexOf('/xingyu-portfolio/') === 0) return '/xingyu-portfolio/';
+    return '/';
+  };
+  var base = resolve(window.location.pathname || '/');
+  var img = document.getElementById('nf-portrait-img');
+  var link = document.getElementById('nf-home-link');
+  if (img) img.src = base + 'assets/img/portrait-point-cloud-original-face-v6.webp';
+  if (link) link.href = base;
 })();
 </script>
 </body>

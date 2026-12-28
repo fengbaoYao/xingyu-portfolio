@@ -2161,12 +2161,31 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
 }
 .ys-evidence-box {
   margin: 0;
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: 8px;
   background: var(--warm, #F4F1EB);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+}
+.ys-evidence-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.ys-evidence-scope {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: #4B5563;
+}
+.ys-evidence-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 .ys-core-body .ys-card-actions {
   margin-top: auto;

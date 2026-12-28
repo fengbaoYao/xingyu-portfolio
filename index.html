@@ -126,15 +126,18 @@
       <!-- Card 01: FinDesk -->
       <article class="ys-core-card ys-reveal" data-reveal-delay="0">
         <a class="ys-work-media" href="cases/financial-bot.html" aria-label="查看 FinDesk 产品复盘">
-          <img alt="FinDesk Chat-Bot 实时问答与右侧原文对照界面" height="1000" src="assets/img/findesk-v8/hero-chat-live.webp" width="1600"/>
+          <img alt="FinDesk 实时问答裁切截图：提问腾讯估值、341.00 HKD 与 PE 11.23 倍等数据、行内引用 1/2/3 与右侧核验面板" height="800" src="assets/img/findesk-v8/card-core-crop.webp" width="1280"/>
         </a>
         <div class="ys-core-body">
           <span class="ys-win-idx">01 · FinDesk · AI 投研工作台</span>
           <h3 class="flagship-title"><a href="cases/financial-bot.html">当 AI 的回答越来越像真的，我怎么判断它有没有算对？</a></h3>
-          <p class="ys-evidence-box">
-            <strong class="ys-metric-num">3/60 → 3/60</strong>
-            <span class="ys-metric-label">一次没有改善盲测结果的实验，让我重新检查取数和计算过程（FinSearch-X 120 题三层隔离评测 · 盲测未授权数字输出）</span>
-          </p>
+          <div class="ys-evidence-box">
+            <div class="ys-evidence-head">
+              <strong class="ys-metric-num">3/60 → 3/60</strong>
+              <span class="ys-evidence-scope">FinSearch-X 120 题离线评测 · 盲测未授权数字输出</span>
+            </div>
+            <p class="ys-evidence-note">加回答契约后 Dev 8/30→0/30、Val 14/30→3/30，但盲测集维持 3/60——据此转向结构化取数与代码复算。</p>
+          </div>
           <div class="ys-card-actions">
             <a class="ys-card-cta" href="cases/financial-bot.html">查看产品复盘 →</a>
             <a class="ys-card-secondary" href="https://8.210.189.72.nip.io/landing?lang=zh" rel="noopener" target="_blank">在线体验 ↗</a>
@@ -150,10 +153,13 @@
         <div class="ys-core-body">
           <span class="ys-win-idx">02 · 理赔影像智能分流 · 生产全量上线</span>
           <h3 class="flagship-title"><a href="cases/image-routing.html">哪些照片才值得让大模型看？</a></h3>
-          <p class="ys-evidence-box">
-            <strong class="ys-metric-num">99.63%</strong>
-            <span class="ys-metric-label">需识字召回 · 2,464 张测试集；四策略对比并多轮抽样 1,650 张后全量上线</span>
-          </p>
+          <div class="ys-evidence-box">
+            <div class="ys-evidence-head">
+              <strong class="ys-metric-num">99.63%</strong>
+              <span class="ys-evidence-scope">需识字召回 · 2,464 张测试集</span>
+            </div>
+            <p class="ys-evidence-note">四策略离线对比并多轮抽样验收 1,650 张后全量上线，守住漏检红线。</p>
+          </div>
           <div class="ys-card-actions">
             <a class="ys-card-cta" href="cases/image-routing.html">查看产品复盘 →</a>
             <a class="ys-card-secondary" href="cases/image-routing.html#delivery">抽样验收记录 →</a>
