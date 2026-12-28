@@ -293,11 +293,16 @@
         if (stackCard && stackCard.getAttribute('data-slot') !== '0') return;
         var sel = window.getSelection ? window.getSelection().toString() : '';
         if (sel && sel.trim().length > 0) return;
-        var primaryLink = card.querySelector('.flagship-title a, .flagship-links a.text-link');
+        var primaryLink = card.querySelector('.ys-card-cta, .flagship-title a, .flagship-links a.text-link');
         if (primaryLink && primaryLink.getAttribute('href')) {
           var targetHref = primaryLink.getAttribute('href');
-          if (window.__xyNavigateFade) window.__xyNavigateFade(targetHref, primaryLink);
-          else window.location.href = targetHref;
+          if (primaryLink.getAttribute('target') === '_blank') {
+            window.open(targetHref, '_blank', 'noopener');
+          } else if (window.__xyNavigateFade) {
+            window.__xyNavigateFade(targetHref, primaryLink);
+          } else {
+            window.location.href = targetHref;
+          }
         }
       }
     });
