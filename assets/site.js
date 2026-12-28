@@ -309,7 +309,7 @@
     return r.bottom > (topPad || 48) && r.top < vh * (bottomRatio || 0.84);
   };
 
-  // 5. 克制的滚动淡入
+  // 5. 克制的滚动淡入（宽容触发 + 滚动/锚点兜底，避免快速滚动出现空白卡片）
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (reveals.length && !reduceMotion && 'IntersectionObserver' in window) {
     root.classList.add('js-reveal');
@@ -320,13 +320,37 @@
           rio.unobserve(en.target);
         }
       });
-    }, { rootMargin: '-6% 0px -14% 0px', threshold: 0.06 });
+    }, { rootMargin: '120px 0px 180px 0px', threshold: 0 });
+    var revealVisible = function () {
+      var vh = window.innerHeight || 900;
+      reveals.forEach(function (el) {
+        if (el.classList.contains('in')) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < vh + 160) {
+          el.classList.add('in');
+          rio.unobserve(el);
+        }
+      });
+    };
     requestAnimationFrame(function () {
       reveals.forEach(function (el) {
-        if (isInViewportZone(el, 48, 0.84)) el.classList.add('in');
+        if (isInViewportZone(el, 48, 0.92)) el.classList.add('in');
         else rio.observe(el);
       });
+      revealVisible();
     });
+    var revScrollTimer = 0;
+    window.addEventListener('scroll', function () {
+      if (revScrollTimer) return;
+      revScrollTimer = requestAnimationFrame(function () {
+        revScrollTimer = 0;
+        revealVisible();
+      });
+    }, { passive: true });
+    window.addEventListener('hashchange', function () {
+      requestAnimationFrame(revealVisible);
+    });
+    setTimeout(revealVisible, 600);
   }
 
   // 6. Scroll Spy（主导航 & 案例目录）
@@ -1260,7 +1284,18 @@
               fdIo.unobserve(en.target);
             }
           });
-        }, { threshold: 0.02, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0, rootMargin: '120px 0px 200px 0px' });
+        var revealFdInView = function () {
+          var vh = window.innerHeight || 900;
+          revealNodes.forEach(function (el) {
+            if (el.classList.contains('in')) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top < vh + 180) {
+              el.classList.add('in');
+              fdIo.unobserve(el);
+            }
+          });
+        };
         requestAnimationFrame(function () {
           if (location.hash && location.hash.length > 1) {
             try {
@@ -1276,12 +1311,25 @@
           var visibleNow = [];
           var hiddenLater = [];
           revealNodes.forEach(function (el) {
-            if (el.classList.contains('in') || isInViewportZone(el, 56, 0.88)) visibleNow.push(el);
+            if (el.classList.contains('in') || isInViewportZone(el, 56, 0.96)) visibleNow.push(el);
             else hiddenLater.push(el);
           });
           visibleNow.forEach(function (el) { el.classList.add('in'); });
           hiddenLater.forEach(function (el) { fdIo.observe(el); });
+          revealFdInView();
         });
+        var fdScrollRaf = 0;
+        window.addEventListener('scroll', function () {
+          if (fdScrollRaf) return;
+          fdScrollRaf = requestAnimationFrame(function () {
+            fdScrollRaf = 0;
+            revealFdInView();
+          });
+        }, { passive: true });
+        window.addEventListener('hashchange', function () {
+          requestAnimationFrame(revealFdInView);
+        });
+        setTimeout(revealFdInView, 500);
       }
     }
 

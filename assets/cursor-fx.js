@@ -34,14 +34,18 @@
     return document.documentElement.getAttribute('data-motion') === 'reduced' || document.documentElement.classList.contains('modal-open') || (lb && lb.classList.contains('open'));
   }
 
-  // 1. 鼠标拖尾（距离 + 时间双重节流）
-  var STEP = 28;
-  var LIFE = 800;
-  var MIN_GAP_MS = 16;
-  var MAX_TRAIL = 28;
+  // 1. 鼠标拖尾（克制版：仅在留白区轻柔触发，避免遮挡正文、卡片和截图）
+  var STEP = 56;
+  var LIFE = 700;
+  var MIN_GAP_MS = 28;
+  var MAX_TRAIL = 16;
+
+  var TRAIL_SKIP_SELECTOR = '.ys-work-card, .ys-j-item, .ys-exp-list, .fd-mag-chapter, article, figure, table, pre, code, nav, footer';
+  var BURST_SKIP_SELECTOR = 'a, button, input, select, textarea, summary, label, [role="button"], .ys-work-card, .ys-j-item, .fd-mag-chapter, article, table';
 
   window.addEventListener('pointermove', function (e) {
     if (isModalOpen() || !ensureLayers()) return;
+    if (e.target && e.target.closest && e.target.closest(TRAIL_SKIP_SELECTOR)) return;
     var now = Date.now();
     if (now - lastTrailAt < MIN_GAP_MS) return;
     var dx = e.clientX - lastEmit.x;
@@ -61,9 +65,10 @@
     img.src = src;
     img.alt = '';
     img.draggable = false;
-    img.style.left = (e.clientX + (Math.random() * 18 - 9)).toFixed(1) + 'px';
-    img.style.top = (e.clientY + (Math.random() * 18 - 9)).toFixed(1) + 'px';
-    img.style.setProperty('--r', (Math.random() * 28 - 14).toFixed(1) + 'deg');
+    img.style.left = (e.clientX + (Math.random() * 14 - 7)).toFixed(1) + 'px';
+    img.style.top = (e.clientY + (Math.random() * 14 - 7)).toFixed(1) + 'px';
+    img.style.opacity = '0.72';
+    img.style.setProperty('--r', (Math.random() * 24 - 12).toFixed(1) + 'deg');
     trailLayer.appendChild(img);
 
     while (trailLayer.children.length > MAX_TRAIL) {
@@ -78,6 +83,7 @@
   var BURST_GAP = 180;
   window.addEventListener('pointerdown', function (e) {
     if (e.button === 2 || isModalOpen() || !ensureLayers()) return;
+    if (e.target && e.target.closest && e.target.closest(BURST_SKIP_SELECTOR)) return;
     var now = Date.now();
     if (now - lastBurstAt < BURST_GAP) return;
     lastBurstAt = now;
@@ -91,13 +97,13 @@
     ring.style.top = e.clientY + 'px';
     burstLayer.appendChild(ring);
 
-    var count = isHover ? 6 : 5;
+    var count = isHover ? 5 : 4;
     var pool = LOGOS.slice().sort(function () { return Math.random() - 0.5; });
     var frag = document.createDocumentFragment();
 
     for (var i = 0; i < count; i++) {
       var a = (Math.PI * 2 * i) / count + (Math.random() * 0.5 - 0.25);
-      var r = 56 + Math.random() * 36;
+      var r = 42 + Math.random() * 24;
       var img = document.createElement('img');
       img.className = 'cur-burst-item';
       img.src = pool[i % pool.length];

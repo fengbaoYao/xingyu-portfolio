@@ -884,5 +884,7 @@
     });
   };
   window.addEventListener('scroll', onScrollReveal, { passive: true });
+  window.addEventListener('hashchange', onScrollReveal);
   requestAnimationFrame(checkVisibleOrPassed);
+  setTimeout(checkVisibleOrPassed, 600);
 })();
