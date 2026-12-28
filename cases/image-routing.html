@@ -4,18 +4,18 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>金融单据与理赔影像分流 — 星宇</title>
-<meta content="主导保司理赔流水线前置轻量分流模块：离线 2,464 张样本需识字单据召回率 99.63%、漏检率 0.37%，上线前多轮抽样共 1,650 张人工核验未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 25%。" name="description"/>
+<meta content="主导保司理赔流水线前置轻量分流模块：离线 2,464 张测试集需识字单据召回率 99.63%、漏检率 0.37%，累计人工核验 1,650 张影像未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 25%。" name="description"/>
 <meta content="article" property="og:type"/>
 <meta content="星宇 · 金融 AI 产品经理作品集" property="og:site_name"/>
 <meta content="金融单据与理赔影像分流 — 星宇" property="og:title"/>
-<meta content="主导保司理赔流水线前置轻量分流模块：离线 2,464 张样本需识字单据召回率 99.63%、漏检率 0.37%，上线前多轮抽样共 1,650 张人工核验未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 25%。" property="og:description"/>
+<meta content="主导保司理赔流水线前置轻量分流模块：离线 2,464 张测试集需识字单据召回率 99.63%、漏检率 0.37%，累计人工核验 1,650 张影像未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 25%。" property="og:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/cases/image-routing.html" property="og:url"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="金融单据与理赔影像分流 — 星宇" name="twitter:title"/>
-<meta content="主导保司理赔流水线前置轻量分流模块：离线 2,464 张样本需识字单据召回率 99.63%、漏检率 0.37%，上线前多轮抽样共 1,650 张人工核验未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 25%。" property="twitter:description"/>
+<meta content="主导保司理赔流水线前置轻量分流模块：离线 2,464 张测试集需识字单据召回率 99.63%、漏检率 0.37%，累计人工核验 1,650 张影像未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 25%。" property="twitter:description"/>
 <meta content="https://fengbaoyao.github.io/xingyu-portfolio/assets/img/og-cover.png" name="twitter:image"/>
 <link href="../assets/img/favicon.png?v=20261202d" rel="icon" type="image/png"/>
 <link href="../assets/styles.css?v=20261210a" rel="stylesheet"/>
@@ -146,9 +146,9 @@
 
     <div class="fd-mag-meta">
       <span><strong>本人主导</strong>需求发起、23 类外观标签重构、召回指标定义、四种策略离线选型及验收</span>
-      <span><strong>三方分工</strong>算法负责模型训练、研发负责后台路由配置表与流水线接入、理赔运营负责上线前抽样人工核验</span>
+      <span><strong>三方分工</strong>算法负责模型训练、研发负责后台路由配置表与流水线接入、理赔运营负责影像人工核验</span>
       <span><strong>离线评测</strong>2,464 张独立测试集：需识字单据召回率 <strong>99.63%</strong>、漏检率 <strong>0.37%</strong>（分母为需识字单据）</span>
-      <span><strong>抽样验收</strong>上线前多轮抽样共 <strong>1,650 张</strong>，人工核验未发现需识字单据漏检</span>
+      <span><strong>人工核验</strong>累计人工核验 <strong>1,650 张</strong>影像，未发现需识字单据漏检</span>
     </div>
   </header>
 
@@ -332,9 +332,9 @@
     <!-- ============ 04 · 评测与上线验证 ============ -->
     <section class="fd-mag-chapter" id="delivery">
       <span class="fd-chap-eyebrow">04 · 评测与上线验证</span>
-      <h2>离线四种策略对比 + 上线前多轮抽样 1,650 张人工核验，打消业务方最后顾虑。</h2>
+      <h2>离线四种策略对比 + 累计 1,650 张人工核验，在控制漏检风险的前提下推进落地。</h2>
 
-      <div class="ir-eval-grid" role="region" aria-label="双层验收：离线四种策略对比与上线前多轮抽样人工核验">
+      <div class="ir-eval-grid" role="region" aria-label="双层评测：离线四种策略对比与累计 1,650 张人工核验">
         <div class="ir-eval-card">
           <span class="ir-eval-pill">离线评测 · 2,464 张独立样本</span>
           <h4>四种策略离线对比，选用 1 种</h4>
@@ -346,17 +346,17 @@
           </ul>
         </div>
         <div class="ir-eval-card">
-          <span class="ir-eval-pill">上线前抽样 · 1,650 张样本</span>
-          <h4>理赔运营人工抽样核验</h4>
+          <span class="ir-eval-pill">人工核验 · 累计 1,650 张影像</span>
+          <h4>理赔运营人工逐张核验</h4>
           <ul>
-            <li>上线前多轮抽样共 <strong>1,650 张</strong>，交由理赔运营人工逐张复核。</li>
-            <li><strong>结果：</strong>人工核验未发现需识字单据漏检（<strong>0 / 1,650</strong>）。</li>
-            <li>两个分母与样本来源不同，不能把离线 99.63% 与抽样核验结果混为同一指标，也不承诺线上绝对零风险。</li>
+            <li>理赔运营累计人工核验 <strong>1,650 张</strong>影像，逐张复核模型分流结果。</li>
+            <li><strong>结果：</strong>累计人工核验未发现需识字单据漏检（<strong>0 / 1,650</strong>）。</li>
+            <li>两个分母与样本来源不同，不能把离线 99.63% 与人工核验结果混为同一指标，也不承诺线上绝对零风险。</li>
           </ul>
         </div>
       </div>
 
-      <p>推进全量上线前，理赔运营最担心「被跳过读字的照片进了黑盒」——放行进 VLM 的错了下游还能看到，跳过通道一旦漏掉关键单据很难察觉。通过我主导的指标与验收方案，算法训练、研发接入、理赔运营抽样核验三方各司其职，最终推动深圳分公司全量上线。</p>
+      <p>推进全量上线前，理赔运营最担心「被跳过读字的照片进了黑盒」——放行进 VLM 的错了下游还能看到，跳过通道一旦漏掉关键单据很难察觉。通过我主导的指标与验收方案，算法训练、研发接入、理赔运营人工核验三方各司其职，最终推动深圳分公司全量上线。</p>
     </section>
 
     <!-- ============ 05 · 数据边界与 V2 演进 ============ -->
@@ -394,9 +394,9 @@
           <span aria-hidden="true" class="fd-bar-track" data-tone="blue"><i style="--w:25%;--bd:220ms"></i></span>
         </div>
         <div class="fd-proof-cell" data-spot="">
-          <span class="fd-proof-kicker">SAMPLE CHECK · 1,650</span>
+          <span class="fd-proof-kicker">MANUAL REVIEW · 1,650</span>
           <span class="fd-proof-num"><span data-countup="" data-decimals="0" data-duration="700" data-from="0" data-to="0">0</span> / <span data-comma="1" data-countup="" data-decimals="0" data-duration="1200" data-from="0" data-to="1650">1,650</span></span>
-          <p class="fd-proof-desc">上线前多轮抽样人工核验未发现需识字单据漏检</p>
+          <p class="fd-proof-desc">累计人工核验 1,650 张影像，未发现需识字单据漏检</p>
           <span aria-hidden="true" class="fd-bar-track" data-tone="good"><i style="--w:100%;--bd:320ms"></i></span>
         </div>
       </div>
@@ -418,8 +418,8 @@
               <td>2,464 张离线样本中，需识字单据召回率 99.63%、漏检率 0.37%（分母均为需识字单据）</td>
             </tr>
             <tr>
-              <td><strong>抽样验收</strong></td>
-              <td>上线前多轮抽样共 1,650 张，人工核验未发现需识字单据漏检</td>
+              <td><strong>人工核验</strong></td>
+              <td>累计人工核验 1,650 张影像，未发现需识字单据漏检</td>
             </tr>
             <tr>
               <td><strong>业务解耦</strong></td>

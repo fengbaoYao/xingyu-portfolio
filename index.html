@@ -126,7 +126,7 @@
       <!-- Card 01: FinDesk -->
       <article class="ys-core-card ys-reveal" data-reveal-delay="0">
         <a class="ys-work-media" href="cases/financial-bot.html" aria-label="查看 FinDesk 产品复盘">
-          <img alt="FinDesk 实时问答裁切截图：提问腾讯估值、341.00 HKD 与 PE 11.23 倍等数据、行内引用 1/2/3 与右侧核验面板" height="800" src="assets/img/findesk-v8/card-core-crop.webp" width="1280"/>
+          <img alt="FinDesk 问答演示快照：腾讯估值问题、样本报价与估值指标、行内引用及右侧来源核验面板。" height="800" src="assets/img/findesk-v8/card-core-crop.webp" width="1280"/>
         </a>
         <div class="ys-core-body">
           <span class="ys-win-idx">01 · FinDesk · AI 投研工作台</span>
@@ -156,13 +156,13 @@
           <div class="ys-evidence-box">
             <div class="ys-evidence-head">
               <strong class="ys-metric-num">99.63%</strong>
-              <span class="ys-evidence-scope">需识字召回 · 2,464 张测试集</span>
+              <span class="ys-evidence-scope">需识字单据召回 · 2,464 张离线测试集</span>
             </div>
-            <p class="ys-evidence-note">四策略离线对比并多轮抽样验收 1,650 张后全量上线，守住漏检红线。</p>
+            <p class="ys-evidence-note">对比四种分流策略，累计人工核验 1,650 张影像，在控制漏检风险的前提下减少不必要的大模型调用。</p>
           </div>
           <div class="ys-card-actions">
             <a class="ys-card-cta" href="cases/image-routing.html">查看产品复盘 →</a>
-            <a class="ys-card-secondary" href="cases/image-routing.html#delivery">抽样验收记录 →</a>
+            <a class="ys-card-secondary" href="cases/image-routing.html#delivery">核验与评测记录 →</a>
           </div>
         </div>
       </article>
@@ -331,8 +331,8 @@
           <div class="ys-j-panel" id="j-panel-4">
             <div class="ys-j-panel-inner">
               <div class="ys-j-card">
-                <p>漏检和误报的代价不对等。理赔影像分流里，我们<mark class="ys-mark-hl" style="--md:180ms">优先守住需识字单据召回，比较四种策略、多轮抽样 1,650 张</mark>，淘汰了漏检风险超出容忍范围的方案。代价是接受更保守的跳过比例，多承担一部分 VLM 调用。</p>
-                <a class="ys-j-ref" href="cases/image-routing.html#delivery">↳ 对应实践：理赔影像分流四策略离线对比与上线前抽样验收 →</a>
+                <p>漏检和误报的代价不对等。理赔影像分流里，我们<mark class="ys-mark-hl" style="--md:180ms">优先守住需识字单据召回，对比四种分流策略并累计人工核验 1,650 张影像</mark>，淘汰了漏检风险超出容忍范围的方案。代价是接受更保守的跳过比例，多承担一部分 VLM 调用。</p>
+                <a class="ys-j-ref" href="cases/image-routing.html#delivery">↳ 对应实践：理赔影像分流四策略离线对比与累计 1,650 张人工核验 →</a>
               </div>
             </div>
           </div>
@@ -413,7 +413,7 @@
         </div>
         <div class="ys-cap-col" data-spot="">
           <span class="ys-cap-label">02 · AI 产品与评测</span>
-          <p class="ys-cap-text">Agent 任务拆解与人机控制权 · 三层隔离 Eval / 多轮抽样验收 · 算力账与无 AI 降级兜底</p>
+          <p class="ys-cap-text">Agent 任务拆解与人机控制权 · 三层隔离 Eval / 人工核验 · 算力账与无 AI 降级兜底</p>
         </div>
         <div class="ys-cap-col" data-spot="">
           <span class="ys-cap-label">03 · 独立全栈与工程</span>
