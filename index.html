@@ -142,169 +142,99 @@
               <!-- Card 01: FinDesk -->
               <article class="ys-deck-card is-active" data-accent-tone="green">
                 <span aria-hidden="true" class="ys-hover-tip">展开项目摘要</span>
-                <div class="ys-win-bar">
-                  <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
-                  <span class="ys-win-url">8.210.189.72.nip.io/landing?lang=zh</span>
-                  <span class="ys-win-live">已公开部署 · Web</span>
-                </div>
-                <div class="ys-deck-viewport is-triptych">
-                  <div class="fd-triptych" data-active="0" aria-label="FinDesk 三大核心功能模块预览">
-                    <div class="fd-stack-card" data-idx="0" data-slot="0" data-tone="green" role="button" tabindex="0" aria-label="切换预览：01 Chat-Bot 即时核验">
-                      <div class="fd-stack-chrome"><span aria-hidden="true" class="fd-stack-dot"></span><span>01 · Chat-Bot 即时核验</span></div>
-                      <img alt="FinDesk Chat-Bot 实时问答与右侧原文对照界面" height="1000" src="assets/img/findesk-v8/hero-chat-live.webp" width="1600"/>
-                    </div>
-                    <div class="fd-stack-card" data-idx="1" data-slot="1" data-tone="amber" role="button" tabindex="0" aria-label="切换预览：02 深度研报 白盒取证">
-                      <div class="fd-stack-chrome"><span aria-hidden="true" class="fd-stack-dot"></span><span>02 · 深度研报 白盒取证</span></div>
-                      <img alt="FinDesk 深度研报界面：四阶段白盒研报流程与自选持仓联动" height="1000" loading="lazy" src="assets/img/findesk-v8/module-research.webp" width="1600"/>
-                    </div>
-                    <div class="fd-stack-card" data-idx="2" data-slot="2" data-tone="indigo" role="button" tabindex="0" aria-label="切换预览：03 Personal-Agent 沙箱">
-                      <div class="fd-stack-chrome"><span aria-hidden="true" class="fd-stack-dot"></span><span>03 · Personal-Agent 沙箱</span></div>
-                      <img alt="FinDesk Personal-Agent 隔离沙箱执行与产物预览界面" height="1000" loading="lazy" src="assets/img/findesk-v8/module-agent.webp" width="1600"/>
-                    </div>
-                    <div aria-label="模块切换" class="fd-triptych-tabs" role="tablist">
-                      <button aria-pressed="true" class="fd-triptych-tab is-active" data-triptych-idx="0" type="button">01 Chat-Bot</button>
-                      <button aria-pressed="false" class="fd-triptych-tab" data-triptych-idx="1" type="button">02 深度研报</button>
-                      <button aria-pressed="false" class="fd-triptych-tab" data-triptych-idx="2" type="button">03 Agent 沙箱</button>
-                    </div>
-                  </div>
+                <div class="ys-deck-viewport">
+                  <img alt="FinDesk Chat-Bot 实时问答与右侧原文对照界面" height="1000" src="assets/img/findesk-v8/hero-chat-live.webp" width="1600"/>
                 </div>
                 <div class="ys-win-body">
-                  <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">01 · FinDesk · 独立设计并借助 AI 编程工具开发</span>
-                    <div class="flagship-links">
-                      <a class="text-link" href="cases/financial-bot.html">阅读完整产品复盘 →</a>
-                      <a class="text-link text-link-muted" href="https://8.210.189.72.nip.io/landing?lang=zh" rel="noopener" target="_blank">在线试用 ↗</a>
-                      <a class="text-link text-link-muted ys-stack-cta" href="cases/financial-bot.html#walkthrough"><span class="ys-lbl-grid">看 36 秒实录 →</span><span class="ys-lbl-stack">看 36 秒实录 →</span></a>
-                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/findesk" rel="noopener" target="_blank">查看源码 ↗</a>
-                    </div>
-                  </div>
-                  <span class="ys-deck-tag">FinDesk · 个人投研 AI 工作台 · 公开可体验</span>
+                  <span class="ys-win-idx">01 · FinDesk</span>
                   <h3 class="flagship-title"><a href="cases/financial-bot.html">从一句提问开始，查财报、核对出处、修改假设，再拿到可以复算的表格。</a></h3>
-                  <dl class="triad-grid">
-                    <div class="triad-col">
-                      <dt>问题</dt>
-                      <dd>财报、公告和表格分散，通用 AI 容易编造财务数字、来源难核对；用户从一句提问出发，往往很难确认结论从哪来、能不能复算。</dd>
-                    </div>
-                    <div class="triad-col">
-                      <dt>转折与决策</dt>
-                      <dd>自然提问时，系统知道该看现金流量表，却没取到它。我把研究规划提前到检索之前，并把资料获取、计算和解释拆开核验，形成 <strong>Chat-bot / 深度研报 / Personal-Agent</strong> 三个模块。</dd>
-                    </div>
-                    <div class="triad-col">
-                      <dt>验证与边界</dt>
-                      <dd>遇到缺项，我会检查系统是否明确说明，并追到原表和公式复算。把资料获取、计算和解释拆开核验，并在前身 FinSearch-X 上用 120 题三层隔离评测验证边界；导览为历史版本实录。</dd>
-                    </div>
-                  </dl>
+                  <p class="ys-card-metric">
+                    <strong class="ys-metric-num">26.67% → 4.3%</strong>
+                    <span class="ys-metric-label">120 条三层隔离评测集 · 编造财务数字错误率</span>
+                  </p>
+                  <div class="ys-card-actions">
+                    <a class="ys-card-cta" href="https://8.210.189.72.nip.io/landing?lang=zh" rel="noopener" target="_blank">在线试用 ↗</a>
+                    <span class="ys-card-sublinks">
+                      <a class="ys-card-sublink" href="cases/financial-bot.html">阅读完整产品复盘 →</a>
+                      <a class="ys-card-sublink" href="https://github.com/fengbaoYao/findesk" rel="noopener" target="_blank">查看源码 ↗</a>
+                    </span>
+                  </div>
                 </div>
               </article>
 
               <!-- Card 02: Claims Image Routing -->
-              <article class="ys-deck-card" data-accent-tone="blue">
+              <article class="ys-deck-card" data-accent-tone="green">
                 <span aria-hidden="true" class="ys-hover-tip">展开项目摘要</span>
-                <div class="ys-win-bar">
-                  <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
-                  <span class="ys-win-url">cases/image-routing.html</span>
-                  <span class="ys-win-live">生产上线 · 财险</span>
-                </div>
                 <div class="ys-deck-viewport">
                   <img alt="理赔影像智能分流架构：标准件走高速 OCR，长尾照片经 23 类外观门控与独立路由表分流" height="900" loading="lazy" src="assets/img/image-routing-v2/card-hero.webp" width="1600"/>
                 </div>
                 <div class="ys-win-body">
-                  <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">02 · Claims AI Routing · 主导团队上线</span>
-                    <div class="flagship-links">
-                      <a class="text-link ys-stack-cta" href="cases/image-routing.html#delivery"><span class="ys-lbl-grid">查看脱敏案例与抽样验收 →</span><span class="ys-lbl-stack">看抽样验收 →</span></a>
-                    </div>
+                  <span class="ys-win-idx">02 · 理赔影像智能分流</span>
+                  <h3 class="flagship-title"><a href="cases/image-routing.html">哪些照片才值得让大模型看？</a></h3>
+                  <p class="ys-card-metric">
+                    <strong class="ys-metric-num">99.63%</strong>
+                    <span class="ys-metric-label">需识字召回 · 2,464 张测试集</span>
+                  </p>
+                  <div class="ys-card-actions">
+                    <a class="ys-card-cta ys-stack-cta" href="cases/image-routing.html#delivery">查看脱敏案例与抽样验收 →</a>
                   </div>
-                  <span class="ys-deck-tag">理赔影像智能分流 · 头部财险深圳分公司全量上线</span>
-                  <h3 class="flagship-title"><a href="cases/image-routing.html">主导团队上线理赔影像分流：哪些照片才值得让大模型看？</a></h3>
-                  <dl class="triad-grid">
-                    <div class="triad-col">
-                      <dt>问题</dt>
-                      <dd>现场照和手写收费单混在一起全部送进视觉大模型，大量算力花在了看空地上。</dd>
-                    </div>
-                    <div class="triad-col">
-                      <dt>决策</dt>
-                      <dd>漏掉收费单比多调一次模型代价高得多，红线定成「优先减少需识字单据漏检」；按像素外观归并 <strong>23</strong> 类并拆出独立路由表，运营调阈值无需重训模型。</dd>
-                    </div>
-                    <div class="triad-col">
-                      <dt>结果</dt>
-                      <dd><strong>2,464</strong> 张离线测试集（约 80% 需 OCR）需识字单据召回 <strong>99.63%</strong>；上线前多轮抽样共 <strong>1,650</strong> 张，人工核验未发现需识字单据漏检；深圳分公司全量后，非标长尾影像进入 VLM 的日均调用次数较原全送方案下降约 <strong>25%</strong>。</dd>
-                    </div>
-                  </dl>
                 </div>
               </article>
 
               <!-- Card 03: foremen -->
-              <article class="ys-deck-card" data-accent-tone="violet">
+              <article class="ys-deck-card" data-accent-tone="green">
                 <span aria-hidden="true" class="ys-hover-tip">展开项目摘要</span>
-                <div class="ys-win-bar">
-                  <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
-                  <span class="ys-win-url">cases/foremen/</span>
-                  <span class="ys-win-live">工程实践 · CLI</span>
-                </div>
                 <div class="ys-deck-viewport">
                   <img alt="foremen 双 AI 主从架构图：Claude 主管派工契约、Hook 拦截与 2 轮熔断、Codex 施工队隔离脏日志、每周错题自进化闭环" height="900" loading="lazy" src="assets/img/foremen-v2/card-hero.svg?v=20261225a" width="1600"/>
                 </div>
                 <div class="ys-win-body">
-                  <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">03 · foremen · 自建工作流</span>
-                    <div class="flagship-links">
-                      <a class="text-link ys-stack-cta" href="cases/foremen/index.html#results"><span class="ys-lbl-grid">查看 4 期账本 →</span><span class="ys-lbl-stack">看 4 期账本 →</span></a>
-                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/foremen" rel="noopener" target="_blank">查看源码 ↗</a>
-                    </div>
-                  </div>
-                  <span class="ys-deck-tag">foremen · 双 AI 研发工作流</span>
+                  <span class="ys-win-idx">03 · foremen</span>
                   <h3 class="flagship-title"><a href="cases/foremen/index.html">怎么防止 AI 翻完几十个文件就失忆？</a></h3>
-                  <p class="ys-deck-stat">W45–W47 四期账本：守卫拦截从每千次 <strong>3.2</strong> 降至 <strong>0.7</strong>，工具报错从 <strong>11.2</strong> 升至 <strong>20.2</strong>（W47 联调新接口如实记账）。</p>
+                  <p class="ys-card-metric">
+                    <strong class="ys-metric-num">3.2 → 0.7</strong>
+                    <span class="ys-metric-label">每千次守卫拦截（W45–W47 四期账本）</span>
+                  </p>
+                  <div class="ys-card-actions">
+                    <a class="ys-card-cta ys-stack-cta" href="cases/foremen/index.html#results">查看 4 期账本 →</a>
+                  </div>
                 </div>
               </article>
 
               <!-- Card 04: Media to Notes -->
-              <article class="ys-deck-card" data-accent-tone="amber">
+              <article class="ys-deck-card" data-accent-tone="green">
                 <span aria-hidden="true" class="ys-hover-tip">展开项目摘要</span>
-                <div class="ys-win-bar">
-                  <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
-                  <span class="ys-win-url">cases/media-to-notes.html</span>
-                  <span class="ys-win-live">开源插件 · 本地</span>
-                </div>
                 <div class="ys-deck-viewport">
                   <img alt="Media to Notes 开源笔记插件全幅预览：只抓板书、未知人名日期强制留白、外部资料隔离" height="897" loading="lazy" src="assets/img/media-to-notes-hero-v2.webp?v=20261203c" width="1752"/>
                 </div>
                 <div class="ys-win-body">
-                  <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">04 · Media to Notes · 个人开源</span>
-                    <div class="flagship-links">
-                      <a class="text-link ys-stack-cta" href="cases/media-to-notes.html#samples"><span class="ys-lbl-grid">看第 12 集样例与板书 →</span><span class="ys-lbl-stack">看第 12 集样例 →</span></a>
-                      <a class="text-link text-link-muted" href="https://github.com/fengbaoYao/media-to-notes" rel="noopener" target="_blank">查看源码 ↗</a>
-                    </div>
-                  </div>
-                  <span class="ys-deck-tag">Media to Notes · 开源笔记插件</span>
+                  <span class="ys-win-idx">04 · Media to Notes</span>
                   <h3 class="flagship-title"><a href="cases/media-to-notes.html">只抓板书、不编待办的本地笔记插件</a></h3>
-                  <p class="ys-deck-stat"><strong>34</strong> 分钟网课整理课程板书并关联视频时间点，约 <strong>13 KB</strong> Skill。</p>
+                  <p class="ys-card-metric">
+                    <strong class="ys-metric-num">34 分钟</strong>
+                    <span class="ys-metric-label">网课整理课程板书并关联视频时间点</span>
+                  </p>
+                  <div class="ys-card-actions">
+                    <a class="ys-card-cta ys-stack-cta" href="cases/media-to-notes.html#samples">看第 12 集样例与板书 →</a>
+                  </div>
                 </div>
               </article>
 
               <!-- Card 05: Court Diary -->
-              <article class="ys-deck-card" data-accent-tone="coral">
+              <article class="ys-deck-card" data-accent-tone="green">
                 <span aria-hidden="true" class="ys-hover-tip">展开项目摘要</span>
-                <div class="ys-win-bar">
-                  <span aria-hidden="true" class="ys-win-dots"><i></i><i></i><i></i></span>
-                  <span class="ys-win-url">cases/court-diary.html</span>
-                  <span class="ys-win-live">内测 · iOS</span>
-                </div>
                 <div class="ys-deck-viewport">
                   <img alt="Court Diary 网球 AI 追踪展板：球路还原、击球测速、落点分布与压线判定" height="1130" loading="lazy" src="assets/img/court-diary-v2/card-hero.webp" width="1600"/>
                 </div>
                 <div class="ys-win-body">
-                  <div class="ys-win-meta-top">
-                    <span class="ys-win-idx">05 · Court Diary · 独立全栈</span>
-                    <div class="flagship-links">
-                      <a class="text-link ys-stack-cta" href="cases/court-diary.html#videos"><span class="ys-lbl-grid">看实测视频与端侧取舍 →</span><span class="ys-lbl-stack">看实测视频 →</span></a>
-                    </div>
-                  </div>
-                  <span class="ys-deck-tag">Court Diary · iOS + Watch</span>
+                  <span class="ys-win-idx">05 · Court Diary</span>
                   <h3 class="flagship-title"><a href="cases/court-diary.html">先听声后看图，关闭 AI 后仍可手动标记并导出集锦</a></h3>
-                  <p class="ys-deck-stat">声音粗筛保留约 <strong>12%–15%</strong> 待选回合，<strong>3</strong> 次点击导出 <strong>60</strong> 秒集锦。</p>
+                  <p class="ys-card-metric">
+                    <strong class="ys-metric-num">12%–15%</strong>
+                    <span class="ys-metric-label">声音粗筛保留待选回合</span>
+                  </p>
+                  <div class="ys-card-actions">
+                    <a class="ys-card-cta ys-stack-cta" href="cases/court-diary.html#videos">看实测视频与端侧取舍 →</a>
+                  </div>
                 </div>
               </article>
             </div>
@@ -312,10 +242,10 @@
             <!-- Right Vertical Pagination Dots (Grid mode, matches yangsir.net) -->
             <div aria-label="切换代表作品" class="ys-deck-dots" role="tablist">
               <button aria-label="第 1 个作品：FinDesk" aria-selected="true" class="ys-deck-dot is-active" data-accent-tone="green" role="tab" type="button"></button>
-              <button aria-label="第 2 个作品：理赔影像智能分流" aria-selected="false" class="ys-deck-dot" data-accent-tone="blue" role="tab" type="button"></button>
-              <button aria-label="第 3 个作品：foremen" aria-selected="false" class="ys-deck-dot" data-accent-tone="violet" role="tab" type="button"></button>
-              <button aria-label="第 4 个作品：Media to Notes" aria-selected="false" class="ys-deck-dot" data-accent-tone="amber" role="tab" type="button"></button>
-              <button aria-label="第 5 个作品：Court Diary" aria-selected="false" class="ys-deck-dot" data-accent-tone="coral" role="tab" type="button"></button>
+              <button aria-label="第 2 个作品：理赔影像智能分流" aria-selected="false" class="ys-deck-dot" data-accent-tone="green" role="tab" type="button"></button>
+              <button aria-label="第 3 个作品：foremen" aria-selected="false" class="ys-deck-dot" data-accent-tone="green" role="tab" type="button"></button>
+              <button aria-label="第 4 个作品：Media to Notes" aria-selected="false" class="ys-deck-dot" data-accent-tone="green" role="tab" type="button"></button>
+              <button aria-label="第 5 个作品：Court Diary" aria-selected="false" class="ys-deck-dot" data-accent-tone="green" role="tab" type="button"></button>
             </div>
           </div>
 
