@@ -501,47 +501,48 @@ html {
   cursor: pointer;
 }
 
-/* ---------- YangSir-style Balanced 2-Column Editorial Hero Composition ---------- */
+/* ---------- H-02: Single-Focus Editorial Hero Composition ---------- */
 .ys-hero-yang {
+  position: relative;
   max-width: 860px;
+  min-height: clamp(340px, 44vh, 430px);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 340px);
-  gap: 28px clamp(28px, 4.5vw, 56px);
+  display: flex;
   align-items: center;
-  padding: clamp(34px, 6.5vh, 72px) 0 clamp(38px, 6vh, 62px);
+  padding: clamp(40px, 7vh, 80px) 0 clamp(40px, 6vh, 64px);
 }
 .ys-hero-footbar {
   max-width: 860px;
-  margin: 10px auto 0;
-  padding-top: 20px;
+  margin: 8px auto 0;
+  padding-top: 18px;
   border-top: 1px solid var(--hairline);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 14px;
+  justify-content: flex-start;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #595E66;
 }
 .ys-hero-foot-item {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   white-space: nowrap;
 }
 .ys-hero-foot-item.is-strong {
-  color: var(--fg);
-  font-weight: 500;
+  color: #4B5563;
+  font-weight: 400;
 }
 .ys-hero-foot-dot {
   color: var(--hairline-strong);
 }
 
 .ys-hero-display {
+  position: relative;
+  z-index: 2;
   min-width: 0;
+  max-width: 560px;
 }
 .ys-hero-display h1 {
   font-family: var(--font-serif);
@@ -620,11 +621,11 @@ html {
 }
 .ys-hero-role {
   text-wrap: balance;
-  margin: 10px 0 0;
-  font-size: clamp(14px, 0.98vw, 15.5px);
-  line-height: 1.6;
-  font-weight: 500;
-  color: color-mix(in oklch, var(--fg) 88%, var(--bg));
+  margin: 0;
+  font-size: clamp(18px, 1.35vw, 20px);
+  line-height: 1.7;
+  font-weight: 400;
+  color: #1F2937;
 }
 .ys-hero-hl {
   color: var(--accent);
@@ -638,10 +639,49 @@ html {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 22px;
-  margin-top: 18px;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+.ys-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background: #2F6F4E;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+.ys-hero-cta:hover {
+  background: #24573D;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+.ys-hero-resume {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #595E66;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(89, 94, 102, 0.35);
+  transition: color 180ms var(--ease), text-decoration-color 180ms var(--ease);
+}
+.ys-hero-resume:hover {
+  color: #1F2937;
+  text-decoration-color: #1F2937;
 }
 .ys-hero-link-primary {
   color: var(--fg);
@@ -700,11 +740,18 @@ html {
 }
 
 .hero-portrait {
-  width: 100%;
-  justify-self: end;
-  align-self: end;
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  width: clamp(250px, 30vw, 340px);
+  z-index: 1;
+  opacity: 0.34;
   perspective: 900px;
   cursor: pointer;
+  transition: opacity 280ms var(--ease);
+}
+.hero-portrait:hover {
+  opacity: 0.52;
 }
 .hero-portrait-stage {
   position: relative;
@@ -2101,16 +2148,23 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
     touch-action: manipulation;
   }
   .ys-hero-yang {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 12px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    gap: 20px;
+    padding: 16px 0 24px;
   }
   .ys-hero-rail {
     padding-top: 0;
   }
   .hero-portrait {
-    width: min(220px, 62vw);
-    justify-self: center;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(210px, 56vw);
+    margin: 0 auto;
+    opacity: 0.34;
   }
   .hero-portrait-tag {
     text-align: center;
