@@ -160,7 +160,7 @@
   <img
     id="nf-portrait-img"
     class="nf-portrait"
-    src="/assets/img/portrait-point-cloud-original-face-v6.webp"
+    data-src="assets/img/portrait-point-cloud-original-face-v6.webp"
     alt=""
     aria-hidden="true"
     width="720"
@@ -186,7 +186,7 @@
   var base = resolve(window.location.pathname || '/');
   var img = document.getElementById('nf-portrait-img');
   var link = document.getElementById('nf-home-link');
-  if (img) img.src = base + 'assets/img/portrait-point-cloud-original-face-v6.webp';
+  if (img) img.src = base + (img.getAttribute('data-src') || 'assets/img/portrait-point-cloud-original-face-v6.webp');
   if (link) link.href = base;
 })();
 </script>

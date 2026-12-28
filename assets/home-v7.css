@@ -602,10 +602,9 @@ html {
   line-height: 1.04;
 }
 #hero-title .split-line {
-  padding-top: 0.14em;
-  margin-top: -0.14em;
-  padding-bottom: 0.14em;
-  line-height: 0.92;
+  padding: 0.18em 0.08em 0.24em 0.04em;
+  margin: -0.18em -0.08em -0.12em -0.04em;
+  line-height: 1.02;
 }
 .split-line.is-settled {
   overflow: visible;
@@ -846,6 +845,16 @@ html {
 }
 .hero-portrait:hover .hero-portrait-stage {
   transform: rotateY(-4deg) rotateX(2deg) scale(1.015);
+}
+.hero-portrait-hint {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-align: right;
+  opacity: 0.85;
 }
 .hero-portrait-tag {
   display: block;
@@ -2255,6 +2264,13 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   gap: 8px 20px;
   margin-bottom: 20px;
 }
+.ys-lab-head .idx {
+  color: var(--fg);
+  font-weight: 700;
+}
+.ys-lab-head .ys-sec-note {
+  color: #4B5563;
+}
 .ys-lab-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2284,7 +2300,7 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
   display: block;
 }
 .ys-lab-body {
@@ -2512,7 +2528,17 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
     margin: 0 auto;
     opacity: 1;
   }
-  .hero-portrait-tag {
+  .hero-portrait-hint {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-align: right;
+  opacity: 0.85;
+}
+.hero-portrait-tag {
     text-align: center;
   }
   .triad-grid,
