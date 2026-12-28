@@ -2366,29 +2366,6 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   }
 }
 
-@media (min-width: 720px) and (max-width: 1024px) {
-  .ys-hero-yang {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 36px 0 40px;
-  }
-  .ys-hero-display {
-    max-width: 58%;
-  }
-  .hero-portrait {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: clamp(220px, 30vw, 280px);
-    flex-shrink: 0;
-    margin: 0;
-    opacity: 0.72;
-  }
-}
-
 @media (max-width: 860px) {
   .ys-topbar {
     padding: 13px 0;
@@ -3308,4 +3285,28 @@ html[data-motion="reduced"] .ys-hl-underline path {
 }
 html[data-motion="reduced"] [data-spot]::before {
   display: none !important;
+}
+
+/* H-09: Keep hero side-by-side cleanly on tablet/intermediate widths (720-1024px) */
+@media (min-width: 720px) and (max-width: 1024px) {
+  .ys-hero-yang {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 36px 0 40px;
+  }
+  .ys-hero-display {
+    max-width: 58%;
+  }
+  .hero-portrait {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: clamp(220px, 30vw, 280px);
+    flex-shrink: 0;
+    margin: 0;
+    opacity: 0.72;
+  }
 }
