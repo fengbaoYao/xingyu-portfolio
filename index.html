@@ -81,8 +81,10 @@
           <span class="hero-line-2 hov-name"><span class="split-line"><span><em><span class="hov-letter" style="transition-delay:32ms">y</span><span class="hov-letter" style="transition-delay:40ms">u</span></em><span aria-hidden="true" class="ys-dot-accent hov-letter" style="transition-delay:48ms">.</span></span></span></span>
         </h1>
 
-        <p class="ys-hero-identity">金融 AI 产品经理 · Agent 方向</p>
-        <p class="ys-hero-role">十年金融科技经验。从保险理赔中的智能分流，到可以核对财务数字的投研 Agent。</p>
+        <p class="ys-hero-tagline">
+          <span class="ys-hero-hl ys-hl-wrap">金融 AI 产品经理<svg aria-hidden="true" class="ys-hl-underline" preserveAspectRatio="none" viewBox="0 0 120 12"><path d="M2 9 C 34 2, 86 2, 118 7" fill="none" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></svg></span> <span class="ys-sep">·</span> Agent 方向
+        </p>
+        <p class="ys-hero-role">十年金融科技经验，从研发与团队管理到企业 AI 落地和个人投研产品实践。</p>
 
         <div class="ys-hero-links">
           <a class="ys-hero-cta" href="#work">看作品</a>
@@ -126,17 +128,17 @@
       <!-- Card 01: FinDesk -->
       <article class="ys-core-card ys-reveal" data-reveal-delay="0">
         <a class="ys-work-media" href="cases/financial-bot.html" aria-label="查看 FinDesk 产品复盘">
-          <img alt="FinDesk 问答演示快照：腾讯估值问题、样本报价与估值指标、行内引用及右侧来源核验面板。" height="800" src="assets/img/findesk-v8/card-core-crop.webp" width="1280"/>
+          <img alt="FinDesk 深度研究工作台演示快照：左侧研报目录、居中腾讯估值锚示例研报与证据评分、右侧参考证据来源核验栏。" height="800" src="assets/img/findesk-v8/card-research-crop.webp" width="1280"/>
         </a>
         <div class="ys-core-body">
           <span class="ys-win-idx">01 · FinDesk · AI 投研工作台</span>
           <h3 class="flagship-title"><a href="cases/financial-bot.html">当 AI 的回答越来越像真的，我怎么判断它有没有算对？</a></h3>
-          <div class="ys-evidence-box">
-            <div class="ys-evidence-head">
-              <strong class="ys-metric-num">3/60 → 3/60</strong>
-              <span class="ys-evidence-scope">FinSearch-X 120 题离线评测 · 盲测未授权数字输出</span>
-            </div>
-            <p class="ys-evidence-note">加回答契约后 Dev 8/30→0/30、Val 14/30→3/30，但盲测集维持 3/60——据此转向结构化取数与代码复算。</p>
+          <div class="ys-project-brief">
+            <p class="ys-brief-lead">独立全栈设计与开发的跨市场 AI 投研工作台（覆盖 A 股、港股与美股），把今日工作台、快问核验、自主深度研究、个人助理 V2、自选持仓与公司对比整合在同一研究链路里。</p>
+            <ul class="ys-brief-points">
+              <li><strong>可溯源与可复算：</strong>关键财务数字经结构化取数与 Python 沙箱计算，正文附行内角标，点击直达右侧原始出处核验；</li>
+              <li><strong>可控人机协同：</strong>研报与助理之间支持研究条件显式交接与发送前确认，资料不足时直接提示缺口而不编造结论。</li>
+            </ul>
           </div>
           <div class="ys-card-actions">
             <a class="ys-card-cta" href="cases/financial-bot.html">查看产品复盘 →</a>
@@ -153,16 +155,16 @@
         <div class="ys-core-body">
           <span class="ys-win-idx">02 · 理赔影像智能分流 · 生产全量上线</span>
           <h3 class="flagship-title"><a href="cases/image-routing.html">哪些照片才值得让大模型看？</a></h3>
-          <div class="ys-evidence-box">
-            <div class="ys-evidence-head">
-              <strong class="ys-metric-num">99.63%</strong>
-              <span class="ys-evidence-scope">需识字单据召回 · 2,464 张离线测试集</span>
-            </div>
-            <p class="ys-evidence-note">对比四种分流策略，累计人工核验 1,650 张影像，在控制漏检风险的前提下减少不必要的大模型调用。</p>
+          <div class="ys-project-brief">
+            <p class="ys-brief-lead">头部财险理赔流水线的前置轻量视觉分流模块。针对车主与查勘员随手拍的混杂长尾影像，在上线冷启动阶段解决「全量送视觉大模型空耗算力」与「业务方担心漏检关键单据」的矛盾。</p>
+            <ul class="ys-brief-points">
+              <li><strong>冷启动标签降维：</strong>剥离原有 90 类易混淆业务单证名目，联合算法与理赔团队按视觉外观重构为 23 类门控；</li>
+              <li><strong>感知与策略解耦：</strong>模型输出客观分类与置信度，后台路由表按类管控放行阈值，仅对高置信无字现场照跳过读字环节（原图照常归档），存疑样本一律放行 VLM 兜底。</li>
+            </ul>
           </div>
           <div class="ys-card-actions">
             <a class="ys-card-cta" href="cases/image-routing.html">查看产品复盘 →</a>
-            <a class="ys-card-secondary" href="cases/image-routing.html#delivery">核验与评测记录 →</a>
+            <a class="ys-card-secondary" href="cases/image-routing.html#delivery">查看架构与评测 →</a>
           </div>
         </div>
       </article>
