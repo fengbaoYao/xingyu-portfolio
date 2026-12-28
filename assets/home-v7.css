@@ -2102,20 +2102,42 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
 }
 
 .site-foot {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--hairline);
-  padding: 24px 0 32px;
+  padding: 28px 0 96px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-caption);
   color: var(--muted);
 }
 .site-foot .ys-wrap {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   padding-right: 112px;
+}
+.foot-watermark {
+  position: absolute;
+  left: 50%;
+  bottom: -0.26em;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: clamp(7rem, 16vw, 15rem);
+  font-weight: var(--fw-heading);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+  opacity: 0.08;
 }
 .site-foot a { text-decoration: none; }
 .site-foot a:hover { color: var(--fg); }

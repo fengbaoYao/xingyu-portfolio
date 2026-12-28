@@ -3,21 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面不存在 — 星宇</title>
+<title>页面不存在 — Xingyu</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="/xingyu-portfolio/assets/img/favicon.png?v=20261202d">
-<link rel="stylesheet" href="/xingyu-portfolio/assets/styles.css?v=20261202d">
+<link rel="icon" type="image/png" href="assets/img/favicon.png?v=20261202d">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fs-hero: 64px;
+    --fs-subtitle: 20px;
+    --fs-body: 16px;
+    --fs-caption: 13px;
+    --lh-body: 1.75;
+    --bg: #F8F7F4;
+    --fg: #1F2937;
+    --muted: #595E66;
+    --accent: #2F6F4E;
+    --accent-hover: #24573D;
+    --hairline: rgba(31, 41, 55, 0.12);
+    --font-serif: "Instrument Serif", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    overflow-x: clip;
+  }
+  .nf-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px 120px;
+    overflow: hidden;
+  }
+  .nf-portrait {
+    position: absolute;
+    right: max(4vw, 24px);
+    bottom: 0;
+    width: clamp(240px, 34vw, 420px);
+    max-width: 78vw;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+  .nf-watermark {
+    position: absolute;
+    left: 50%;
+    bottom: -0.24em;
+    transform: translateX(-50%);
+    font-family: var(--font-serif);
+    font-size: clamp(7rem, 16vw, 15rem);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--fg);
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 0;
+  }
+  .nf-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 560px;
+  }
+  .nf-code {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .nf-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 6vw, var(--fs-hero));
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+  .nf-copy {
+    margin: 18px 0 0;
+    font-size: var(--fs-subtitle);
+    line-height: var(--lh-body);
+    color: var(--muted);
+  }
+  .nf-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .nf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+  .nf-btn:hover {
+    background: var(--accent-hover);
+  }
+  .nf-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    .nf-portrait {
+      right: -24px;
+      width: 220px;
+      opacity: 0.16;
+    }
+  }
+</style>
 </head>
 <body>
-<main class="interstitial">
-  <div class="wrap">
-    <span class="eyebrow">404 / NOT FOUND</span>
-    <h1>这个地址没有页面。</h1>
-    <p>可能是旧链接已调整或路径拼写有误，可以从首页重新进入全部作品。</p>
-    <div class="cta-row" style="justify-content:center;margin-top:24px">
-      <a class="btn" href="/xingyu-portfolio/">返回个人主页 →</a>
+<main class="nf-page">
+  <img
+    id="nf-portrait-img"
+    class="nf-portrait"
+    src="assets/img/portrait-point-cloud-original-face-v6.webp"
+    alt=""
+    aria-hidden="true"
+    width="720"
+    height="960"
+  >
+  <div class="nf-watermark" aria-hidden="true">Xingyu</div>
+  <section class="nf-card" aria-labelledby="nf-title">
+    <span class="nf-code">404 / NOT FOUND</span>
+    <h1 id="nf-title" class="nf-title">页面不存在</h1>
+    <p class="nf-copy">可能是旧链接已调整或路径拼写有误，可以从首页重新进入全部作品。</p>
+    <div class="nf-actions">
+      <a id="nf-home-link" class="nf-btn" href="./">返回首页</a>
     </div>
-  </div>
+  </section>
 </main>
+<script>
+(function () {
+  var isGhPages = window.location.pathname.indexOf('/xingyu-portfolio/') === 0;
+  if (isGhPages) {
+    var img = document.getElementById('nf-portrait-img');
+    var link = document.getElementById('nf-home-link');
+    if (img) img.src = '/xingyu-portfolio/assets/img/portrait-point-cloud-original-face-v6.webp';
+    if (link) link.href = '/xingyu-portfolio/';
+  }
+})();
+</script>
 </body>
 </html>
