@@ -136,8 +136,8 @@
           <h3 class="flagship-title"><a href="cases/financial-bot.html">FinDesk · AI 投研工作台</a></h3>
           <p class="ys-card-question">当 AI 的回答越来越像真的，我怎么判断它有没有算对？</p>
           <div class="ys-project-brief">
-            <p class="ys-brief-lead">自己做跨市场投研（A 股 / 港股 / 美股）时，我发现核对 AI 给出的财务数字有时比重新算一遍还费时间。于是我<strong>独立设计并借助 AI 编程工具开发</strong>了 FinDesk，让用户回到原始资料、检查计算过程，也能改假设重算。</p>
-            <p class="ys-brief-meta"><strong>设计取舍：</strong>一次前置小模型离线实验（FinSearch-X · 120 题）里，未授权数字输出在开发集与验证集下降，但盲测仍是 <strong>3/60 → 3/60</strong>——这让我把重点转向结构化取数、代码复算与缺数提示。负责产品设计、架构取舍与评测验收。</p>
+            <p class="ys-brief-lead">自己做投资研究时，我发现核对 AI 给出的财务数字，有时比重新算一遍还费时间。于是我独立设计并借助 AI 编程工具开发了 FinDesk（覆盖 A 股、港股与美股），让用户能检查来源、复核计算，也能改假设重算。</p>
+            <p class="ys-brief-meta">在 120 题离线评测（FinSearch-X）中，加入回答契约后，开发集和验证集有所改善，盲测的未授权数字输出仍是 <strong>3/60</strong>。我因此把优化重点转向结构化取数与代码复算。</p>
           </div>
           <div class="ys-card-actions ys-card-actions-triple">
             <a class="ys-card-cta" href="cases/financial-bot.html">查看产品复盘 →</a>
@@ -157,8 +157,8 @@
           <h3 class="flagship-title"><a href="cases/image-routing.html">理赔影像智能分流系统</a></h3>
           <p class="ys-card-question">每天收到大量理赔照片，哪些才值得让视觉大模型看？</p>
           <div class="ys-project-brief">
-            <p class="ys-brief-lead">全量送视觉大模型会浪费算力，漏掉一张需识字的单据又可能影响理赔。我主导将原有 90 类业务单证按视觉外观重构为 <strong>23 类</strong>（17 类需识字 / 6 类高置信可跳过），存疑样本一律交 VLM 兜底。</p>
-            <p class="ys-brief-meta"><strong>离线与运行结果：</strong>离线 <strong>2,464 张</strong>测试集需识字单据召回率 <strong>99.63%</strong>（漏检 7 张，累计人工核验 1,650 张）；深圳分公司全量后，非标长尾影像进入 VLM 的<strong>日均调用量较全送方案下降约 25%</strong>。</p>
+            <p class="ys-brief-lead">全量送视觉大模型会浪费算力，漏掉一张需要识字的单据又可能影响理赔。我主导将 90 类业务单证重构为 <strong>23 类视觉分类</strong>，只让高置信、无需识字的影像跳过读字环节。</p>
+            <p class="ys-brief-meta"><strong>2,464 张</strong>离线测试集中，需识字单据召回率 <strong>99.63%</strong>。深圳分公司全量后，非标长尾影像的视觉大模型日均调用量较全送方案<strong>下降约 25%</strong>。</p>
           </div>
           <div class="ys-card-actions">
             <a class="ys-card-cta" href="cases/image-routing.html">查看产品复盘 →</a>
