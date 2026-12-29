@@ -9,6 +9,7 @@
 <script>
 (function () {
   function resolveSiteRoot(pathname) {
+    if (pathname === '/r6-portfolio-preview' || pathname.indexOf('/r6-portfolio-preview/') === 0) return '/r6-portfolio-preview/';
     if (pathname === '/portfolio-preview' || pathname.indexOf('/portfolio-preview/') === 0) return '/portfolio-preview/';
     if (pathname === '/xingyu-portfolio' || pathname.indexOf('/xingyu-portfolio/') === 0) return '/xingyu-portfolio/';
     return '/';
