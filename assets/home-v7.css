@@ -2228,31 +2228,86 @@ html[data-motion="reduced"] .ys-j-item.is-open .ys-mark-ul { background-size: 10
   line-height: 1.6;
   color: var(--muted);
 }
+.ys-brief-meta {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(31, 41, 55, 0.14);
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.ys-brief-meta strong {
+  color: #1F2937;
+  font-weight: 600;
+}
 .ys-core-body .ys-card-actions {
   margin-top: auto;
   padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
 }
 .ys-card-secondary {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 6px;
+  padding: 0 4px;
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: var(--ls-caption);
-  color: #4B5563;
+  color: #374151;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(75, 85, 99, 0.38);
+  text-decoration-color: rgba(55, 65, 81, 0.4);
   transition: color 180ms var(--ease), text-decoration-color 180ms var(--ease);
 }
 .ys-card-secondary:hover {
   color: var(--fg);
   text-decoration-color: var(--fg);
 }
+.ys-card-tertiary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--ls-caption);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 180ms var(--ease);
+}
+.ys-card-tertiary:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ys-mid-anchor {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.ys-mid-anchor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.18);
+  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.ys-mid-anchor-link:hover,
+.ys-mid-anchor-link:focus-visible {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+  outline: none;
+}
 
 .ys-lab-block {
-  margin-top: 48px;
+  margin-top: 36px;
   padding-top: 32px;
   border-top: 1px solid var(--hairline);
 }
